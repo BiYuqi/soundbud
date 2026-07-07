@@ -168,7 +168,7 @@ export function PhonemeDetailPage() {
           {prevId && (
             <button
               type="button"
-              onClick={() => navigate(`/phoneme/${prevId}`)}
+              onClick={() => navigate(`/learn/phoneme/${prevId}`)}
               className="px-3 py-1.5 rounded-xl text-sm font-semibold text-gray-500
                          bg-gray-100 hover:bg-gray-200 transition-colors cursor-pointer
                          focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"
@@ -180,7 +180,7 @@ export function PhonemeDetailPage() {
           {nextId && (
             <button
               type="button"
-              onClick={() => navigate(`/phoneme/${nextId}`)}
+              onClick={() => navigate(`/learn/phoneme/${nextId}`)}
               className="px-3 py-1.5 rounded-xl text-sm font-semibold text-gray-500
                          bg-gray-100 hover:bg-gray-200 transition-colors cursor-pointer
                          focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"

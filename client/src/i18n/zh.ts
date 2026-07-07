@@ -119,6 +119,17 @@ const zh = {
   "detail.enlarge": "点击放大",
   "detail.closeLightbox": "关闭",
 
+  // Word Detail
+  "word.back": "返回",
+  "word.breakdown": "音标拆解",
+  "word.letter": "字母",
+  "word.phoneme": "音标",
+  "word.playWord": "播放单词发音",
+  "word.relatedWords": "相关单词",
+  "word.relatedHint": "这些单词和当前单词有共同的音标，一起学习吧！",
+  "word.notFound": "单词未找到",
+  "word.notFoundMessage": "这个单词不存在哦，我们换个看看？",
+
   // Profile
   "profile.comingSoon": "个人主页即将上线",
 

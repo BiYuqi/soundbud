@@ -3,9 +3,10 @@ import { useT } from "../../i18n/I18nContext";
 
 interface AudioPlayerProps {
   audioUrl: string | null;
+  compact?: boolean;
 }
 
-export function AudioPlayer({ audioUrl }: AudioPlayerProps) {
+export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
   const t = useT();
   const { play, pause, isPlaying, speed, setSpeed, loop, setLoop, isLoading, hasAudio } =
     useAudioPlayer(audioUrl);
@@ -14,6 +15,34 @@ export function AudioPlayer({ audioUrl }: AudioPlayerProps) {
     return null;
   }
 
+  // ─── Compact mode (play-only, small button) ─────────────
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          (isPlaying ? pause : play)();
+        }}
+        disabled={isLoading || !hasAudio}
+        className="w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center
+                   hover:bg-primary-600 active:scale-95 transition-all duration-200 cursor-pointer
+                   disabled:opacity-40 disabled:cursor-not-allowed
+                   focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-200"
+        aria-label={isPlaying ? t("detail.pause") : t("detail.play")}
+      >
+        {isLoading ? (
+          <span className="text-xs animate-spin">⏳</span>
+        ) : isPlaying ? (
+          <span className="text-sm">⏸</span>
+        ) : (
+          <span className="text-sm ml-px">▶</span>
+        )}
+      </button>
+    );
+  }
+
+  // ─── Full mode ─────────────────────────────────────────
   return (
     <div className="flex items-center gap-3 flex-wrap">
       {/* Play / Pause button */}

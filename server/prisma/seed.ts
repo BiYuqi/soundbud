@@ -42,10 +42,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/iː_side.svg", view: "side", description: "侧面：舌前部抬高至硬腭，舌尖抵下齿" },
     ],
     words: [
-      { word: "see", meaning: "看见", image: "👁️", position: 0 },
-      { word: "green", meaning: "绿色", image: "🟢", position: 1 },
-      { word: "sheep", meaning: "绵羊", image: "🐑", position: 0 },
-      { word: "tree", meaning: "树", image: "🌳", position: 1 },
+      { word: "see", meaning: "看见", image: "👁️", position: 1 },
+      { word: "green", meaning: "绿色", image: "🟢", position: 2 },
+      { word: "sheep", meaning: "绵羊", image: "🐑", position: 2 },
+      { word: "tree", meaning: "树", image: "🌳", position: 2 },
     ],
   },
   {
@@ -66,10 +66,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ɪ_side.svg", view: "side", description: "侧面：舌位略低于 /iː/，肌肉松弛" },
     ],
     words: [
-      { word: "fish", meaning: "鱼", image: "🐟", position: 0 },
-      { word: "big", meaning: "大的", image: "🦖", position: 0 },
-      { word: "pig", meaning: "猪", image: "🐷", position: 0 },
-      { word: "sit", meaning: "坐", image: "🪑", position: 0 },
+      { word: "fish", meaning: "鱼", image: "🐟", position: 1 },
+      { word: "big", meaning: "大的", image: "🦖", position: 1 },
+      { word: "pig", meaning: "猪", image: "🐷", position: 1 },
+      { word: "sit", meaning: "坐", image: "🪑", position: 1 },
     ],
   },
   {
@@ -90,10 +90,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/e_side.svg", view: "side", description: "侧面：舌前部稍抬起，舌尖抵下齿" },
     ],
     words: [
-      { word: "bed", meaning: "床", image: "🛏️", position: 0 },
-      { word: "red", meaning: "红色", image: "🔴", position: 0 },
+      { word: "bed", meaning: "床", image: "🛏️", position: 1 },
+      { word: "red", meaning: "红色", image: "🔴", position: 1 },
       { word: "egg", meaning: "鸡蛋", image: "🥚", position: 0 },
-      { word: "pen", meaning: "笔", image: "🖊️", position: 0 },
+      { word: "pen", meaning: "笔", image: "🖊️", position: 1 },
     ],
   },
   {
@@ -114,10 +114,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/æ_side.svg", view: "side", description: "侧面：舌前部压低，舌尖抵下齿龈" },
     ],
     words: [
-      { word: "cat", meaning: "猫", image: "🐱", position: 0 },
+      { word: "cat", meaning: "猫", image: "🐱", position: 1 },
       { word: "apple", meaning: "苹果", image: "🍎", position: 0 },
-      { word: "hat", meaning: "帽子", image: "🎩", position: 0 },
-      { word: "bag", meaning: "包", image: "🎒", position: 0 },
+      { word: "hat", meaning: "帽子", image: "🎩", position: 1 },
+      { word: "bag", meaning: "包", image: "🎒", position: 1 },
     ],
   },
   {
@@ -138,10 +138,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ʌ_side.svg", view: "side", description: "侧面：舌中部抬起，舌尖轻触下齿" },
     ],
     words: [
-      { word: "cup", meaning: "杯子", image: "☕", position: 0 },
-      { word: "sun", meaning: "太阳", image: "☀️", position: 0 },
-      { word: "bus", meaning: "公交车", image: "🚌", position: 0 },
-      { word: "duck", meaning: "鸭子", image: "🦆", position: 0 },
+      { word: "cup", meaning: "杯子", image: "☕", position: 1 },
+      { word: "sun", meaning: "太阳", image: "☀️", position: 1 },
+      { word: "bus", meaning: "公交车", image: "🚌", position: 1 },
+      { word: "duck", meaning: "鸭子", image: "🦆", position: 1 },
     ],
   },
   {
@@ -162,10 +162,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ɑː_side.svg", view: "side", description: "侧面：舌身后缩压低，口腔打开最大" },
     ],
     words: [
-      { word: "car", meaning: "汽车", image: "🚗", position: 0 },
-      { word: "star", meaning: "星星", image: "⭐", position: 1 },
-      { word: "heart", meaning: "心", image: "❤️", position: 0 },
-      { word: "dark", meaning: "黑暗", image: "🌑", position: 0 },
+      { word: "car", meaning: "汽车", image: "🚗", position: 1 },
+      { word: "star", meaning: "星星", image: "⭐", position: 2 },
+      { word: "heart", meaning: "心", image: "❤️", position: 1 },
+      { word: "dark", meaning: "黑暗", image: "🌑", position: 1 },
     ],
   },
   {
@@ -186,10 +186,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ɒ_side.svg", view: "side", description: "侧面：舌后部压低后缩" },
     ],
     words: [
-      { word: "dog", meaning: "狗", image: "🐕", position: 0 },
-      { word: "hot", meaning: "热的", image: "🔥", position: 0 },
-      { word: "box", meaning: "盒子", image: "📦", position: 0 },
-      { word: "clock", meaning: "时钟", image: "🕐", position: 1 },
+      { word: "dog", meaning: "狗", image: "🐕", position: 1 },
+      { word: "hot", meaning: "热的", image: "🔥", position: 1 },
+      { word: "box", meaning: "盒子", image: "📦", position: 1 },
+      { word: "clock", meaning: "时钟", image: "🕐", position: 2 },
     ],
   },
   {
@@ -210,10 +210,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ɔː_side.svg", view: "side", description: "侧面：舌后部抬高，双唇前突" },
     ],
     words: [
-      { word: "door", meaning: "门", image: "🚪", position: 0 },
-      { word: "horse", meaning: "马", image: "🐴", position: 0 },
-      { word: "ball", meaning: "球", image: "⚽", position: 0 },
-      { word: "four", meaning: "四", image: "4️⃣", position: 0 },
+      { word: "door", meaning: "门", image: "🚪", position: 1 },
+      { word: "horse", meaning: "马", image: "🐴", position: 1 },
+      { word: "ball", meaning: "球", image: "⚽", position: 1 },
+      { word: "four", meaning: "四", image: "4️⃣", position: 1 },
     ],
   },
   {
@@ -234,7 +234,7 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ʊ_side.svg", view: "side", description: "侧面：舌后部抬起，双唇微突" },
     ],
     words: [
-      { word: "book", meaning: "书", image: "📖", position: 0 },
+      { word: "book", meaning: "书", image: "📖", position: 1 },
       { word: "foot", meaning: "脚", image: "🦶", position: 1 },
       { word: "cook", meaning: "做饭", image: "👨‍🍳", position: 1 },
       { word: "good", meaning: "好的", image: "👍", position: 1 },
@@ -258,10 +258,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/uː_side.svg", view: "side", description: "侧面：舌后部充分抬高，双唇大幅前突" },
     ],
     words: [
-      { word: "moon", meaning: "月亮", image: "🌙", position: 0 },
-      { word: "blue", meaning: "蓝色", image: "🔵", position: 1 },
-      { word: "school", meaning: "学校", image: "🏫", position: 1 },
-      { word: "zoo", meaning: "动物园", image: "🦁", position: 0 },
+      { word: "moon", meaning: "月亮", image: "🌙", position: 1 },
+      { word: "blue", meaning: "蓝色", image: "🔵", position: 2 },
+      { word: "school", meaning: "学校", image: "🏫", position: 3 },
+      { word: "zoo", meaning: "动物园", image: "🦁", position: 1 },
     ],
   },
   {
@@ -282,10 +282,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ɜː_side.svg", view: "side", description: "侧面：舌中部抬起至口腔中央" },
     ],
     words: [
-      { word: "bird", meaning: "鸟", image: "🐦", position: 0 },
-      { word: "girl", meaning: "女孩", image: "👧", position: 0 },
-      { word: "work", meaning: "工作", image: "💼", position: 0 },
-      { word: "nurse", meaning: "护士", image: "👩‍⚕️", position: 0 },
+      { word: "bird", meaning: "鸟", image: "🐦", position: 1 },
+      { word: "girl", meaning: "女孩", image: "👧", position: 1 },
+      { word: "work", meaning: "工作", image: "💼", position: 1 },
+      { word: "nurse", meaning: "护士", image: "👩‍⚕️", position: 1 },
     ],
   },
   {
@@ -309,8 +309,8 @@ const phonemes: PhonemeSeed[] = [
     words: [
       { word: "banana", meaning: "香蕉", image: "🍌", position: 1 },
       { word: "about", meaning: "关于", image: "ℹ️", position: 0 },
-      { word: "teacher", meaning: "老师", image: "👩‍🏫", position: 2 },
-      { word: "panda", meaning: "熊猫", image: "🐼", position: 1 },
+      { word: "teacher", meaning: "老师", image: "👩‍🏫", position: 5 },
+      { word: "panda", meaning: "熊猫", image: "🐼", position: 4 },
     ],
   },
 
@@ -336,9 +336,9 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/eɪ_side.svg", view: "side", description: "侧面：舌位从低向高滑动" },
     ],
     words: [
-      { word: "cake", meaning: "蛋糕", image: "🎂", position: 0 },
-      { word: "rain", meaning: "雨", image: "🌧️", position: 0 },
-      { word: "play", meaning: "玩", image: "🎮", position: 0 },
+      { word: "cake", meaning: "蛋糕", image: "🎂", position: 1 },
+      { word: "rain", meaning: "雨", image: "🌧️", position: 1 },
+      { word: "play", meaning: "玩", image: "🎮", position: 2 },
       { word: "eight", meaning: "八", image: "8️⃣", position: 0 },
     ],
   },
@@ -360,10 +360,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/aɪ_side.svg", view: "side", description: "侧面：舌位从低到高，由后向前" },
     ],
     words: [
-      { word: "fly", meaning: "飞", image: "✈️", position: 0 },
-      { word: "five", meaning: "五", image: "5️⃣", position: 0 },
-      { word: "rice", meaning: "米饭", image: "🍚", position: 0 },
-      { word: "bike", meaning: "自行车", image: "🚲", position: 0 },
+      { word: "fly", meaning: "飞", image: "✈️", position: 2 },
+      { word: "five", meaning: "五", image: "5️⃣", position: 1 },
+      { word: "rice", meaning: "米饭", image: "🍚", position: 1 },
+      { word: "bike", meaning: "自行车", image: "🚲", position: 1 },
     ],
   },
   {
@@ -409,9 +409,9 @@ const phonemes: PhonemeSeed[] = [
     ],
     words: [
       { word: "boat", meaning: "船", image: "⛵", position: 0 },
-      { word: "snow", meaning: "雪", image: "❄️", position: 0 },
-      { word: "home", meaning: "家", image: "🏠", position: 0 },
-      { word: "nose", meaning: "鼻子", image: "👃", position: 0 },
+      { word: "snow", meaning: "雪", image: "❄️", position: 2 },
+      { word: "home", meaning: "家", image: "🏠", position: 1 },
+      { word: "nose", meaning: "鼻子", image: "👃", position: 1 },
     ],
   },
   {
@@ -434,7 +434,7 @@ const phonemes: PhonemeSeed[] = [
     words: [
       { word: "cow", meaning: "奶牛", image: "🐄", position: 0 },
       { word: "house", meaning: "房子", image: "🏠", position: 0 },
-      { word: "cloud", meaning: "云", image: "☁️", position: 0 },
+      { word: "cloud", meaning: "云", image: "☁️", position: 2 },
       { word: "mouse", meaning: "老鼠", image: "🐭", position: 0 },
     ],
   },
@@ -603,7 +603,7 @@ const phonemes: PhonemeSeed[] = [
       { word: "dog", meaning: "狗", image: "🐕", position: 0 },
       { word: "door", meaning: "门", image: "🚪", position: 0 },
       { word: "red", meaning: "红色", image: "🔴", position: 2 },
-      { word: "bird", meaning: "鸟", image: "🐦", position: 2 },
+      { word: "bird", meaning: "鸟", image: "🐦", position: 3 },
     ],
   },
   {
@@ -626,7 +626,7 @@ const phonemes: PhonemeSeed[] = [
     words: [
       { word: "cat", meaning: "猫", image: "🐱", position: 0 },
       { word: "cake", meaning: "蛋糕", image: "🎂", position: 0 },
-      { word: "book", meaning: "书", image: "📖", position: 2 },
+      { word: "book", meaning: "书", image: "📖", position: 3 },
       { word: "cup", meaning: "杯子", image: "☕", position: 0 },
     ],
   },
@@ -723,7 +723,7 @@ const phonemes: PhonemeSeed[] = [
     ],
     words: [
       { word: "three", meaning: "三", image: "3️⃣", position: 0 },
-      { word: "mouth", meaning: "嘴巴", image: "👄", position: 2 },
+      { word: "mouth", meaning: "嘴巴", image: "👄", position: 3 },
       { word: "think", meaning: "思考", image: "🤔", position: 0 },
       { word: "tooth", meaning: "牙齿", image: "🦷", position: 2 },
     ],
@@ -745,8 +745,8 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ð_side.svg", view: "side", description: "侧面：口型与 /θ/ 相同，但声带振动" },
     ],
     words: [
-      { word: "mother", meaning: "妈妈", image: "👩", position: 1 },
-      { word: "father", meaning: "爸爸", image: "👨", position: 1 },
+      { word: "mother", meaning: "妈妈", image: "👩", position: 2 },
+      { word: "father", meaning: "爸爸", image: "👨", position: 2 },
       { word: "this", meaning: "这个", image: "👉", position: 0 },
       { word: "that", meaning: "那个", image: "☝️", position: 0 },
     ],
@@ -772,7 +772,7 @@ const phonemes: PhonemeSeed[] = [
       { word: "sun", meaning: "太阳", image: "☀️", position: 0 },
       { word: "star", meaning: "星星", image: "⭐", position: 0 },
       { word: "school", meaning: "学校", image: "🏫", position: 0 },
-      { word: "mouse", meaning: "老鼠", image: "🐭", position: 2 },
+      { word: "mouse", meaning: "老鼠", image: "🐭", position: 3 },
     ],
   },
   {
@@ -815,7 +815,7 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ʃ_side.svg", view: "side", description: "侧面：舌尖靠近上齿龈后部" },
     ],
     words: [
-      { word: "fish", meaning: "鱼", image: "🐟", position: 1 },
+      { word: "fish", meaning: "鱼", image: "🐟", position: 2 },
       { word: "ship", meaning: "船", image: "🚢", position: 0 },
       { word: "shoe", meaning: "鞋", image: "👟", position: 0 },
       { word: "sheep", meaning: "绵羊", image: "🐑", position: 0 },
@@ -838,7 +838,7 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ʒ_side.svg", view: "side", description: "侧面：口型与 /ʃ/ 相同，但声带振动" },
     ],
     words: [
-      { word: "television", meaning: "电视", image: "📺", position: 3 },
+      { word: "television", meaning: "电视", image: "📺", position: 6 },
       { word: "usually", meaning: "通常", image: "🔄", position: 1 },
     ],
   },
@@ -890,8 +890,8 @@ const phonemes: PhonemeSeed[] = [
     words: [
       { word: "chair", meaning: "椅子", image: "🪑", position: 0 },
       { word: "chicken", meaning: "鸡", image: "🐔", position: 0 },
-      { word: "teacher", meaning: "老师", image: "👩‍🏫", position: 1 },
-      { word: "lunch", meaning: "午餐", image: "🍱", position: 2 },
+      { word: "teacher", meaning: "老师", image: "👩‍🏫", position: 3 },
+      { word: "lunch", meaning: "午餐", image: "🍱", position: 3 },
     ],
   },
   {
@@ -911,8 +911,8 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/dʒ_side.svg", view: "side", description: "侧面：口型与 /tʃ/ 相同，但声带振动" },
     ],
     words: [
-      { word: "orange", meaning: "橙子", image: "🍊", position: 1 },
-      { word: "bridge", meaning: "桥", image: "🌉", position: 1 },
+      { word: "orange", meaning: "橙子", image: "🍊", position: 4 },
+      { word: "bridge", meaning: "桥", image: "🌉", position: 3 },
       { word: "juice", meaning: "果汁", image: "🧃", position: 0 },
       { word: "jump", meaning: "跳", image: "🦘", position: 0 },
     ],
@@ -942,7 +942,7 @@ const phonemes: PhonemeSeed[] = [
       { word: "moon", meaning: "月亮", image: "🌙", position: 0 },
       { word: "mother", meaning: "妈妈", image: "👩", position: 0 },
       { word: "mouse", meaning: "老鼠", image: "🐭", position: 0 },
-      { word: "home", meaning: "家", image: "🏠", position: 1 },
+      { word: "home", meaning: "家", image: "🏠", position: 2 },
     ],
   },
   {
@@ -966,7 +966,7 @@ const phonemes: PhonemeSeed[] = [
       { word: "nose", meaning: "鼻子", image: "👃", position: 0 },
       { word: "nine", meaning: "九", image: "9️⃣", position: 0 },
       { word: "sun", meaning: "太阳", image: "☀️", position: 2 },
-      { word: "green", meaning: "绿色", image: "🟢", position: 3 },
+      { word: "green", meaning: "绿色", image: "🟢", position: 4 },
     ],
   },
   {
@@ -988,10 +988,10 @@ const phonemes: PhonemeSeed[] = [
       { imageUrl: "/assets/images/mouth/ŋ_side.svg", view: "side", description: "侧面：舌后部抵软腭，鼻腔通气" },
     ],
     words: [
-      { word: "sing", meaning: "唱歌", image: "🎤", position: 1 },
-      { word: "king", meaning: "国王", image: "👑", position: 1 },
-      { word: "long", meaning: "长的", image: "📏", position: 1 },
-      { word: "monkey", meaning: "猴子", image: "🐒", position: 1 },
+      { word: "sing", meaning: "唱歌", image: "🎤", position: 2 },
+      { word: "king", meaning: "国王", image: "👑", position: 2 },
+      { word: "long", meaning: "长的", image: "📏", position: 2 },
+      { word: "monkey", meaning: "猴子", image: "🐒", position: 2 },
     ],
   },
 
@@ -1018,8 +1018,8 @@ const phonemes: PhonemeSeed[] = [
     ],
     words: [
       { word: "lion", meaning: "狮子", image: "🦁", position: 0 },
-      { word: "ball", meaning: "球", image: "⚽", position: 1 },
-      { word: "apple", meaning: "苹果", image: "🍎", position: 1 },
+      { word: "ball", meaning: "球", image: "⚽", position: 2 },
+      { word: "apple", meaning: "苹果", image: "🍎", position: 3 },
       { word: "blue", meaning: "蓝色", image: "🔵", position: 0 },
     ],
   },

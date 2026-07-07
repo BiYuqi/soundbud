@@ -27,7 +27,7 @@ export function RelatedWords({ words }: RelatedWordsProps) {
           <button
             key={w.id}
             type="button"
-            onClick={() => navigate(`/word/${w.id}`)}
+            onClick={() => navigate(`/learn/word/${w.id}`)}
             className="flex flex-col items-center gap-1.5 bg-white border border-gray-200 rounded-xl
                        p-3 transition-all duration-200 hover:shadow-md hover:border-primary-300
                        hover:-translate-y-0.5 active:scale-95 cursor-pointer

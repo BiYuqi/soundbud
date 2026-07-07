@@ -30,7 +30,7 @@ export function PhonemeCard({ phoneme }: PhonemeCardProps) {
   return (
     <button
       type="button"
-      onClick={() => navigate(`/phoneme/${phoneme.id}`)}
+      onClick={() => navigate(`/learn/phoneme/${phoneme.id}`)}
       className="relative flex flex-col items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white p-4 transition-all duration-200 hover:shadow-md hover:border-primary-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer min-h-[120px] focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"
       aria-label={`${t("nav.learn")} ${phoneme.symbol}`}
     >

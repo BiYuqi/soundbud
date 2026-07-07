@@ -121,6 +121,17 @@ const en: Translations = {
   "detail.enlarge": "Click to enlarge",
   "detail.closeLightbox": "Close",
 
+  // Word Detail
+  "word.back": "Back",
+  "word.breakdown": "Phoneme Breakdown",
+  "word.letter": "Letter",
+  "word.phoneme": "Phoneme",
+  "word.playWord": "Play word pronunciation",
+  "word.relatedWords": "Related Words",
+  "word.relatedHint": "These words share phonemes with the current word. Learn them together!",
+  "word.notFound": "Word Not Found",
+  "word.notFoundMessage": "This word doesn't exist. Let's try another!",
+
   // Profile
   "profile.comingSoon": "Profile page coming soon",
 

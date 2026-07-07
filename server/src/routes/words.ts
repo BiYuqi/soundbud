@@ -108,6 +108,7 @@ export default async function wordRoutes(fastify: FastifyInstance): Promise<void
       const minimalPairs = relatedWords.map((rw) => {
         const commonLink = rw.phonemeLinks.find((l) => phonemeIds.includes(l.phonemeId));
         return {
+          id: rw.id,
           word: rw.word,
           meaning: rw.meaning,
           phoneme: commonLink?.phoneme.symbol ?? null,

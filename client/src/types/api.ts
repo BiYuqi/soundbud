@@ -99,6 +99,7 @@ export interface PhonemeBreakdownItem {
 }
 
 export interface MinimalPair {
+  id: number;
   word: string;
   meaning: string;
   phoneme: string;
