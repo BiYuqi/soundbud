@@ -11,7 +11,7 @@
 |---|------------------------|------------------------------|------|------|
 | 1 | 01-project-setup       | client + server 项目骨架      | ✅   | —    |
 | 2 | 02-data-layer          | Prisma schema + 种子数据 + API | ✅   | 1    |
-| 3 | 03-phoneme-list        | 学习地图页面                  | ⬜   | 2    |
+| 3 | 03-phoneme-list        | 学习地图页面                  | ✅   | 2    |
 | 4 | 04-phoneme-detail      | 音标详情（发音+口型+单词）     | ⬜   | 3    |
 | 5 | 05-word-association    | 单词详情 + 音标拆解           | ⬜   | 4    |
 | 6 | 06-practice-system     | 四种练习模式                  | ⬜   | 4    |
