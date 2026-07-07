@@ -14,9 +14,14 @@ type LoadState =
   | { status: "error"; message: string }
   | { status: "success"; stats: StatsResponse; progress: ProgressResponse };
 
+const ONBOARDING_DISMISSED_KEY = "phono-kids-onboarding-dismissed";
+
 export function DashboardPage() {
   const t = useT();
   const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
+  const [onboardingDismissed, setOnboardingDismissed] = useState(
+    () => localStorage.getItem(ONBOARDING_DISMISSED_KEY) === "true",
+  );
 
   const fetchData = useCallback(async () => {
     setLoadState({ status: "loading" });
@@ -77,9 +82,23 @@ export function DashboardPage() {
         {t("dashboard.welcome")}
       </h1>
 
-      {/* Onboarding banner — shown when no progress at all */}
-      {progress.summary.completed === 0 && progress.summary.learning === 0 && (
-        <div className="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl border-2 border-primary-200 p-6 text-center animate-pop-in">
+      {/* Onboarding banner — shown when no progress and not dismissed */}
+      {!onboardingDismissed && progress.summary.completed === 0 && progress.summary.learning === 0 && (
+        <div className="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl border-2 border-primary-200 p-6 text-center animate-pop-in relative">
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.setItem(ONBOARDING_DISMISSED_KEY, "true");
+              setOnboardingDismissed(true);
+            }}
+            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white border border-gray-200
+                       text-gray-400 hover:text-gray-600 hover:border-gray-300
+                       flex items-center justify-center text-sm font-bold
+                       transition-colors cursor-pointer"
+            aria-label={t("profile.cancel")}
+          >
+            ✕
+          </button>
           <span className="text-5xl mb-3 block">🚀</span>
           <h2 className="text-xl font-bold text-primary-600">
             {t("dashboard.onboardingTitle")}

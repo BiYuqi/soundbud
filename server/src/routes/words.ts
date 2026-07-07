@@ -34,6 +34,7 @@ export default async function wordRoutes(fastify: FastifyInstance): Promise<void
         id: w.id,
         word: w.word,
         meaning: w.meaning,
+        phonetic: w.phonetic,
         image: w.image,
         audioUrl: w.audio,
         phonemes: w.phonemeLinks.map((link) => ({
@@ -121,6 +122,7 @@ export default async function wordRoutes(fastify: FastifyInstance): Promise<void
           id: word.id,
           word: word.word,
           meaning: word.meaning,
+          phonetic: word.phonetic,
           image: word.image,
           audioUrl: word.audio,
           phonemeBreakdown,

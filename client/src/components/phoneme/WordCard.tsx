@@ -4,6 +4,7 @@ import { AudioPlayer } from "./AudioPlayer";
 interface WordCardProps {
   word: string;
   meaning: string;
+  phonetic: string | null;
   image: string | null;
   audioUrl: string | null;
   phonemes?: Array<{ id: number; symbol: string }>;
@@ -13,6 +14,7 @@ interface WordCardProps {
 export function WordCard({
   word,
   meaning,
+  phonetic,
   image,
   audioUrl,
   phonemes,
@@ -44,6 +46,9 @@ export function WordCard({
             <h3 className="text-2xl font-extrabold text-gray-800 tracking-wide">
               {word}
             </h3>
+            {phonetic && (
+              <p className="text-sm text-primary-400 font-mono mt-0.5">{phonetic}</p>
+            )}
             <p className="text-sm text-gray-400 mt-0.5">{meaning}</p>
           </button>
 

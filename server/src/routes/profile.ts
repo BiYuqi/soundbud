@@ -19,25 +19,13 @@ export default async function profileRoutes(fastify: FastifyInstance): Promise<v
         });
       }
 
-      // Check nickname uniqueness if changing
-      if (nickname) {
-        const existing = await prisma.user.findFirst({
-          where: { nickname, id: { not: userId } },
-        });
-        if (existing) {
-          return reply.status(409).send({
-            error: { code: "CONFLICT", message: "Nickname already taken" },
-          });
-        }
-      }
-
       const updated = await prisma.user.update({
         where: { id: userId },
         data: {
           ...(nickname !== undefined && { nickname }),
           ...(avatar !== undefined && { avatar }),
         },
-        select: { id: true, nickname: true, avatar: true },
+        select: { id: true, username: true, nickname: true, avatar: true },
       });
 
       return reply.send({ user: updated });

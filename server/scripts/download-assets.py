@@ -23,7 +23,7 @@ BASE_URL = "https://www.yyybabc.com"
 # ../assets/vowel_video/i.mp4 → https://www.yyybabc.com/assets/vowel_video/i.mp4
 
 DELAY = 2  # 下载间隔（秒）
-SKIP_WORDS = True  # 跳过单词音频（可选资源）
+SKIP_WORDS = False  # 下载单词音频
 
 # 音标符号映射：网站符号 → 标准符号
 SYMBOL_MAP = {

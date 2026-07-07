@@ -156,7 +156,18 @@ export function PracticePage() {
           <span>
             {t("practice.question")} {questionNumber}/{questions.length}
           </span>
-          <span>{practiceType && t(`practice.${practiceType === "listen" ? "listenMatch" : practiceType === "match" ? "matchMode" : practiceType === "spell" ? "spellIt" : "minimalPairs"}`)}</span>
+          <div className="flex items-center gap-3">
+            <span>{practiceType && t(`practice.${practiceType === "listen" ? "listenMatch" : practiceType === "match" ? "matchMode" : practiceType === "spell" ? "spellIt" : "minimalPairs"}`)}</span>
+            <button
+              type="button"
+              onClick={reset}
+              className="px-3 py-1 rounded-full bg-gray-100 text-gray-400 text-xs font-bold
+                         hover:bg-red-50 hover:text-red-500 transition-colors cursor-pointer
+                         focus:outline-none focus-visible:ring-2 focus-visible:ring-red-200"
+            >
+              ✕ {t("practice.exit")}
+            </button>
+          </div>
         </div>
         {/* Progress bar */}
         <div className="h-3 bg-gray-100 rounded-full overflow-hidden">

@@ -65,7 +65,7 @@ export async function getPhonemeById(phonemeId: number, userId: number) {
       wordLinks: {
         include: {
           word: {
-            select: { id: true, word: true, meaning: true, image: true, audio: true },
+            select: { id: true, word: true, meaning: true, phonetic: true, image: true, audio: true },
           },
         },
         orderBy: { position: "asc" },
@@ -102,6 +102,7 @@ export async function getPhonemeById(phonemeId: number, userId: number) {
     id: wl.word.id,
     word: wl.word.word,
     meaning: wl.word.meaning,
+    phonetic: wl.word.phonetic,
     image: wl.word.image,
     audio: wl.word.audio,
     position: wl.position,

@@ -151,6 +151,9 @@ export function WordDetailPage() {
             <h1 className="text-4xl font-extrabold text-gray-800 tracking-wide mb-1">
               {word.word}
             </h1>
+            {word.phonetic && (
+              <p className="text-lg text-primary-400 font-mono mb-1">{word.phonetic}</p>
+            )}
             <p className="text-lg text-gray-400">{word.meaning}</p>
           </div>
         </div>

@@ -243,14 +243,14 @@ export function PhonemeDetailPage() {
         <MouthShapeViewer mouthShapes={phoneme.mouthShapes} />
       </section>
 
-      {/* ── Pronunciation tips ── */}
-      <section className="bg-white rounded-2xl border border-gray-200 p-6">
-        <PronunciationTips tips={phoneme.pronunciationTips} />
-      </section>
-
       {/* ── Related words ── */}
       <section className="bg-white rounded-2xl border border-gray-200 p-6">
         <RelatedWords words={phoneme.words} />
+      </section>
+
+      {/* ── Pronunciation tips ── */}
+      <section className="bg-white rounded-2xl border border-gray-200 p-6">
+        <PronunciationTips tips={phoneme.pronunciationTips} />
       </section>
 
       {/* ── Start practice CTA ── */}

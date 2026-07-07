@@ -2,8 +2,9 @@ import { api } from "./client";
 import type { AuthResponse } from "../types/api";
 
 export interface AuthParams {
-  nickname: string;
+  username: string;
   password: string;
+  nickname?: string;
 }
 
 export function login(params: AuthParams): Promise<AuthResponse> {

@@ -129,9 +129,14 @@ export function ProfilePage() {
           </div>
         )}
 
+        {/* Username (read-only) */}
+        <div className="mt-3">
+          <p className="text-xs text-gray-400 mb-1">@{user?.username}</p>
+        </div>
+
         {/* Nickname */}
         {editingNickname ? (
-          <div className="mt-3 flex items-center justify-center gap-2">
+          <div className="mt-1 flex items-center justify-center gap-2">
             <input
               type="text"
               value={nicknameInput}
@@ -166,7 +171,7 @@ export function ProfilePage() {
             </button>
           </div>
         ) : (
-          <div className="mt-3">
+          <div className="mt-1">
             <h2 className="text-2xl font-bold text-gray-800 inline">
               {user?.nickname ?? t("profile.guest")}
             </h2>

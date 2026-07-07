@@ -13,7 +13,7 @@ export async function getAllProgress(userId: number) {
 
   const completed = progress.filter((p) => p.status === "completed").length;
   const learning = progress.filter((p) => p.status === "learning").length;
-  const totalPhonemes = 44;
+  const totalPhonemes = await prisma.phoneme.count();
   const notStarted = totalPhonemes - progress.length;
 
   return {

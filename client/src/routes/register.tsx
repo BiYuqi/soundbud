@@ -7,6 +7,7 @@ export function RegisterPage() {
   const t = useT();
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [username, setUsername] = useState("");
   const [nickname, setNickname] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -16,8 +17,8 @@ export function RegisterPage() {
     e.preventDefault();
     setError(null);
 
-    if (!nickname.trim()) {
-      setError(t("register.nicknameRequired"));
+    if (!username.trim()) {
+      setError(t("register.usernameRequired"));
       return;
     }
     if (password.length < 6) {
@@ -27,7 +28,7 @@ export function RegisterPage() {
 
     setIsSubmitting(true);
     try {
-      await register({ nickname: nickname.trim(), password });
+      await register({ username: username.trim(), password, nickname: nickname.trim() || undefined });
       navigate("/learn");
     } catch (err: unknown) {
       const msg =
@@ -44,7 +45,6 @@ export function RegisterPage() {
     <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4">🌟</div>
           <h1 className="text-3xl font-bold text-fun-sky font-display">
             {t("register.title")}
           </h1>
@@ -57,10 +57,28 @@ export function RegisterPage() {
         >
           <div>
             <label
+              htmlFor="reg-username"
+              className="block text-sm font-bold text-gray-700 mb-1.5"
+            >
+              {t("register.usernameLabel")}
+            </label>
+            <input
+              id="reg-username"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder={t("register.usernamePlaceholder")}
+              autoComplete="username"
+              className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 bg-gray-50 text-lg font-medium text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-4 focus:ring-sky-200 focus:border-sky-400 transition-all"
+            />
+          </div>
+
+          <div>
+            <label
               htmlFor="reg-nickname"
               className="block text-sm font-bold text-gray-700 mb-1.5"
             >
-              {t("register.nicknameLabel")}
+              {t("register.nicknameLabel")} <span className="text-gray-300 font-normal">({t("register.optional")})</span>
             </label>
             <input
               id="reg-nickname"
@@ -68,7 +86,6 @@ export function RegisterPage() {
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
               placeholder={t("register.nicknamePlaceholder")}
-              autoComplete="username"
               className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 bg-gray-50 text-lg font-medium text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-4 focus:ring-sky-200 focus:border-sky-400 transition-all"
             />
           </div>

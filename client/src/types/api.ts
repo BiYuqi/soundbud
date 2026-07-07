@@ -1,6 +1,7 @@
 // Auth
 export interface UserResponse {
   id: number;
+  username: string;
   nickname: string;
   avatar: string | null;
 }
@@ -56,6 +57,7 @@ export interface PhonemeDetailWord {
   id: number;
   word: string;
   meaning: string;
+  phonetic: string | null;
   image: string | null;
   audio: string | null;
   position: number;
@@ -86,6 +88,7 @@ export interface WordListItem {
   id: number;
   word: string;
   meaning: string;
+  phonetic: string | null;
   image: string | null;
   audioUrl: string | null;
   phonemes: WordPhonemeLink[];
@@ -110,6 +113,7 @@ export interface WordDetail {
   id: number;
   word: string;
   meaning: string;
+  phonetic: string | null;
   image: string | null;
   audioUrl: string | null;
   phonemeBreakdown: PhonemeBreakdownItem[];

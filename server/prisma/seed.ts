@@ -17,13 +17,10 @@ interface PhonemeSeed {
   sortOrder: number;
   tips: string;
   mouthShapes: { imageUrl: string; view: string; description: string }[];
-  words: { word: string; meaning: string; image: string; position: number }[];
+  words: { word: string; meaning: string; image: string; phonetic: string; audio: string; position: number }[];
 }
 
 const phonemes: PhonemeSeed[] = [
-  // =====================
-  // Vowels — Monophthongs (12)
-  // =====================
   {
     symbol: "/iː/",
     type: "vowel",
@@ -38,13 +35,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「衣」但更长更紧",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/iː.mp4", view: "front", description: "正面：嘴角向两侧展开，嘴唇扁平" }
+        { imageUrl: "/assets/video/mouth/iː.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "see", meaning: "看见", image: "👁️", position: 1 },
-      { word: "green", meaning: "绿色", image: "🟢", position: 2 },
-      { word: "sheep", meaning: "绵羊", image: "🐑", position: 2 },
-      { word: "tree", meaning: "树", image: "🌳", position: 2 },
+      { word: "bee", meaning: "蜜蜂", image: "🐝", phonetic: "/biː/", audio: "/assets/audio/words/bee.aac", position: 1 },
+      { word: "read", meaning: "阅读", image: "📖", phonetic: "/riːd/", audio: "/assets/audio/words/read.aac", position: 2 },
+      { word: "we", meaning: "我们", image: "👥", phonetic: "/wiː/", audio: "/assets/audio/words/we.aac", position: 1 },
     ],
   },
   {
@@ -61,13 +57,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「一」但更短更松",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɪ.mp4", view: "front", description: "正面：嘴角微展，比 /iː/ 放松" }
+        { imageUrl: "/assets/video/mouth/ɪ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "fish", meaning: "鱼", image: "🐟", position: 1 },
-      { word: "big", meaning: "大的", image: "🦖", position: 1 },
-      { word: "pig", meaning: "猪", image: "🐷", position: 1 },
-      { word: "sit", meaning: "坐", image: "🪑", position: 1 },
+      { word: "fish", meaning: "鱼", image: "🐟", phonetic: "/fɪʃ/", audio: "/assets/audio/words/fish.aac", position: 1 },
+      { word: "little", meaning: "小的", image: "🤏", phonetic: "/ˈlɪt.əl/", audio: "/assets/audio/words/little.aac", position: 1 },
+      { word: "sit", meaning: "坐", image: "🪑", phonetic: "/sɪt/", audio: "/assets/audio/words/sit.aac", position: 1 },
     ],
   },
   {
@@ -84,13 +79,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「诶」但更短",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/e.mp4", view: "front", description: "正面：嘴巴自然张开，上下齿间约一食指宽" }
+        { imageUrl: "/assets/video/mouth/e.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "bed", meaning: "床", image: "🛏️", position: 1 },
-      { word: "red", meaning: "红色", image: "🔴", position: 1 },
-      { word: "egg", meaning: "鸡蛋", image: "🥚", position: 0 },
-      { word: "pen", meaning: "笔", image: "🖊️", position: 1 },
+      { word: "bed", meaning: "床", image: "🛏️", phonetic: "/bed/", audio: "/assets/audio/words/bed.aac", position: 1 },
+      { word: "egg", meaning: "鸡蛋", image: "🥚", phonetic: "/eɡ/", audio: "/assets/audio/words/egg.aac", position: 0 },
+      { word: "red", meaning: "红色", image: "🔴", phonetic: "/red/", audio: "/assets/audio/words/red.aac", position: 1 },
     ],
   },
   {
@@ -107,13 +101,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「安」的前半部分但开口更大",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/æ.mp4", view: "front", description: "正面：嘴巴充分张开，上下齿间距大" }
+        { imageUrl: "/assets/video/mouth/æ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "cat", meaning: "猫", image: "🐱", position: 1 },
-      { word: "apple", meaning: "苹果", image: "🍎", position: 0 },
-      { word: "hat", meaning: "帽子", image: "🎩", position: 1 },
-      { word: "bag", meaning: "包", image: "🎒", position: 1 },
+      { word: "ant", meaning: "蚂蚁", image: "🐜", phonetic: "/ænt/", audio: "/assets/audio/words/ant.aac", position: 0 },
+      { word: "lamb", meaning: "羊羔", image: "🐑", phonetic: "/læm/", audio: "/assets/audio/words/lamb.aac", position: 1 },
+      { word: "mass", meaning: "大量", image: "📦", phonetic: "/mæs/", audio: "/assets/audio/words/mass.aac", position: 1 },
     ],
   },
   {
@@ -130,13 +123,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「啊」但更短更靠后",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ʌ.mp4", view: "front", description: "正面：嘴巴自然微张，上下齿间距一小指" }
+        { imageUrl: "/assets/video/mouth/ʌ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "cup", meaning: "杯子", image: "☕", position: 1 },
-      { word: "sun", meaning: "太阳", image: "☀️", position: 1 },
-      { word: "bus", meaning: "公交车", image: "🚌", position: 1 },
-      { word: "duck", meaning: "鸭子", image: "🦆", position: 1 },
+      { word: "bus", meaning: "公交车", image: "🚌", phonetic: "/bʌs/", audio: "/assets/audio/words/bus.aac", position: 1 },
+      { word: "cup", meaning: "杯子", image: "☕", phonetic: "/kʌp/", audio: "/assets/audio/words/cup.aac", position: 1 },
+      { word: "sun", meaning: "太阳", image: "☀️", phonetic: "/sʌn/", audio: "/assets/audio/words/sun.aac", position: 1 },
     ],
   },
   {
@@ -153,13 +145,12 @@ const phonemes: PhonemeSeed[] = [
       "类似医生检查喉咙时的「啊」",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɑː.mp4", view: "front", description: "正面：嘴巴张大呈圆形，可见喉咙" }
+        { imageUrl: "/assets/video/mouth/ɑː.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "car", meaning: "汽车", image: "🚗", position: 1 },
-      { word: "star", meaning: "星星", image: "⭐", position: 2 },
-      { word: "heart", meaning: "心", image: "❤️", position: 1 },
-      { word: "dark", meaning: "黑暗", image: "🌑", position: 1 },
+      { word: "father", meaning: "爸爸", image: "👨", phonetic: "/ˈfɑː.ðər/", audio: "/assets/audio/words/father.aac", position: 1 },
+      { word: "mark", meaning: "标记", image: "✏️", phonetic: "/mɑːk/", audio: "/assets/audio/words/mark.aac", position: 2 },
+      { word: "shark", meaning: "鲨鱼", image: "🦈", phonetic: "/ʃɑːk/", audio: "/assets/audio/words/shark.aac", position: 2 },
     ],
   },
   {
@@ -176,13 +167,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「哦」但开口更大",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɒ.mp4", view: "front", description: "正面：嘴巴张大，双唇略圆" }
+        { imageUrl: "/assets/video/mouth/ɒ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "dog", meaning: "狗", image: "🐕", position: 1 },
-      { word: "hot", meaning: "热的", image: "🔥", position: 1 },
-      { word: "box", meaning: "盒子", image: "📦", position: 1 },
-      { word: "clock", meaning: "时钟", image: "🕐", position: 2 },
+      { word: "box", meaning: "盒子", image: "📦", phonetic: "/bɒks/", audio: "/assets/audio/words/box.aac", position: 1 },
+      { word: "dog", meaning: "狗", image: "🐕", phonetic: "/dɒɡ/", audio: "/assets/audio/words/dog.aac", position: 1 },
+      { word: "stop", meaning: "停止", image: "🛑", phonetic: "/stɒp/", audio: "/assets/audio/words/stop.aac", position: 2 },
     ],
   },
   {
@@ -199,13 +189,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「哦」但更长，嘴唇更圆更突出",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɔː.mp4", view: "front", description: "正面：双唇收圆突出呈小圆形" }
+        { imageUrl: "/assets/video/mouth/ɔː.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "door", meaning: "门", image: "🚪", position: 1 },
-      { word: "horse", meaning: "马", image: "🐴", position: 1 },
-      { word: "ball", meaning: "球", image: "⚽", position: 1 },
-      { word: "four", meaning: "四", image: "4️⃣", position: 1 },
+      { word: "board", meaning: "板子", image: "🪧", phonetic: "/bɔːd/", audio: "/assets/audio/words/board.aac", position: 2 },
+      { word: "caught", meaning: "抓住", image: "🤚", phonetic: "/kɔːt/", audio: "/assets/audio/words/caught.aac", position: 2 },
+      { word: "walk", meaning: "走路", image: "🚶", phonetic: "/wɔːk/", audio: "/assets/audio/words/walk.aac", position: 1 },
     ],
   },
   {
@@ -222,13 +211,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「屋」但更短更松",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ʊ.mp4", view: "front", description: "正面：双唇收圆微突，开口较小" }
+        { imageUrl: "/assets/video/mouth/ʊ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "book", meaning: "书", image: "📖", position: 1 },
-      { word: "foot", meaning: "脚", image: "🦶", position: 1 },
-      { word: "cook", meaning: "做饭", image: "👨‍🍳", position: 1 },
-      { word: "good", meaning: "好的", image: "👍", position: 1 },
+      { word: "book", meaning: "书", image: "📖", phonetic: "/bʊk/", audio: "/assets/audio/words/book.aac", position: 1 },
+      { word: "full", meaning: "满的", image: "🈵", phonetic: "/fʊl/", audio: "/assets/audio/words/full.aac", position: 1 },
+      { word: "good", meaning: "好的", image: "👍", phonetic: "/ɡʊd/", audio: "/assets/audio/words/good.aac", position: 2 },
     ],
   },
   {
@@ -245,13 +233,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「乌」但更长更紧，嘴唇更突出",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/uː.mp4", view: "front", description: "正面：双唇收圆突出，形成小圆孔" }
+        { imageUrl: "/assets/video/mouth/uː.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "moon", meaning: "月亮", image: "🌙", position: 1 },
-      { word: "blue", meaning: "蓝色", image: "🔵", position: 2 },
-      { word: "school", meaning: "学校", image: "🏫", position: 3 },
-      { word: "zoo", meaning: "动物园", image: "🦁", position: 1 },
+      { word: "cool", meaning: "酷", image: "😎", phonetic: "/kuːl/", audio: "/assets/audio/words/cool.aac", position: 1 },
+      { word: "rude", meaning: "粗鲁", image: "😤", phonetic: "/ruːd/", audio: "/assets/audio/words/rude.aac", position: 1 },
+      { word: "tooth", meaning: "牙齿", image: "🦷", phonetic: "/tuːθ/", audio: "/assets/audio/words/tooth.aac", position: 2 },
     ],
   },
   {
@@ -268,13 +255,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「饿」但舌位更高",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɜː.mp4", view: "front", description: "正面：嘴唇自然微张，不圆不扁" }
+        { imageUrl: "/assets/video/mouth/ɜː.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "bird", meaning: "鸟", image: "🐦", position: 1 },
-      { word: "girl", meaning: "女孩", image: "👧", position: 1 },
-      { word: "work", meaning: "工作", image: "💼", position: 1 },
-      { word: "nurse", meaning: "护士", image: "👩‍⚕️", position: 1 },
+      { word: "bird", meaning: "鸟", image: "🐦", phonetic: "/bɜːd/", audio: "/assets/audio/words/bird.aac", position: 2 },
+      { word: "word", meaning: "单词", image: "📝", phonetic: "/wɜːd/", audio: "/assets/audio/words/word.aac", position: 2 },
+      { word: "work", meaning: "工作", image: "💼", phonetic: "/wɜːk/", audio: "/assets/audio/words/work.aac", position: 2 },
     ],
   },
   {
@@ -292,19 +278,14 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「了」中的 e",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ə.mp4", view: "front", description: "正面：嘴唇自然微张，完全放松" }
+        { imageUrl: "/assets/video/mouth/ə.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "banana", meaning: "香蕉", image: "🍌", position: 1 },
-      { word: "about", meaning: "关于", image: "ℹ️", position: 0 },
-      { word: "teacher", meaning: "老师", image: "👩‍🏫", position: 5 },
-      { word: "panda", meaning: "熊猫", image: "🐼", position: 4 },
+      { word: "actor", meaning: "演员", image: "🎭", phonetic: "/ˈæk.tər/", audio: "/assets/audio/words/actor.aac", position: 4 },
+      { word: "center", meaning: "中心", image: "🎯", phonetic: "/ˈsen.tər/", audio: "/assets/audio/words/center.aac", position: 4 },
+      { word: "panda", meaning: "熊猫", image: "🐼", phonetic: "/ˈpæn.də/", audio: "/assets/audio/words/panda.aac", position: 4 },
     ],
   },
-
-  // =====================
-  // Vowels — Diphthongs (8)
-  // =====================
   {
     symbol: "/eɪ/",
     type: "vowel",
@@ -320,13 +301,12 @@ const phonemes: PhonemeSeed[] = [
       "嘴巴从开到合",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/eɪ.mp4", view: "front", description: "正面：从半开滑向微闭，嘴角展开" }
+        { imageUrl: "/assets/video/mouth/eɪ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "cake", meaning: "蛋糕", image: "🎂", position: 1 },
-      { word: "rain", meaning: "雨", image: "🌧️", position: 1 },
-      { word: "play", meaning: "玩", image: "🎮", position: 2 },
-      { word: "eight", meaning: "八", image: "8️⃣", position: 0 },
+      { word: "hate", meaning: "讨厌", image: "😠", phonetic: "/heɪt/", audio: "/assets/audio/words/hate.aac", position: 1 },
+      { word: "late", meaning: "迟到", image: "⏰", phonetic: "/leɪt/", audio: "/assets/audio/words/late.aac", position: 1 },
+      { word: "wait", meaning: "等待", image: "⏳", phonetic: "/weɪt/", audio: "/assets/audio/words/wait.aac", position: 1 },
     ],
   },
   {
@@ -343,13 +323,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「爱」但起始位置更开",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/aɪ.mp4", view: "front", description: "正面：从大开口滑向微闭" }
+        { imageUrl: "/assets/video/mouth/aɪ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "fly", meaning: "飞", image: "✈️", position: 2 },
-      { word: "five", meaning: "五", image: "5️⃣", position: 1 },
-      { word: "rice", meaning: "米饭", image: "🍚", position: 1 },
-      { word: "bike", meaning: "自行车", image: "🚲", position: 1 },
+      { word: "my", meaning: "我的", image: "🙋", phonetic: "/maɪ/", audio: "/assets/audio/words/my.aac", position: 1 },
+      { word: "why", meaning: "为什么", image: "❓", phonetic: "/waɪ/", audio: "/assets/audio/words/why.aac", position: 2 },
+      { word: "write", meaning: "写", image: "✍️", phonetic: "/raɪt/", audio: "/assets/audio/words/write.aac", position: 2 },
     ],
   },
   {
@@ -366,13 +345,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「奥伊」连读",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɔɪ.mp4", view: "front", description: "正面：嘴唇从圆滑向展" }
+        { imageUrl: "/assets/video/mouth/ɔɪ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "boy", meaning: "男孩", image: "👦", position: 0 },
-      { word: "toy", meaning: "玩具", image: "🧸", position: 0 },
-      { word: "coin", meaning: "硬币", image: "🪙", position: 0 },
-      { word: "noise", meaning: "噪音", image: "📢", position: 0 },
+      { word: "noise", meaning: "噪音", image: "📢", phonetic: "/nɔɪz/", audio: "/assets/audio/words/noise.aac", position: 0 },
+      { word: "oil", meaning: "油", image: "🛢️", phonetic: "/ɔɪl/", audio: "/assets/audio/words/oil.aac", position: 0 },
+      { word: "point", meaning: "点", image: "📍", phonetic: "/pɔɪnt/", audio: "/assets/audio/words/point.aac", position: 0 },
     ],
   },
   {
@@ -389,13 +367,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「欧」",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/əʊ.mp4", view: "front", description: "正面：嘴唇从微张滑向收圆" }
+        { imageUrl: "/assets/video/mouth/əʊ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "boat", meaning: "船", image: "⛵", position: 0 },
-      { word: "snow", meaning: "雪", image: "❄️", position: 2 },
-      { word: "home", meaning: "家", image: "🏠", position: 1 },
-      { word: "nose", meaning: "鼻子", image: "👃", position: 1 },
+      { word: "know", meaning: "知道", image: "🧠", phonetic: "/nəʊ/", audio: "/assets/audio/words/know.aac", position: 1 },
+      { word: "mode", meaning: "模式", image: "🔘", phonetic: "/məʊd/", audio: "/assets/audio/words/mode.aac", position: 1 },
+      { word: "pose", meaning: "姿势", image: "🧘", phonetic: "/pəʊz/", audio: "/assets/audio/words/pose.aac", position: 1 },
     ],
   },
   {
@@ -412,13 +389,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「傲」",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/aʊ.mp4", view: "front", description: "正面：从大开口滑向收圆" }
+        { imageUrl: "/assets/video/mouth/aʊ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "cow", meaning: "奶牛", image: "🐄", position: 0 },
-      { word: "house", meaning: "房子", image: "🏠", position: 0 },
-      { word: "cloud", meaning: "云", image: "☁️", position: 2 },
-      { word: "mouse", meaning: "老鼠", image: "🐭", position: 0 },
+      { word: "cloud", meaning: "云", image: "☁️", phonetic: "/klaʊd/", audio: "/assets/audio/words/cloud.aac", position: 2 },
+      { word: "mouse", meaning: "老鼠", image: "🐭", phonetic: "/maʊs/", audio: "/assets/audio/words/mouse.aac", position: 0 },
+      { word: "town", meaning: "城镇", image: "🏘️", phonetic: "/taʊn/", audio: "/assets/audio/words/town.aac", position: 1 },
     ],
   },
   {
@@ -435,13 +411,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「伊尔」连读但不卷舌",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ɪə.mp4", view: "front", description: "正面：嘴唇从微展滑向自然张开" }
+        { imageUrl: "/assets/video/mouth/ɪə.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "ear", meaning: "耳朵", image: "👂", position: 0 },
-      { word: "deer", meaning: "鹿", image: "🦌", position: 0 },
-      { word: "near", meaning: "附近", image: "📍", position: 0 },
-      { word: "hear", meaning: "听见", image: "🔊", position: 0 },
+      { word: "beer", meaning: "啤酒", image: "🍺", phonetic: "/bɪər/", audio: "/assets/audio/words/beer.aac", position: 1 },
+      { word: "deer", meaning: "鹿", image: "🦌", phonetic: "/dɪər/", audio: "/assets/audio/words/deer.aac", position: 1 },
+      { word: "mere", meaning: "仅仅", image: "🤏", phonetic: "/mɪər/", audio: "/assets/audio/words/mere.aac", position: 1 },
     ],
   },
   {
@@ -458,13 +433,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「埃尔」连读但不卷舌",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/eə.mp4", view: "front", description: "正面：从半开滑向自然微张" }
+        { imageUrl: "/assets/video/mouth/eə.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "bear", meaning: "熊", image: "🐻", position: 0 },
-      { word: "hair", meaning: "头发", image: "💇", position: 0 },
-      { word: "chair", meaning: "椅子", image: "🪑", position: 0 },
-      { word: "pear", meaning: "梨", image: "🍐", position: 0 },
+      { word: "bear", meaning: "熊", image: "🐻", phonetic: "/beər/", audio: "/assets/audio/words/bear.aac", position: 1 },
+      { word: "fare", meaning: "车费", image: "💰", phonetic: "/feər/", audio: "/assets/audio/words/fare.aac", position: 1 },
+      { word: "wear", meaning: "穿", image: "👗", phonetic: "/weər/", audio: "/assets/audio/words/wear.aac", position: 1 },
     ],
   },
   {
@@ -481,18 +455,14 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「乌尔」连读但不卷舌",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ʊə.mp4", view: "front", description: "正面：嘴唇从微圆滑向自然" }
+        { imageUrl: "/assets/video/mouth/ʊə.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "tour", meaning: "旅游", image: "🧳", position: 0 },
-      { word: "poor", meaning: "贫穷", image: "🪙", position: 0 },
-      { word: "sure", meaning: "确定", image: "✅", position: 0 },
+      { word: "poor", meaning: "贫穷", image: "🪙", phonetic: "/pʊər/", audio: "/assets/audio/words/poor.aac", position: 1 },
+      { word: "pure", meaning: "纯净", image: "💧", phonetic: "/pjʊər/", audio: "/assets/audio/words/pure.aac", position: 1 },
+      { word: "tour", meaning: "旅游", image: "🧳", phonetic: "/tʊər/", audio: "/assets/audio/words/tour.aac", position: 1 },
     ],
   },
-
-  // =====================
-  // Consonants — Plosives (6)
-  // =====================
   {
     symbol: "/p/",
     type: "consonant",
@@ -507,12 +477,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「泼」的声母但送气更强",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/p.mp4", view: "front", description: "正面：双唇紧闭后突然张开" }
+        { imageUrl: "/assets/video/mouth/p.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "pig", meaning: "猪", image: "🐷", position: 0 },
-      { word: "pen", meaning: "笔", image: "🖊️", position: 0 },
-      { word: "apple", meaning: "苹果", image: "🍎", position: 1 },
+      { word: "cup", meaning: "杯子", image: "☕", phonetic: "/kʌp/", audio: "/assets/audio/words/cup.aac", position: 2 },
+      { word: "put", meaning: "放", image: "👇", phonetic: "/pʊt/", audio: "/assets/audio/words/put.aac", position: 0 },
+      { word: "sip", meaning: "小口喝", image: "🥤", phonetic: "/sɪp/", audio: "/assets/audio/words/sip.aac", position: 2 },
     ],
   },
   {
@@ -528,13 +498,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「波」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/b.mp4", view: "front", description: "正面：双唇紧闭后张开，声带振动" }
+        { imageUrl: "/assets/video/mouth/b.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "book", meaning: "书", image: "📖", position: 0 },
-      { word: "bird", meaning: "鸟", image: "🐦", position: 0 },
-      { word: "baby", meaning: "宝宝", image: "👶", position: 0 },
-      { word: "ball", meaning: "球", image: "⚽", position: 0 },
+      { word: "bread", meaning: "面包", image: "🍞", phonetic: "/bred/", audio: "/assets/audio/words/bread.aac", position: 0 },
+      { word: "club", meaning: "俱乐部", image: "🏛️", phonetic: "/klʌb/", audio: "/assets/audio/words/club.aac", position: 3 },
+      { word: "lab", meaning: "实验室", image: "🧪", phonetic: "/læb/", audio: "/assets/audio/words/lab.aac", position: 2 },
     ],
   },
   {
@@ -551,13 +520,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「特」的声母但舌尖位置不同",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/t.mp4", view: "front", description: "正面：嘴巴微张，舌尖抵上齿龈" }
+        { imageUrl: "/assets/video/mouth/t.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "tea", meaning: "茶", image: "🍵", position: 0 },
-      { word: "toy", meaning: "玩具", image: "🧸", position: 0 },
-      { word: "cat", meaning: "猫", image: "🐱", position: 2 },
-      { word: "two", meaning: "二", image: "2️⃣", position: 0 },
+      { word: "today", meaning: "今天", image: "📆", phonetic: "/təˈdeɪ/", audio: "/assets/audio/words/today.aac", position: 0 },
+      { word: "tomorrow", meaning: "明天", image: "📅", phonetic: "/təˈmɒr.əʊ/", audio: "/assets/audio/words/tomorrow.aac", position: 0 },
+      { word: "top", meaning: "顶部", image: "🔝", phonetic: "/tɒp/", audio: "/assets/audio/words/top.aac", position: 0 },
     ],
   },
   {
@@ -573,13 +541,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「的」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/d.mp4", view: "front", description: "正面：舌尖抵上齿龈，声带振动" }
+        { imageUrl: "/assets/video/mouth/d.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "dog", meaning: "狗", image: "🐕", position: 0 },
-      { word: "door", meaning: "门", image: "🚪", position: 0 },
-      { word: "red", meaning: "红色", image: "🔴", position: 2 },
-      { word: "bird", meaning: "鸟", image: "🐦", position: 3 },
+      { word: "bed", meaning: "床", image: "🛏️", phonetic: "/bed/", audio: "/assets/audio/words/bed.aac", position: 2 },
+      { word: "card", meaning: "卡片", image: "🃏", phonetic: "/kɑːd/", audio: "/assets/audio/words/card.aac", position: 3 },
+      { word: "dog", meaning: "狗", image: "🐕", phonetic: "/dɒɡ/", audio: "/assets/audio/words/dog.aac", position: 0 },
     ],
   },
   {
@@ -596,13 +563,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「科」的声母但送气更强",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/k.mp4", view: "front", description: "正面：嘴巴微张，舌后部抬起" }
+        { imageUrl: "/assets/video/mouth/k.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "cat", meaning: "猫", image: "🐱", position: 0 },
-      { word: "cake", meaning: "蛋糕", image: "🎂", position: 0 },
-      { word: "book", meaning: "书", image: "📖", position: 3 },
-      { word: "cup", meaning: "杯子", image: "☕", position: 0 },
+      { word: "card", meaning: "卡片", image: "🃏", phonetic: "/kɑːd/", audio: "/assets/audio/words/card.aac", position: 0 },
+      { word: "cat", meaning: "猫", image: "🐱", phonetic: "/kæt/", audio: "/assets/audio/words/cat.aac", position: 0 },
+      { word: "cup", meaning: "杯子", image: "☕", phonetic: "/kʌp/", audio: "/assets/audio/words/cup.aac", position: 0 },
     ],
   },
   {
@@ -618,19 +584,14 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「哥」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/g.mp4", view: "front", description: "正面：口型与 /k/ 相同，声带振动" }
+        { imageUrl: "/assets/video/mouth/g.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "girl", meaning: "女孩", image: "👧", position: 0 },
-      { word: "green", meaning: "绿色", image: "🟢", position: 0 },
-      { word: "egg", meaning: "鸡蛋", image: "🥚", position: 1 },
-      { word: "dog", meaning: "狗", image: "🐕", position: 2 },
+      { word: "dig", meaning: "挖", image: "⛏️", phonetic: "/dɪɡ/", audio: "/assets/audio/words/dig.aac", position: 2 },
+      { word: "egg", meaning: "鸡蛋", image: "🥚", phonetic: "/eɡ/", audio: "/assets/audio/words/egg.aac", position: 2 },
+      { word: "gate", meaning: "大门", image: "🚪", phonetic: "/ɡeɪt/", audio: "/assets/audio/words/gate.aac", position: 0 },
     ],
   },
-
-  // =====================
-  // Consonants — Fricatives (9)
-  // =====================
   {
     symbol: "/f/",
     type: "consonant",
@@ -645,13 +606,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「佛」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/f.mp4", view: "front", description: "正面：上齿轻咬下唇" }
+        { imageUrl: "/assets/video/mouth/f.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "fish", meaning: "鱼", image: "🐟", position: 0 },
-      { word: "foot", meaning: "脚", image: "🦶", position: 0 },
-      { word: "four", meaning: "四", image: "4️⃣", position: 0 },
-      { word: "five", meaning: "五", image: "5️⃣", position: 0 },
+      { word: "fish", meaning: "鱼", image: "🐟", phonetic: "/fɪʃ/", audio: "/assets/audio/words/fish.aac", position: 0 },
+      { word: "floor", meaning: "地板", image: "🪵", phonetic: "/flɔːr/", audio: "/assets/audio/words/floor.aac", position: 0 },
+      { word: "free", meaning: "自由", image: "🕊️", phonetic: "/friː/", audio: "/assets/audio/words/free.aac", position: 0 },
     ],
   },
   {
@@ -667,12 +627,12 @@ const phonemes: PhonemeSeed[] = [
       "中文没有这个音，注意区分 /f/ 和 /v/",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/v.mp4", view: "front", description: "正面：口型与 /f/ 相同，声带振动" }
+        { imageUrl: "/assets/video/mouth/v.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "five", meaning: "五", image: "5️⃣", position: 0 },
-      { word: "love", meaning: "爱", image: "❤️", position: 2 },
-      { word: "van", meaning: "货车", image: "🚐", position: 0 },
+      { word: "dove", meaning: "鸽子", image: "🕊️", phonetic: "/dʌv/", audio: "/assets/audio/words/dove.aac", position: 2 },
+      { word: "ever", meaning: "曾经", image: "⏮️", phonetic: "/ˈev.ər/", audio: "/assets/audio/words/ever.aac", position: 1 },
+      { word: "very", meaning: "非常", image: "💯", phonetic: "/ˈver.i/", audio: "/assets/audio/words/very.aac", position: 0 },
     ],
   },
   {
@@ -690,13 +650,12 @@ const phonemes: PhonemeSeed[] = [
       "想象轻轻咬住舌尖吹气",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/θ.mp4", view: "front", description: "正面：舌尖露出于上下齿间" }
+        { imageUrl: "/assets/video/mouth/θ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "three", meaning: "三", image: "3️⃣", position: 0 },
-      { word: "mouth", meaning: "嘴巴", image: "👄", position: 3 },
-      { word: "think", meaning: "思考", image: "🤔", position: 0 },
-      { word: "tooth", meaning: "牙齿", image: "🦷", position: 2 },
+      { word: "math", meaning: "数学", image: "🧮", phonetic: "/mæθ/", audio: "/assets/audio/words/math.aac", position: 2 },
+      { word: "path", meaning: "小路", image: "🛤️", phonetic: "/pɑːθ/", audio: "/assets/audio/words/path.aac", position: 2 },
+      { word: "think", meaning: "思考", image: "🤔", phonetic: "/θɪŋk/", audio: "/assets/audio/words/think.aac", position: 0 },
     ],
   },
   {
@@ -712,13 +671,12 @@ const phonemes: PhonemeSeed[] = [
       "中文没有这个音！注意区分 /θ/ 和 /ð/",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ð.mp4", view: "front", description: "正面：口型与 /θ/ 相同，声带振动" }
+        { imageUrl: "/assets/video/mouth/ð.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "mother", meaning: "妈妈", image: "👩", position: 2 },
-      { word: "father", meaning: "爸爸", image: "👨", position: 2 },
-      { word: "this", meaning: "这个", image: "👉", position: 0 },
-      { word: "that", meaning: "那个", image: "☝️", position: 0 },
+      { word: "other", meaning: "其他", image: "🔀", phonetic: "/ˈʌð.ər/", audio: "/assets/audio/words/other.aac", position: 2 },
+      { word: "they", meaning: "他们", image: "👫", phonetic: "/ðeɪ/", audio: "/assets/audio/words/they.aac", position: 0 },
+      { word: "those", meaning: "那些", image: "👉", phonetic: "/ðəʊz/", audio: "/assets/audio/words/those.aac", position: 0 },
     ],
   },
   {
@@ -735,13 +693,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「丝」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/s.mp4", view: "front", description: "正面：嘴角微展，上下齿闭合" }
+        { imageUrl: "/assets/video/mouth/s.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "sun", meaning: "太阳", image: "☀️", position: 0 },
-      { word: "star", meaning: "星星", image: "⭐", position: 0 },
-      { word: "school", meaning: "学校", image: "🏫", position: 0 },
-      { word: "mouse", meaning: "老鼠", image: "🐭", position: 3 },
+      { word: "bus", meaning: "公交车", image: "🚌", phonetic: "/bʌs/", audio: "/assets/audio/words/bus.aac", position: 2 },
+      { word: "nice", meaning: "好的", image: "👍", phonetic: "/naɪs/", audio: "/assets/audio/words/nice.aac", position: 2 },
+      { word: "sit", meaning: "坐", image: "🪑", phonetic: "/sɪt/", audio: "/assets/audio/words/sit.aac", position: 0 },
     ],
   },
   {
@@ -757,12 +714,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「资」的声母但摩擦更强",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/z.mp4", view: "front", description: "正面：口型与 /s/ 相同，声带振动" }
+        { imageUrl: "/assets/video/mouth/z.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "zoo", meaning: "动物园", image: "🦁", position: 0 },
-      { word: "nose", meaning: "鼻子", image: "👃", position: 2 },
-      { word: "zero", meaning: "零", image: "0️⃣", position: 0 },
+      { word: "seize", meaning: "抓住", image: "✊", phonetic: "/siːz/", audio: "/assets/audio/words/seize.aac", position: 3 },
+      { word: "size", meaning: "尺寸", image: "📏", phonetic: "/saɪz/", audio: "/assets/audio/words/size.aac", position: 2 },
+      { word: "zero", meaning: "零", image: "0️⃣", phonetic: "/ˈzɪə.rəʊ/", audio: "/assets/audio/words/zero.aac", position: 0 },
     ],
   },
   {
@@ -779,13 +736,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「诗」的声母但嘴唇更突",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ʃ.mp4", view: "front", description: "正面：双唇微突，上下齿靠近" }
+        { imageUrl: "/assets/video/mouth/ʃ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "fish", meaning: "鱼", image: "🐟", position: 2 },
-      { word: "ship", meaning: "船", image: "🚢", position: 0 },
-      { word: "shoe", meaning: "鞋", image: "👟", position: 0 },
-      { word: "sheep", meaning: "绵羊", image: "🐑", position: 0 },
+      { word: "fish", meaning: "鱼", image: "🐟", phonetic: "/fɪʃ/", audio: "/assets/audio/words/fish.aac", position: 2 },
+      { word: "ship", meaning: "船", image: "🚢", phonetic: "/ʃɪp/", audio: "/assets/audio/words/ship.aac", position: 0 },
+      { word: "shirt", meaning: "衬衫", image: "👕", phonetic: "/ʃɜːt/", audio: "/assets/audio/words/shirt.aac", position: 0 },
     ],
   },
   {
@@ -801,11 +757,12 @@ const phonemes: PhonemeSeed[] = [
       "中文没有这个音！注意区分 /ʃ/ 和 /ʒ/",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ʒ.mp4", view: "front", description: "正面：口型与 /ʃ/ 相同，声带振动" }
+        { imageUrl: "/assets/video/mouth/ʒ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "television", meaning: "电视", image: "📺", position: 6 },
-      { word: "usually", meaning: "通常", image: "🔄", position: 1 },
+      { word: "decision", meaning: "决定", image: "🤔", phonetic: "/dɪˈsɪʒ.ən/", audio: "/assets/audio/words/decision.aac", position: 6 },
+      { word: "leisure", meaning: "休闲", image: "🏖️", phonetic: "/ˈleʒ.ər/", audio: "/assets/audio/words/leisure.aac", position: 4 },
+      { word: "television", meaning: "电视", image: "📺", phonetic: "/ˈtel.ɪ.vɪʒ.ən/", audio: "/assets/audio/words/television.aac", position: 8 },
     ],
   },
   {
@@ -822,19 +779,14 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「喝」的声母但更轻",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/h.mp4", view: "front", description: "正面：嘴巴自然张开，气流自由呼出" }
+        { imageUrl: "/assets/video/mouth/h.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "hat", meaning: "帽子", image: "🎩", position: 0 },
-      { word: "house", meaning: "房子", image: "🏠", position: 0 },
-      { word: "heart", meaning: "心", image: "❤️", position: 0 },
-      { word: "horse", meaning: "马", image: "🐴", position: 0 },
+      { word: "hello", meaning: "你好", image: "👋", phonetic: "/həˈləʊ/", audio: "/assets/audio/words/hello.aac", position: 0 },
+      { word: "home", meaning: "家", image: "🏠", phonetic: "/həʊm/", audio: "/assets/audio/words/home.aac", position: 0 },
+      { word: "hut", meaning: "小屋", image: "🛖", phonetic: "/hʌt/", audio: "/assets/audio/words/hut.aac", position: 0 },
     ],
   },
-
-  // =====================
-  // Consonants — Affricates (2)
-  // =====================
   {
     symbol: "/tʃ/",
     type: "consonant",
@@ -849,13 +801,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「吃」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/tʃ.mp4", view: "front", description: "正面：双唇微突，舌尖抵上齿龈后" }
+        { imageUrl: "/assets/video/mouth/tʃ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "chair", meaning: "椅子", image: "🪑", position: 0 },
-      { word: "chicken", meaning: "鸡", image: "🐔", position: 0 },
-      { word: "teacher", meaning: "老师", image: "👩‍🏫", position: 3 },
-      { word: "lunch", meaning: "午餐", image: "🍱", position: 3 },
+      { word: "chick", meaning: "小鸡", image: "🐤", phonetic: "/tʃɪk/", audio: "/assets/audio/words/chick.aac", position: 0 },
+      { word: "coach", meaning: "教练", image: "👨‍🏫", phonetic: "/kəʊtʃ/", audio: "/assets/audio/words/coach.aac", position: 3 },
+      { word: "rich", meaning: "富有", image: "💎", phonetic: "/rɪtʃ/", audio: "/assets/audio/words/rich.aac", position: 2 },
     ],
   },
   {
@@ -871,19 +822,14 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「知」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/dʒ.mp4", view: "front", description: "正面：口型与 /tʃ/ 相同，声带振动" }
+        { imageUrl: "/assets/video/mouth/dʒ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "orange", meaning: "橙子", image: "🍊", position: 4 },
-      { word: "bridge", meaning: "桥", image: "🌉", position: 3 },
-      { word: "juice", meaning: "果汁", image: "🧃", position: 0 },
-      { word: "jump", meaning: "跳", image: "🦘", position: 0 },
+      { word: "July", meaning: "七月", image: "📅", phonetic: "/dʒʊˈlaɪ/", audio: "/assets/audio/words/July.aac", position: 0 },
+      { word: "bridge", meaning: "桥", image: "🌉", phonetic: "/brɪdʒ/", audio: "/assets/audio/words/bridge.aac", position: 4 },
+      { word: "jam", meaning: "果酱", image: "🍯", phonetic: "/dʒæm/", audio: "/assets/audio/words/jam.aac", position: 0 },
     ],
   },
-
-  // =====================
-  // Consonants — Nasals (3)
-  // =====================
   {
     symbol: "/m/",
     type: "consonant",
@@ -898,13 +844,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「摸」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/m.mp4", view: "front", description: "正面：双唇紧闭" }
+        { imageUrl: "/assets/video/mouth/m.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "moon", meaning: "月亮", image: "🌙", position: 0 },
-      { word: "mother", meaning: "妈妈", image: "👩", position: 0 },
-      { word: "mouse", meaning: "老鼠", image: "🐭", position: 0 },
-      { word: "home", meaning: "家", image: "🏠", position: 2 },
+      { word: "move", meaning: "移动", image: "🚚", phonetic: "/muːv/", audio: "/assets/audio/words/move.aac", position: 0 },
+      { word: "mud", meaning: "泥巴", image: "🟤", phonetic: "/mʌd/", audio: "/assets/audio/words/mud.aac", position: 0 },
+      { word: "smart", meaning: "聪明", image: "🧠", phonetic: "/smɑːt/", audio: "/assets/audio/words/smart.aac", position: 1 },
     ],
   },
   {
@@ -921,13 +866,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「呢」的声母",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/n.mp4", view: "front", description: "正面：嘴巴微张，舌尖抵上齿龈" }
+        { imageUrl: "/assets/video/mouth/n.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "nose", meaning: "鼻子", image: "👃", position: 0 },
-      { word: "nine", meaning: "九", image: "9️⃣", position: 0 },
-      { word: "sun", meaning: "太阳", image: "☀️", position: 2 },
-      { word: "green", meaning: "绿色", image: "🟢", position: 4 },
+      { word: "find", meaning: "找到", image: "🔍", phonetic: "/faɪnd/", audio: "/assets/audio/words/find.aac", position: 2 },
+      { word: "hunt", meaning: "打猎", image: "🏹", phonetic: "/hʌnt/", audio: "/assets/audio/words/hunt.aac", position: 2 },
+      { word: "no", meaning: "不", image: "🚫", phonetic: "/nəʊ/", audio: "/assets/audio/words/no.aac", position: 0 },
     ],
   },
   {
@@ -945,19 +889,14 @@ const phonemes: PhonemeSeed[] = [
       "注意：普通话中 ŋ 只做韵尾，英语中可出现在词中",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/ŋ.mp4", view: "front", description: "正面：嘴巴微张，舌后部抬升" }
+        { imageUrl: "/assets/video/mouth/ŋ.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "sing", meaning: "唱歌", image: "🎤", position: 2 },
-      { word: "king", meaning: "国王", image: "👑", position: 2 },
-      { word: "long", meaning: "长的", image: "📏", position: 2 },
-      { word: "monkey", meaning: "猴子", image: "🐒", position: 2 },
+      { word: "ink", meaning: "墨水", image: "🖋️", phonetic: "/ɪŋk/", audio: "/assets/audio/words/ink.aac", position: 1 },
+      { word: "sing", meaning: "唱歌", image: "🎤", phonetic: "/sɪŋ/", audio: "/assets/audio/words/sing.aac", position: 2 },
+      { word: "spring", meaning: "春天", image: "🌸", phonetic: "/sprɪŋ/", audio: "/assets/audio/words/spring.aac", position: 5 },
     ],
   },
-
-  // =====================
-  // Consonants — Liquids & Glides (4)
-  // =====================
   {
     symbol: "/l/",
     type: "consonant",
@@ -973,13 +912,12 @@ const phonemes: PhonemeSeed[] = [
       "注意区分清晰的 /l/（词首）和含糊的 /l/（词尾）",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/l.mp4", view: "front", description: "正面：舌尖抵上齿龈，嘴巴微张" }
+        { imageUrl: "/assets/video/mouth/l.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "lion", meaning: "狮子", image: "🦁", position: 0 },
-      { word: "ball", meaning: "球", image: "⚽", position: 2 },
-      { word: "apple", meaning: "苹果", image: "🍎", position: 3 },
-      { word: "blue", meaning: "蓝色", image: "🔵", position: 0 },
+      { word: "alive", meaning: "活着", image: "💚", phonetic: "/əˈlaɪv/", audio: "/assets/audio/words/alive.aac", position: 2 },
+      { word: "line", meaning: "线", image: "📏", phonetic: "/laɪn/", audio: "/assets/audio/words/line.aac", position: 0 },
+      { word: "pool", meaning: "泳池", image: "🏊", phonetic: "/puːl/", audio: "/assets/audio/words/pool.aac", position: 3 },
     ],
   },
   {
@@ -997,13 +935,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「日」的声母但更轻，不摩擦",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/r.mp4", view: "front", description: "正面：双唇微突，舌尖卷起" }
+        { imageUrl: "/assets/video/mouth/r.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "red", meaning: "红色", image: "🔴", position: 0 },
-      { word: "rice", meaning: "米饭", image: "🍚", position: 0 },
-      { word: "rain", meaning: "雨", image: "🌧️", position: 0 },
-      { word: "rabbit", meaning: "兔子", image: "🐰", position: 0 },
+      { word: "grass", meaning: "草地", image: "🌿", phonetic: "/ɡrɑːs/", audio: "/assets/audio/words/grass.aac", position: 1 },
+      { word: "read", meaning: "阅读", image: "📖", phonetic: "/riːd/", audio: "/assets/audio/words/read.aac", position: 0 },
+      { word: "write", meaning: "写", image: "✍️", phonetic: "/raɪt/", audio: "/assets/audio/words/write.aac", position: 0 },
     ],
   },
   {
@@ -1020,13 +957,12 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「也」的声母但更短",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/j.mp4", view: "front", description: "正面：嘴角展开，舌前部抬起" }
+        { imageUrl: "/assets/video/mouth/j.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "yellow", meaning: "黄色", image: "🟡", position: 0 },
-      { word: "yes", meaning: "是的", image: "✅", position: 0 },
-      { word: "you", meaning: "你", image: "👉", position: 0 },
-      { word: "yogurt", meaning: "酸奶", image: "🥛", position: 0 },
+      { word: "yak", meaning: "牦牛", image: "🐃", phonetic: "/jæk/", audio: "/assets/audio/words/yak.aac", position: 0 },
+      { word: "yell", meaning: "喊叫", image: "📣", phonetic: "/jel/", audio: "/assets/audio/words/yell.aac", position: 0 },
+      { word: "youth", meaning: "青年", image: "🧑", phonetic: "/juːθ/", audio: "/assets/audio/words/youth.aac", position: 0 },
     ],
   },
   {
@@ -1043,15 +979,102 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「我」的声母但嘴唇更突出",
     ]),
     mouthShapes: [
-        { imageUrl: "/assets/video/mouth/w.mp4", view: "front", description: "正面：双唇收圆突出，形成小圆" }
+        { imageUrl: "/assets/video/mouth/w.mp4", view: "front", description: "正面口型示范" }
       ],
     words: [
-      { word: "water", meaning: "水", image: "💧", position: 0 },
-      { word: "window", meaning: "窗户", image: "🪟", position: 0 },
-      { word: "one", meaning: "一", image: "1️⃣", position: 0 },
-      { word: "winter", meaning: "冬天", image: "⛄", position: 0 },
+      { word: "what", meaning: "什么", image: "❓", phonetic: "/wɒt/", audio: "/assets/audio/words/what.aac", position: 0 },
+      { word: "wood", meaning: "木头", image: "🪵", phonetic: "/wʊd/", audio: "/assets/audio/words/wood.aac", position: 0 },
+      { word: "work", meaning: "工作", image: "💼", phonetic: "/wɜːk/", audio: "/assets/audio/words/work.aac", position: 0 },
     ],
   },
+  {
+    symbol: "/dr/",
+    type: "consonant",
+    subtype: "affricate",
+    description: "浊辅音 [dr] — 辅音连缀，/d/ + /r/ 快速连读",
+    difficulty: 2,
+    sortOrder: 45,
+    tips: JSON.stringify([
+      "舌尖抵上齿龈发 /d/",
+      "快速滑向 /r/ 的位置",
+      "声带振动",
+      "类似中文「捉」的声母但不卷舌",
+    ]),
+    mouthShapes: [
+        { imageUrl: "/assets/video/mouth/dr.mp4", view: "front", description: "正面口型示范" }
+      ],
+    words: [
+      { word: "dream", meaning: "梦", image: "💭", phonetic: "/driːm/", audio: "/assets/audio/words/dream.aac", position: 0 },
+      { word: "dress", meaning: "裙子", image: "👗", phonetic: "/dres/", audio: "/assets/audio/words/dress.aac", position: 0 },
+      { word: "drink", meaning: "喝", image: "🥤", phonetic: "/drɪŋk/", audio: "/assets/audio/words/drink.aac", position: 0 },
+    ],
+  },
+  {
+    symbol: "/tr/",
+    type: "consonant",
+    subtype: "affricate",
+    description: "清辅音 [tr] — 辅音连缀，/t/ + /r/ 快速连读",
+    difficulty: 2,
+    sortOrder: 46,
+    tips: JSON.stringify([
+      "舌尖抵上齿龈发 /t/",
+      "快速滑向 /r/ 的位置",
+      "声带不振动",
+      "类似中文「戳」的声母但不卷舌",
+    ]),
+    mouthShapes: [
+        { imageUrl: "/assets/video/mouth/tr.mp4", view: "front", description: "正面口型示范" }
+      ],
+    words: [
+      { word: "track", meaning: "轨道", image: "🛤️", phonetic: "/træk/", audio: "/assets/audio/words/track.aac", position: 0 },
+      { word: "tree", meaning: "树", image: "🌳", phonetic: "/triː/", audio: "/assets/audio/words/tree.aac", position: 0 },
+      { word: "trill", meaning: "颤音", image: "🎵", phonetic: "/trɪl/", audio: "/assets/audio/words/trill.aac", position: 0 },
+    ],
+  },
+  {
+    symbol: "/ts/",
+    type: "consonant",
+    subtype: "affricate",
+    description: "清辅音 [ts] — 辅音连缀，/t/ + /s/ 快速连读",
+    difficulty: 2,
+    sortOrder: 47,
+    tips: JSON.stringify([
+      "舌尖抵上齿龈发 /t/",
+      "快速滑向 /s/",
+      "声带不振动",
+      "类似中文「次」的声母",
+    ]),
+    mouthShapes: [
+        { imageUrl: "/assets/video/mouth/ts.mp4", view: "front", description: "正面口型示范" }
+      ],
+    words: [
+      { word: "cats", meaning: "猫群", image: "🐱", phonetic: "/kæts/", audio: "/assets/audio/words/cats.aac", position: 2 },
+      { word: "eats", meaning: "吃", image: "🍽️", phonetic: "/iːts/", audio: "/assets/audio/words/eats.aac", position: 2 },
+      { word: "gifts", meaning: "礼物", image: "🎁", phonetic: "/ɡɪfts/", audio: "/assets/audio/words/gifts.aac", position: 4 },
+    ],
+  },
+  {
+    symbol: "/dz/",
+    type: "consonant",
+    subtype: "affricate",
+    description: "浊辅音 [dz] — 辅音连缀，/d/ + /z/ 快速连读",
+    difficulty: 2,
+    sortOrder: 48,
+    tips: JSON.stringify([
+      "舌尖抵上齿龈发 /d/",
+      "快速滑向 /z/",
+      "声带振动",
+      "类似中文「资」的声母",
+    ]),
+    mouthShapes: [
+        { imageUrl: "/assets/video/mouth/dz.mp4", view: "front", description: "正面口型示范" }
+      ],
+    words: [
+      { word: "adds", meaning: "增加", image: "➕", phonetic: "/ædz/", audio: "/assets/audio/words/adds.aac", position: 2 },
+      { word: "beds", meaning: "床铺", image: "🛏️", phonetic: "/bedz/", audio: "/assets/audio/words/beds.aac", position: 2 },
+      { word: "friends", meaning: "朋友", image: "👫", phonetic: "/frendz/", audio: "/assets/audio/words/friends.aac", position: 6 },
+    ],
+  }
 ];
 
 async function main() {
@@ -1070,8 +1093,9 @@ async function main() {
   // Create demo user
   const demoUser = await prisma.user.create({
     data: {
-      nickname: "demo",
-      password: "$2b$10$placeholder", // bcrypt hash will be replaced by actual registration
+      username: "demo",
+      nickname: "Demo",
+      password: "$2b$10$placeholder",
       avatar: "👦",
     },
   });
@@ -1124,6 +1148,8 @@ async function main() {
             word: w.word,
             meaning: w.meaning,
             image: w.image,
+            phonetic: w.phonetic,
+            audio: w.audio,
           },
         });
         wordId = word.id;
@@ -1161,3 +1187,4 @@ main()
     await prisma.$disconnect();
     process.exit(1);
   });
+

@@ -7,7 +7,7 @@ export function LoginPage() {
   const t = useT();
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [nickname, setNickname] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -16,14 +16,14 @@ export function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    if (!nickname.trim() || !password.trim()) {
+    if (!username.trim() || !password.trim()) {
       setError(t("login.fillBoth"));
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await login({ nickname: nickname.trim(), password });
+      await login({ username: username.trim(), password });
       navigate("/learn");
     } catch (err: unknown) {
       const msg =
@@ -40,7 +40,6 @@ export function LoginPage() {
     <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4">🔤</div>
           <h1 className="text-3xl font-bold text-primary-600 font-display">
             {t("login.title")}
           </h1>
@@ -53,17 +52,17 @@ export function LoginPage() {
         >
           <div>
             <label
-              htmlFor="login-nickname"
+              htmlFor="login-username"
               className="block text-sm font-bold text-gray-700 mb-1.5"
             >
-              {t("login.nicknameLabel")}
+              {t("login.usernameLabel")}
             </label>
             <input
-              id="login-nickname"
+              id="login-username"
               type="text"
-              value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
-              placeholder={t("login.nicknamePlaceholder")}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder={t("login.usernamePlaceholder")}
               autoComplete="username"
               className="w-full px-5 py-3.5 rounded-2xl border border-gray-200 bg-gray-50 text-lg font-medium text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-4 focus:ring-primary-200 focus:border-primary-400 transition-all"
             />
