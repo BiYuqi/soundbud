@@ -47,10 +47,12 @@ export function MouthShapeViewer({ mouthShapes }: MouthShapeViewerProps) {
 
   const currentShapes: MouthShapeItem[] = mouthShapes[activeTab];
 
-  const tabs: { key: TabKey; label: string; shapes: MouthShapeItem[] }[] = [
-    { key: "front", label: t("detail.front"), shapes: mouthShapes.front },
-    { key: "side", label: t("detail.side"), shapes: mouthShapes.side },
-  ].filter((tab) => tab.shapes.length > 0);
+  const tabs = (
+    [
+      { key: "front" as const, label: t("detail.front"), shapes: mouthShapes.front },
+      { key: "side" as const, label: t("detail.side"), shapes: mouthShapes.side },
+    ] as const
+  ).filter((tab) => tab.shapes.length > 0);
 
   const handleLightboxClose = useCallback(() => setLightboxShape(null), []);
 

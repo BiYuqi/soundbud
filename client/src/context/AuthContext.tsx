@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 import { login as apiLogin, register as apiRegister } from "../api/auth";
 import type { AuthParams } from "../api/auth";
 import type { UserResponse } from "../types/api";
@@ -14,6 +14,7 @@ interface AuthContextValue extends AuthState {
   login: (params: AuthParams) => Promise<void>;
   register: (params: AuthParams) => Promise<void>;
   logout: () => void;
+  setUser: (user: UserResponse) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -82,8 +83,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const setUser = useCallback((user: UserResponse) => {
+    localStorage.setItem("user", JSON.stringify(user));
+    setState((prev) => ({ ...prev, user }));
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ ...state, login, register, logout }}>
+    <AuthContext.Provider value={{ ...state, login, register, logout, setUser }}>
       {children}
     </AuthContext.Provider>
   );

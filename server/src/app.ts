@@ -12,6 +12,7 @@ import wordRoutes from "./routes/words.js";
 import progressRoutes from "./routes/progress.js";
 import practiceRoutes from "./routes/practice.js";
 import statsRoutes from "./routes/stats.js";
+import profileRoutes from "./routes/profile.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -50,6 +51,7 @@ export async function createApp() {
   await app.register(progressRoutes, { prefix: "/api/progress" });
   await app.register(practiceRoutes, { prefix: "/api/practice" });
   await app.register(statsRoutes, { prefix: "/api/stats" });
+  await app.register(profileRoutes, { prefix: "/api/profile" });
 
   return app;
 }

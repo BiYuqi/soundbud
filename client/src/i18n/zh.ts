@@ -95,6 +95,9 @@ const zh = {
   "dashboard.noLastPhoneme": "还没有学习记录",
   "dashboard.recentActivity": "最近活动",
   "dashboard.noRecentActivity": "还没有练习记录，快去练习吧！",
+  "dashboard.onboardingTitle": "欢迎来到 PhonoKids！🎉",
+  "dashboard.onboardingMessage": "点击下方「开始学习」探索 44 个英语音标，开启你的发音学习之旅！",
+  "dashboard.onboardingCTA": "开始学习",
 
   // Practice
   "practice.title": "练习",
@@ -207,6 +210,21 @@ const zh = {
   "profile.myProfile": "我的学习档案",
   "profile.overallProgress": "总进度",
   "profile.guest": "小学习者",
+  "profile.editNickname": "编辑昵称",
+  "profile.save": "保存",
+  "profile.cancel": "取消",
+  "profile.saved": "已保存！",
+  "profile.saveFailed": "保存失败",
+  "profile.nicknameTaken": "昵称已被使用",
+  "profile.chooseAvatar": "选择头像",
+  "profile.clearData": "清除学习数据",
+  "profile.clearDataWarning": "这将删除你所有的学习记录和进度，此操作不可撤销！",
+  "profile.clearDataConfirm": "确定要清除所有数据吗？",
+  "profile.clearDataDone": "数据已清除",
+  "profile.stats": "学习统计",
+  "profile.totalPractices": "练习次数",
+  "profile.avgScore": "平均得分",
+  "profile.bestStreak": "最长连续天数",
 
   // Error & Not Found
   "error.oops": "哎呀，出问题了！",

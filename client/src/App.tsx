@@ -1,17 +1,32 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { I18nProvider } from "./i18n/I18nContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Layout } from "./components/layout/Layout";
+
+// Auth pages — eager (entry points)
 import { LoginPage } from "./routes/login";
 import { RegisterPage } from "./routes/register";
-import { DashboardPage } from "./routes/dashboard";
-import { LearningMapPage } from "./routes/learning-map";
-import { PhonemeDetailPage } from "./routes/phoneme-detail";
-import { WordDetailPage } from "./routes/word-detail";
-import { PracticePage } from "./routes/practice";
-import { ReviewPage } from "./routes/review";
-import { ProfilePage } from "./routes/profile";
+
+// Protected pages — lazy loaded
+const DashboardPage = lazy(() => import("./routes/dashboard").then((m) => ({ default: m.DashboardPage })));
+const LearningMapPage = lazy(() => import("./routes/learning-map").then((m) => ({ default: m.LearningMapPage })));
+const PhonemeDetailPage = lazy(() => import("./routes/phoneme-detail").then((m) => ({ default: m.PhonemeDetailPage })));
+const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ default: m.WordDetailPage })));
+const PracticePage = lazy(() => import("./routes/practice").then((m) => ({ default: m.PracticePage })));
+const ReviewPage = lazy(() => import("./routes/review").then((m) => ({ default: m.ReviewPage })));
+const ProfilePage = lazy(() => import("./routes/profile").then((m) => ({ default: m.ProfilePage })));
+
+// Catch-all — eager (small, always needed)
 import { NotFoundPage } from "./routes/not-found";
+
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center py-20">
+      <span className="text-4xl animate-bounce">📖</span>
+    </div>
+  );
+}
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
@@ -28,11 +43,13 @@ function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Protected pages — wrapped in Layout */}
+      {/* Protected pages — wrapped in Layout + Suspense */}
       <Route
         element={
           <ProtectedRoute>
-            <Layout />
+            <Suspense fallback={<PageLoader />}>
+              <Layout />
+            </Suspense>
           </ProtectedRoute>
         }
       >

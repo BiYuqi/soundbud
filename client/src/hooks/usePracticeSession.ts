@@ -148,7 +148,7 @@ export function usePracticeSession(): PracticeSessionControls {
     try {
       const { questions } = await generateQuestions({ type, count });
       if (questions.length === 0) {
-        dispatch({ error: "No questions available for this practice type." });
+        dispatch({ type: "SET_ERROR", error: "No questions available for this practice type." });
         return;
       }
       dispatch({ type: "QUESTIONS_LOADED", questions });

@@ -8,7 +8,7 @@ interface AudioPlayerProps {
 
 export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
   const t = useT();
-  const { play, pause, isPlaying, speed, setSpeed, loop, setLoop, isLoading, hasAudio } =
+  const { play, pause, isPlaying, speed, setSpeed, loop, setLoop, isLoading, hasAudio, hasError, retry } =
     useAudioPlayer(audioUrl);
 
   if (!audioUrl) {
@@ -24,7 +24,7 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
           e.stopPropagation();
           (isPlaying ? pause : play)();
         }}
-        disabled={isLoading || !hasAudio}
+        disabled={isLoading || (!hasAudio && !hasError)}
         className="w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center
                    hover:bg-primary-600 active:scale-95 transition-all duration-200 cursor-pointer
                    disabled:opacity-40 disabled:cursor-not-allowed
@@ -49,7 +49,7 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
       <button
         type="button"
         onClick={isPlaying ? pause : play}
-        disabled={isLoading || !hasAudio}
+        disabled={isLoading || (!hasAudio && !hasError)}
         className="w-16 h-16 rounded-full bg-primary-500 text-white flex items-center justify-center
                    hover:bg-primary-600 active:scale-95 transition-all duration-200 cursor-pointer
                    disabled:opacity-40 disabled:cursor-not-allowed
@@ -96,9 +96,20 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
         🔁 {t("detail.loop")}
       </button>
 
-      {/* No audio fallback */}
+      {/* No audio / Error fallback */}
       {!hasAudio && !isLoading && (
-        <span className="text-xs text-gray-400 italic">{t("detail.noAudio")}</span>
+        hasError ? (
+          <button
+            type="button"
+            onClick={retry}
+            className="px-3 py-1.5 rounded-xl text-sm font-semibold bg-red-50 text-red-500
+                       hover:bg-red-100 transition-colors cursor-pointer"
+          >
+            🔄 {t("practice.retry")}
+          </button>
+        ) : (
+          <span className="text-xs text-gray-400 italic">{t("detail.noAudio")}</span>
+        )
       )}
     </div>
   );

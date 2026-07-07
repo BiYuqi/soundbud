@@ -9,9 +9,10 @@ export function Sidebar() {
   const { logout } = useAuth();
   const navigate = useNavigate();
   const [showLogout, setShowLogout] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   const navItems = [
-    { to: "/", icon: "🏠", label: t("nav.home") },
+    { to: "/dashboard", icon: "🏠", label: t("nav.home") },
     { to: "/learn", icon: "📚", label: t("nav.learn") },
     { to: "/practice", icon: "✏️", label: t("nav.practice") },
     { to: "/review", icon: "📝", label: t("nav.review") },
@@ -19,17 +20,22 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="hidden md:flex flex-col w-24 bg-white border-r border-gray-200 items-center py-4 gap-1 shrink-0">
+    <aside className={`hidden md:flex flex-col bg-white border-r border-gray-200 items-center py-4 gap-1 shrink-0 transition-all duration-300 ${collapsed ? "w-16" : "w-24"}`}>
       {/* Logo */}
-      <div className="mb-4 w-12 h-12 rounded-2xl bg-primary-500 flex items-center justify-center text-white text-xl font-bold shadow-md shadow-primary-200">PK</div>
+      <div className={`mb-4 rounded-2xl bg-primary-500 flex items-center justify-center text-white font-bold shadow-md shadow-primary-200 transition-all duration-300 ${collapsed ? "w-10 h-10 text-lg" : "w-12 h-12 text-xl"}`}>
+        {collapsed ? "P" : "PK"}
+      </div>
 
       {/* Nav Items */}
       {navItems.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
+          title={collapsed ? item.label : undefined}
           className={({ isActive }) =>
-            `flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl transition-colors w-[88px] ${
+            `flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl transition-all duration-300 ${
+              collapsed ? "w-[56px]" : "w-[88px]"
+            } ${
               isActive
                 ? "bg-primary-100 text-primary-600"
                 : "text-gray-400 hover:bg-gray-100"
@@ -37,32 +43,48 @@ export function Sidebar() {
           }
         >
           <span className="text-2xl">{item.icon}</span>
-          <span className="text-xs font-semibold leading-tight">{item.label}</span>
+          {!collapsed && (
+            <span className="text-xs font-semibold leading-tight">{item.label}</span>
+          )}
         </NavLink>
       ))}
 
       <div className="mt-auto flex flex-col items-center gap-2 pb-2">
+        {/* Collapse toggle */}
+        <button
+          type="button"
+          onClick={() => setCollapsed(!collapsed)}
+          className={`flex flex-col items-center gap-0.5 py-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-all duration-300 cursor-pointer ${collapsed ? "w-[56px]" : "w-[88px]"}`}
+          title={collapsed ? "Expand" : "Collapse"}
+        >
+          <span className="text-lg">{collapsed ? "▶" : "◀"}</span>
+        </button>
+
         {/* Language switch — fixed width to prevent jitter */}
         <button
           type="button"
           onClick={() => setLang(lang === "zh" ? "en" : "zh")}
-          className="w-[88px] flex flex-col items-center gap-0.5 py-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-colors"
+          className={`flex flex-col items-center gap-0.5 py-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-all duration-300 ${collapsed ? "w-[56px]" : "w-[88px]"}`}
           title={t("lang.label")}
         >
           <span className="text-xl">🌐</span>
-          <span className="text-xs font-semibold leading-tight min-w-[2.5rem] text-center">
-            {t("lang.switch")}
-          </span>
+          {!collapsed && (
+            <span className="text-xs font-semibold leading-tight min-w-[2.5rem] text-center">
+              {t("lang.switch")}
+            </span>
+          )}
         </button>
 
         {/* Logout */}
         <button
           type="button"
           onClick={() => setShowLogout(true)}
-          className="w-[88px] flex flex-col items-center gap-0.5 py-2 rounded-xl text-gray-400 hover:bg-red-50 hover:text-red-400 transition-colors"
+          className={`flex flex-col items-center gap-0.5 py-2 rounded-xl text-gray-400 hover:bg-red-50 hover:text-red-400 transition-all duration-300 ${collapsed ? "w-[56px]" : "w-[88px]"}`}
         >
           <span className="text-xl">🚪</span>
-          <span className="text-xs font-semibold leading-tight">{t("nav.logout")}</span>
+          {!collapsed && (
+            <span className="text-xs font-semibold leading-tight">{t("nav.logout")}</span>
+          )}
         </button>
       </div>
 

@@ -175,10 +175,10 @@ export function PracticePage() {
       {/* Feedback */}
       {isFeedback && (
         <div
-          className={`rounded-2xl border-2 p-5 text-center space-y-3 ${
+          className={`rounded-2xl border-2 p-5 text-center space-y-3 animate-pop-in ${
             lastAnswerCorrect
               ? "bg-green-50 border-green-300"
-              : "bg-red-50 border-red-300"
+              : "bg-red-50 border-red-300 animate-shake"
           }`}
         >
           <span className="text-5xl">{lastAnswerCorrect ? "🎉" : "😅"}</span>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { useT } from "../i18n/I18nContext";
 import { getStats } from "../api/stats";
 import { getProgress } from "../api/progress";
@@ -75,6 +76,26 @@ export function DashboardPage() {
       <h1 className="text-3xl font-bold text-primary-600">
         {t("dashboard.welcome")}
       </h1>
+
+      {/* Onboarding banner — shown when no progress at all */}
+      {progress.summary.completed === 0 && progress.summary.learning === 0 && (
+        <div className="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl border-2 border-primary-200 p-6 text-center animate-pop-in">
+          <span className="text-5xl mb-3 block">🚀</span>
+          <h2 className="text-xl font-bold text-primary-600">
+            {t("dashboard.onboardingTitle")}
+          </h2>
+          <p className="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
+            {t("dashboard.onboardingMessage")}
+          </p>
+          <Link
+            to="/learn"
+            className="mt-4 inline-flex items-center gap-2 bg-primary-500 text-white px-6 py-3 rounded-xl
+                       text-lg font-bold hover:bg-primary-600 active:scale-95 transition-all"
+          >
+            📚 {t("dashboard.onboardingCTA")}
+          </Link>
+        </div>
+      )}
 
       {/* Today's Stats */}
       <TodayStats today={stats.today} />

@@ -97,6 +97,9 @@ const en: Translations = {
   "dashboard.noLastPhoneme": "No learning records yet",
   "dashboard.recentActivity": "Recent Activity",
   "dashboard.noRecentActivity": "No practice records yet. Let's go practice!",
+  "dashboard.onboardingTitle": "Welcome to PhonoKids! 🎉",
+  "dashboard.onboardingMessage": "Tap \"Start Learning\" below to explore all 44 English phonemes and begin your pronunciation journey!",
+  "dashboard.onboardingCTA": "Start Learning",
 
   // Practice
   "practice.title": "Practice",
@@ -209,6 +212,21 @@ const en: Translations = {
   "profile.myProfile": "My Learning Profile",
   "profile.overallProgress": "Overall Progress",
   "profile.guest": "Learner",
+  "profile.editNickname": "Edit Nickname",
+  "profile.save": "Save",
+  "profile.cancel": "Cancel",
+  "profile.saved": "Saved!",
+  "profile.saveFailed": "Save failed",
+  "profile.nicknameTaken": "Nickname already taken",
+  "profile.chooseAvatar": "Choose Avatar",
+  "profile.clearData": "Clear Learning Data",
+  "profile.clearDataWarning": "This will delete all your learning records and progress. This cannot be undone!",
+  "profile.clearDataConfirm": "Are you sure you want to clear all data?",
+  "profile.clearDataDone": "Data cleared",
+  "profile.stats": "Learning Stats",
+  "profile.totalPractices": "Total Practices",
+  "profile.avgScore": "Average Score",
+  "profile.bestStreak": "Best Streak",
 
   // Error & Not Found
   "error.oops": "Oops! Something went wrong",

@@ -13,6 +13,8 @@ export interface AudioPlayerControls {
   setLoop: (loop: boolean) => void;
   isLoading: boolean;
   hasAudio: boolean;
+  hasError: boolean;
+  retry: () => void;
 }
 
 const SPEEDS = [1.0, 0.75];
@@ -20,6 +22,7 @@ const SPEEDS = [1.0, 0.75];
 export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const [speed, setSpeed] = useState(1.0);
   const [loop, setLoop] = useState(false);
 
@@ -35,6 +38,7 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
     if (cached) return cached;
 
     setIsLoading(true);
+    setHasError(false);
     try {
       const ctx = getAudioContext();
       const response = await fetch(audioUrl);
@@ -44,7 +48,7 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
       bufferCache.set(audioUrl, audioBuffer);
       return audioBuffer;
     } catch {
-      // Audio file not available — graceful degradation
+      setHasError(true);
       return null;
     } finally {
       setIsLoading(false);
@@ -122,6 +126,14 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
     };
   }, [stopSource]);
 
+  const retry = useCallback(() => {
+    bufferRef.current = null;
+    setHasError(false);
+    loadBuffer().then((buf) => {
+      bufferRef.current = buf;
+    });
+  }, [loadBuffer]);
+
   const hasAudio = bufferRef.current !== null;
 
   return {
@@ -134,6 +146,8 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
     setLoop,
     isLoading,
     hasAudio,
+    hasError,
+    retry,
   };
 }
 

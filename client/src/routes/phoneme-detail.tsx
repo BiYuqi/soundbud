@@ -101,6 +101,21 @@ export function PhonemeDetailPage() {
     return normal?.audioUrl ?? phoneme.audio[0].audioUrl;
   }, [phoneme]);
 
+  // Preload adjacent phoneme audio
+  useEffect(() => {
+    if (allPhonemes.length === 0) return;
+    const adjacent = allPhonemes.filter(
+      (p) => p.id === prevId || p.id === nextId,
+    );
+    for (const p of adjacent) {
+      if (p.audioUrl) {
+        fetch(p.audioUrl).catch(() => {
+          // Preload best-effort — silent failure
+        });
+      }
+    }
+  }, [allPhonemes, prevId, nextId]);
+
   // ─── Loading ──────────────────────────────────────────
   if (isLoading) {
     return (
