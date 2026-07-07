@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
+import { Play, Pause } from "lucide-react";
 import type { PhonemeMouthShapes, MouthShapeItem } from "../../types/api";
 import { useT } from "../../i18n/I18nContext";
 
@@ -8,8 +9,30 @@ interface MouthShapeViewerProps {
 
 type TabKey = "front" | "side";
 
-function MouthImage({ shape, onClick }: { shape: MouthShapeItem; onClick?: () => void }) {
+function isVideoUrl(url: string): boolean {
+  return /\.(mp4|webm|mov)(\?|$)/i.test(url);
+}
+
+function MouthMedia({ shape }: { shape: MouthShapeItem }) {
   const [failed, setFailed] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleClick = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  }, []);
+
+  const handleEnded = useCallback(() => {
+    setIsPlaying(false);
+  }, []);
 
   if (failed) {
     return (
@@ -20,21 +43,60 @@ function MouthImage({ shape, onClick }: { shape: MouthShapeItem; onClick?: () =>
     );
   }
 
+  const url = shape.imageUrl;
+
+  if (isVideoUrl(url)) {
+    return (
+      <div
+        className="relative w-full rounded-xl overflow-hidden cursor-pointer group
+                   focus-within:ring-4 focus-within:ring-primary-200"
+        onClick={handleClick}
+        role="button"
+        tabIndex={0}
+        aria-label={isPlaying ? "暂停口型视频" : "播放口型视频"}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleClick();
+          }
+        }}
+      >
+        <video
+          ref={videoRef}
+          src={url}
+          playsInline
+          onError={() => setFailed(true)}
+          onEnded={handleEnded}
+          className="w-full h-auto rounded-xl bg-gray-50"
+        />
+
+        {/* Play/pause indicator overlay */}
+        <div
+          className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200
+            ${isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"}`}
+        >
+          <div className="w-14 h-14 rounded-full bg-black/40 flex items-center justify-center
+                          group-hover:bg-black/60 transition-colors">
+            {isPlaying
+              ? <Pause className="w-6 h-6 text-white" />
+              : <Play className="w-6 h-6 text-white ml-0.5" />
+            }
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Static image — no lightbox, just display
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={!onClick}
-      className="w-full focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200 rounded-xl
-                 disabled:cursor-default cursor-pointer"
-    >
+    <div className="w-full rounded-xl overflow-hidden">
       <img
-        src={shape.imageUrl}
+        src={url}
         alt={shape.description}
         onError={() => setFailed(true)}
         className="w-full h-auto rounded-xl bg-gray-50"
       />
-    </button>
+    </div>
   );
 }
 
@@ -43,7 +105,6 @@ export function MouthShapeViewer({ mouthShapes }: MouthShapeViewerProps) {
   const [activeTab, setActiveTab] = useState<TabKey>(
     mouthShapes.front.length > 0 ? "front" : "side",
   );
-  const [lightboxShape, setLightboxShape] = useState<MouthShapeItem | null>(null);
 
   const currentShapes: MouthShapeItem[] = mouthShapes[activeTab];
 
@@ -53,8 +114,6 @@ export function MouthShapeViewer({ mouthShapes }: MouthShapeViewerProps) {
       { key: "side" as const, label: t("detail.side"), shapes: mouthShapes.side },
     ] as const
   ).filter((tab) => tab.shapes.length > 0);
-
-  const handleLightboxClose = useCallback(() => setLightboxShape(null), []);
 
   if (tabs.length === 0) {
     return (
@@ -67,7 +126,7 @@ export function MouthShapeViewer({ mouthShapes }: MouthShapeViewerProps) {
 
   return (
     <>
-      {/* Tab bar */}
+      {/* Tab bar — only show when multiple views */}
       {tabs.length > 1 && (
         <div className="flex gap-1 bg-gray-100 rounded-xl p-1 mb-3">
           {tabs.map((tab) => (
@@ -87,52 +146,17 @@ export function MouthShapeViewer({ mouthShapes }: MouthShapeViewerProps) {
         </div>
       )}
 
-      {/* Current tab images */}
+      {/* Current tab media */}
       <div className="space-y-3">
         {currentShapes.map((shape, idx) => (
           <div key={idx}>
-            <MouthImage
-              shape={shape}
-              onClick={() => setLightboxShape(shape)}
-            />
+            <MouthMedia shape={shape} />
             <p className="text-sm text-gray-500 mt-1.5 text-center">
               {shape.description}
             </p>
           </div>
         ))}
       </div>
-
-      {/* Lightbox overlay */}
-      {lightboxShape && (
-        <button
-          type="button"
-          onClick={handleLightboxClose}
-          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4
-                     cursor-default"
-          aria-label={t("detail.closeLightbox")}
-        >
-          <div className="relative max-w-2xl w-full bg-white rounded-2xl p-4">
-            <button
-              type="button"
-              onClick={handleLightboxClose}
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-100 flex items-center
-                         justify-center text-gray-500 hover:bg-gray-200 transition-colors cursor-pointer
-                         focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"
-              aria-label={t("detail.closeLightbox")}
-            >
-              ✕
-            </button>
-            <img
-              src={lightboxShape.imageUrl}
-              alt={lightboxShape.description}
-              className="w-full h-auto rounded-xl"
-            />
-            <p className="text-sm text-gray-500 mt-3 text-center">
-              {lightboxShape.description}
-            </p>
-          </div>
-        </button>
-      )}
     </>
   );
 }

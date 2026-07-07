@@ -234,11 +234,6 @@ export function PhonemeDetailPage() {
         </div>
       </section>
 
-      {/* ── Pronunciation tips ── */}
-      <section className="bg-white rounded-2xl border border-gray-200 p-6">
-        <PronunciationTips tips={phoneme.pronunciationTips} />
-      </section>
-
       {/* ── Mouth shape ── */}
       <section className="bg-white rounded-2xl border border-gray-200 p-6">
         <h2 className="text-lg font-bold text-gray-700 mb-3 flex items-center gap-2">
@@ -246,6 +241,11 @@ export function PhonemeDetailPage() {
           <span>{t("detail.mouthShape")}</span>
         </h2>
         <MouthShapeViewer mouthShapes={phoneme.mouthShapes} />
+      </section>
+
+      {/* ── Pronunciation tips ── */}
+      <section className="bg-white rounded-2xl border border-gray-200 p-6">
+        <PronunciationTips tips={phoneme.pronunciationTips} />
       </section>
 
       {/* ── Related words ── */}

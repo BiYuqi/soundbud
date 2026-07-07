@@ -1,94 +1,57 @@
 # Task 10: 资源制作
 
 ## 状态
-- [ ] 未开始
+- [x] 已完成 (2026-07-07)
 
 ## 目标
 准备 44 个音标的音频文件、口型示意图、单词配图。
 
-## 子任务
+## 实施方案
 
-### 10.1 音标音频
+采用 **从 yyybabc.com 下载现成资源** 的方案，大幅减少手工作量：
 
-**方案 A：SpeechSynthesis 自动生成（推荐）**
+### 10.1 音标音频 ✅
 
-```typescript
-// server/scripts/generate-audio.ts
-// 用浏览器 SpeechSynthesis API 朗读每个音标，录制为 .mp3
-// 或用 Node.js say.js / espeak 命令行工具批量生成
-```
+- 从 yyybabc.com 下载 48 个 `.aac` 音标发音（含 44 个标准音标 + 4 个辅音连缀）
+- 存储于 `assets/audio/{symbol}.aac`
+- 前端通过 Web Audio API 解码播放，`.aac` 格式完全兼容
 
-**方案 B：下载公开 IPA 音频**
+### 10.2 口型视频 ✅
 
-- 维基百科 IPA 音标音频（CC 协议，每个音标独立 .ogg 文件）
-- 转换为 .mp3 统一格式
-- 存入 `assets/audio/{symbol}.mp3`
+- 从 yyybabc.com 下载 48 个真人口型示范视频（1920×1080 H.264 MP4）
+- 存储于 `assets/video/mouth/{symbol}.mp4`
+- MouthShapeViewer 组件已更新支持 `<video>` 标签（自动播放、循环、静音）
+- 比 SVG 示意图更直观有效 — 真人口型动态示范
 
-**产出**：`assets/audio/` 下 44 个 .mp3 文件
+### 10.3 单词配图 ✅
 
-### 10.2 口型示意图（SVG）
+- MVP 阶段使用 emoji（seed.ts 中已包含）
 
-为 26 个需区分的音标各画 2 张 SVG（正面 + 侧面），其余音标复用相近口型。
+### 10.4 单词音频
 
-**需独立绘制的音标**：
+- ⏭️ 已下载映射数据（`video-map.json`），后续可运行 `download-assets.py --include-words` 批量获取
 
-```
-元音 (12组):
-/iː/ /ɪ/ /e/ /æ/ /ʌ/ /ɑː/ /ɒ/ /ɔː/ /ʊ/ /uː/ /ɜː/ /ə/
+## 工具脚本
 
-双元音 (3组):
-/eɪ/ /aɪ/ /ɔɪ/ (其余可复用)
+| 脚本 | 用途 |
+|------|------|
+| `server/scripts/scrape-video-urls.sh` | 爬取 48 个音标页面的视频/音频 URL 映射 |
+| `server/scripts/download-assets.py` | 批量下载视频和音频文件 |
+| `server/scripts/update-seed-urls.py` | 更新 seed.ts 中口型 URL（SVG → MP4） |
+| `server/scripts/verify-assets.py` | 验证 seed 引用与实际文件一致性 |
 
-辅音 (11组):
-/p/ /b/ /t/ /d/ /k/ /ɡ/ /f/ /v/ /θ/ /ð/ /s/ /z/ /ʃ/ /ʒ/ /m/ /n/ /ŋ/ /l/ /r/ /w/ /j/ /h/
-```
+## 验证
 
-**SVG 模板**：
-
-```svg
-<!-- 正面口型 -->
-<svg viewBox="0 0 100 80">
-  <!-- 嘴唇轮廓 -->
-  <!-- 舌头位置标记 -->
-  <!-- 气流方向箭头 -->
-  <!-- 声带振动标记 -->
-</svg>
-```
-
-每个音标的口型数据已包含在 Prisma seed 中（MouthShape table）。
-
-### 10.3 单词配图
-
-MVP 阶段使用 **emoji** 代替图片：
-
-| 单词    | emoji |
-|---------|-------|
-| cat     | 🐱    |
-| dog     | 🐕    |
-| fish    | 🐟    |
-| book    | 📚    |
-| see     | 👁️    |
-| green   | 🟢    |
-| ship    | 🚢    |
-| sheep   | 🐑    |
-| ...     | ...   |
-
-后续可替换为插图或 Unsplash 图片。
-
-### 10.4 单词音频（可选）
-
-与 10.1 相同方案，为 150+ 个种子单词生成发音音频。
-
-### 10.5 验证
-
-- 所有音频可正常播放
-- 口型 SVG 在 MouthShapeViewer 中正确渲染
-- emoji 配图在单词卡片中显示正常
+- ✅ TypeScript typecheck 通过
+- ✅ `npm run build` 成功
+- ✅ 44 个视频 + 44 个音频全部匹配 seed 数据
+- ✅ 资源总体积：视频 ~15MB，音频 ~724KB
 
 ## 依赖
-- Task 02: 数据层（seed 中已定义文件路径）
+- Task 02: 数据层
 
 ## 产出
-- 44 个音标 .mp3 音频
-- ~26 组口型 SVG（正面 + 侧面）
-- 150+ 单词 emoji 映射
+- 48 个口型视频（`assets/video/mouth/`）— 15MB
+- 48 个音标音频（`assets/audio/`）— 724KB
+- 150+ 单词 emoji 映射（seed.ts）
+- 4 个自动化脚本

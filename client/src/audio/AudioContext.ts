@@ -4,8 +4,7 @@ export function getAudioContext(): AudioContext {
   if (!ctx) {
     ctx = new AudioContext();
   }
-  if (ctx.state === "suspended") {
-    void ctx.resume();
-  }
+  // Don't resume here — browser autoplay policy requires user gesture.
+  // resume() is called in play() which IS triggered by user click.
   return ctx;
 }

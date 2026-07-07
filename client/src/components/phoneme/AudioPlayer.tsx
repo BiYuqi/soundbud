@@ -1,3 +1,4 @@
+import { Play, Pause, Repeat2, Loader, RefreshCw } from "lucide-react";
 import { useAudioPlayer, SPEEDS } from "../../hooks/useAudioPlayer";
 import { useT } from "../../i18n/I18nContext";
 
@@ -32,11 +33,11 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
         aria-label={isPlaying ? t("detail.pause") : t("detail.play")}
       >
         {isLoading ? (
-          <span className="text-xs animate-spin">⏳</span>
+          <Loader className="w-3.5 h-3.5 animate-spin" />
         ) : isPlaying ? (
-          <span className="text-sm">⏸</span>
+          <Pause className="w-3.5 h-3.5" />
         ) : (
-          <span className="text-sm ml-px">▶</span>
+          <Play className="w-3.5 h-3.5 ml-px" />
         )}
       </button>
     );
@@ -57,11 +58,11 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
         aria-label={isPlaying ? t("detail.pause") : t("detail.play")}
       >
         {isLoading ? (
-          <span className="text-xl animate-spin">⏳</span>
+          <Loader className="w-7 h-7 animate-spin" />
         ) : isPlaying ? (
-          <span className="text-2xl">⏸</span>
+          <Pause className="w-7 h-7" />
         ) : (
-          <span className="text-2xl ml-1">▶</span>
+          <Play className="w-7 h-7 ml-1" />
         )}
       </button>
 
@@ -87,13 +88,14 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
       <button
         type="button"
         onClick={() => setLoop(!loop)}
-        className={`px-3 py-1.5 rounded-xl text-sm font-semibold transition-all duration-150 cursor-pointer
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-semibold transition-all duration-150 cursor-pointer
           ${loop
-            ? "bg-secondary-100 text-secondary-600 shadow-sm"
+            ? "bg-primary-100 text-primary-600 shadow-sm"
             : "bg-gray-100 text-gray-500 hover:text-gray-700"
           }`}
       >
-        🔁 {t("detail.loop")}
+        <Repeat2 className="w-4 h-4" />
+        {t("detail.loop")}
       </button>
 
       {/* No audio / Error fallback */}
@@ -102,10 +104,11 @@ export function AudioPlayer({ audioUrl, compact = false }: AudioPlayerProps) {
           <button
             type="button"
             onClick={retry}
-            className="px-3 py-1.5 rounded-xl text-sm font-semibold bg-red-50 text-red-500
-                       hover:bg-red-100 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-semibold
+                       bg-red-50 text-red-500 hover:bg-red-100 transition-colors cursor-pointer"
           >
-            🔄 {t("practice.retry")}
+            <RefreshCw className="w-4 h-4" />
+            {t("practice.retry")}
           </button>
         ) : (
           <span className="text-xs text-gray-400 italic">{t("detail.noAudio")}</span>

@@ -38,9 +38,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「衣」但更长更紧",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/iː_front.svg", view: "front", description: "正面：嘴角向两侧展开，嘴唇扁平" },
-      { imageUrl: "/assets/images/mouth/iː_side.svg", view: "side", description: "侧面：舌前部抬高至硬腭，舌尖抵下齿" },
-    ],
+        { imageUrl: "/assets/video/mouth/iː.mp4", view: "front", description: "正面：嘴角向两侧展开，嘴唇扁平" }
+      ],
     words: [
       { word: "see", meaning: "看见", image: "👁️", position: 1 },
       { word: "green", meaning: "绿色", image: "🟢", position: 2 },
@@ -62,9 +61,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「一」但更短更松",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɪ_front.svg", view: "front", description: "正面：嘴角微展，比 /iː/ 放松" },
-      { imageUrl: "/assets/images/mouth/ɪ_side.svg", view: "side", description: "侧面：舌位略低于 /iː/，肌肉松弛" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɪ.mp4", view: "front", description: "正面：嘴角微展，比 /iː/ 放松" }
+      ],
     words: [
       { word: "fish", meaning: "鱼", image: "🐟", position: 1 },
       { word: "big", meaning: "大的", image: "🦖", position: 1 },
@@ -86,9 +84,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「诶」但更短",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/e_front.svg", view: "front", description: "正面：嘴巴自然张开，上下齿间约一食指宽" },
-      { imageUrl: "/assets/images/mouth/e_side.svg", view: "side", description: "侧面：舌前部稍抬起，舌尖抵下齿" },
-    ],
+        { imageUrl: "/assets/video/mouth/e.mp4", view: "front", description: "正面：嘴巴自然张开，上下齿间约一食指宽" }
+      ],
     words: [
       { word: "bed", meaning: "床", image: "🛏️", position: 1 },
       { word: "red", meaning: "红色", image: "🔴", position: 1 },
@@ -110,9 +107,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「安」的前半部分但开口更大",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/æ_front.svg", view: "front", description: "正面：嘴巴充分张开，上下齿间距大" },
-      { imageUrl: "/assets/images/mouth/æ_side.svg", view: "side", description: "侧面：舌前部压低，舌尖抵下齿龈" },
-    ],
+        { imageUrl: "/assets/video/mouth/æ.mp4", view: "front", description: "正面：嘴巴充分张开，上下齿间距大" }
+      ],
     words: [
       { word: "cat", meaning: "猫", image: "🐱", position: 1 },
       { word: "apple", meaning: "苹果", image: "🍎", position: 0 },
@@ -134,9 +130,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「啊」但更短更靠后",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ʌ_front.svg", view: "front", description: "正面：嘴巴自然微张，上下齿间距一小指" },
-      { imageUrl: "/assets/images/mouth/ʌ_side.svg", view: "side", description: "侧面：舌中部抬起，舌尖轻触下齿" },
-    ],
+        { imageUrl: "/assets/video/mouth/ʌ.mp4", view: "front", description: "正面：嘴巴自然微张，上下齿间距一小指" }
+      ],
     words: [
       { word: "cup", meaning: "杯子", image: "☕", position: 1 },
       { word: "sun", meaning: "太阳", image: "☀️", position: 1 },
@@ -158,9 +153,8 @@ const phonemes: PhonemeSeed[] = [
       "类似医生检查喉咙时的「啊」",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɑː_front.svg", view: "front", description: "正面：嘴巴张大呈圆形，可见喉咙" },
-      { imageUrl: "/assets/images/mouth/ɑː_side.svg", view: "side", description: "侧面：舌身后缩压低，口腔打开最大" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɑː.mp4", view: "front", description: "正面：嘴巴张大呈圆形，可见喉咙" }
+      ],
     words: [
       { word: "car", meaning: "汽车", image: "🚗", position: 1 },
       { word: "star", meaning: "星星", image: "⭐", position: 2 },
@@ -182,9 +176,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「哦」但开口更大",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɒ_front.svg", view: "front", description: "正面：嘴巴张大，双唇略圆" },
-      { imageUrl: "/assets/images/mouth/ɒ_side.svg", view: "side", description: "侧面：舌后部压低后缩" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɒ.mp4", view: "front", description: "正面：嘴巴张大，双唇略圆" }
+      ],
     words: [
       { word: "dog", meaning: "狗", image: "🐕", position: 1 },
       { word: "hot", meaning: "热的", image: "🔥", position: 1 },
@@ -206,9 +199,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「哦」但更长，嘴唇更圆更突出",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɔː_front.svg", view: "front", description: "正面：双唇收圆突出呈小圆形" },
-      { imageUrl: "/assets/images/mouth/ɔː_side.svg", view: "side", description: "侧面：舌后部抬高，双唇前突" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɔː.mp4", view: "front", description: "正面：双唇收圆突出呈小圆形" }
+      ],
     words: [
       { word: "door", meaning: "门", image: "🚪", position: 1 },
       { word: "horse", meaning: "马", image: "🐴", position: 1 },
@@ -230,9 +222,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「屋」但更短更松",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ʊ_front.svg", view: "front", description: "正面：双唇收圆微突，开口较小" },
-      { imageUrl: "/assets/images/mouth/ʊ_side.svg", view: "side", description: "侧面：舌后部抬起，双唇微突" },
-    ],
+        { imageUrl: "/assets/video/mouth/ʊ.mp4", view: "front", description: "正面：双唇收圆微突，开口较小" }
+      ],
     words: [
       { word: "book", meaning: "书", image: "📖", position: 1 },
       { word: "foot", meaning: "脚", image: "🦶", position: 1 },
@@ -254,9 +245,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「乌」但更长更紧，嘴唇更突出",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/uː_front.svg", view: "front", description: "正面：双唇收圆突出，形成小圆孔" },
-      { imageUrl: "/assets/images/mouth/uː_side.svg", view: "side", description: "侧面：舌后部充分抬高，双唇大幅前突" },
-    ],
+        { imageUrl: "/assets/video/mouth/uː.mp4", view: "front", description: "正面：双唇收圆突出，形成小圆孔" }
+      ],
     words: [
       { word: "moon", meaning: "月亮", image: "🌙", position: 1 },
       { word: "blue", meaning: "蓝色", image: "🔵", position: 2 },
@@ -278,9 +268,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「饿」但舌位更高",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɜː_front.svg", view: "front", description: "正面：嘴唇自然微张，不圆不扁" },
-      { imageUrl: "/assets/images/mouth/ɜː_side.svg", view: "side", description: "侧面：舌中部抬起至口腔中央" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɜː.mp4", view: "front", description: "正面：嘴唇自然微张，不圆不扁" }
+      ],
     words: [
       { word: "bird", meaning: "鸟", image: "🐦", position: 1 },
       { word: "girl", meaning: "女孩", image: "👧", position: 1 },
@@ -303,9 +292,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「了」中的 e",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ə_front.svg", view: "front", description: "正面：嘴唇自然微张，完全放松" },
-      { imageUrl: "/assets/images/mouth/ə_side.svg", view: "side", description: "侧面：舌头自然平放，口腔中央" },
-    ],
+        { imageUrl: "/assets/video/mouth/ə.mp4", view: "front", description: "正面：嘴唇自然微张，完全放松" }
+      ],
     words: [
       { word: "banana", meaning: "香蕉", image: "🍌", position: 1 },
       { word: "about", meaning: "关于", image: "ℹ️", position: 0 },
@@ -332,9 +320,8 @@ const phonemes: PhonemeSeed[] = [
       "嘴巴从开到合",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/eɪ_front.svg", view: "front", description: "正面：从半开滑向微闭，嘴角展开" },
-      { imageUrl: "/assets/images/mouth/eɪ_side.svg", view: "side", description: "侧面：舌位从低向高滑动" },
-    ],
+        { imageUrl: "/assets/video/mouth/eɪ.mp4", view: "front", description: "正面：从半开滑向微闭，嘴角展开" }
+      ],
     words: [
       { word: "cake", meaning: "蛋糕", image: "🎂", position: 1 },
       { word: "rain", meaning: "雨", image: "🌧️", position: 1 },
@@ -356,9 +343,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「爱」但起始位置更开",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/aɪ_front.svg", view: "front", description: "正面：从大开口滑向微闭" },
-      { imageUrl: "/assets/images/mouth/aɪ_side.svg", view: "side", description: "侧面：舌位从低到高，由后向前" },
-    ],
+        { imageUrl: "/assets/video/mouth/aɪ.mp4", view: "front", description: "正面：从大开口滑向微闭" }
+      ],
     words: [
       { word: "fly", meaning: "飞", image: "✈️", position: 2 },
       { word: "five", meaning: "五", image: "5️⃣", position: 1 },
@@ -380,9 +366,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「奥伊」连读",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɔɪ_front.svg", view: "front", description: "正面：嘴唇从圆滑向展" },
-      { imageUrl: "/assets/images/mouth/ɔɪ_side.svg", view: "side", description: "侧面：舌位从后向前滑动" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɔɪ.mp4", view: "front", description: "正面：嘴唇从圆滑向展" }
+      ],
     words: [
       { word: "boy", meaning: "男孩", image: "👦", position: 0 },
       { word: "toy", meaning: "玩具", image: "🧸", position: 0 },
@@ -404,9 +389,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「欧」",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/əʊ_front.svg", view: "front", description: "正面：嘴唇从微张滑向收圆" },
-      { imageUrl: "/assets/images/mouth/əʊ_side.svg", view: "side", description: "侧面：舌位从中央向后滑动" },
-    ],
+        { imageUrl: "/assets/video/mouth/əʊ.mp4", view: "front", description: "正面：嘴唇从微张滑向收圆" }
+      ],
     words: [
       { word: "boat", meaning: "船", image: "⛵", position: 0 },
       { word: "snow", meaning: "雪", image: "❄️", position: 2 },
@@ -428,9 +412,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「傲」",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/aʊ_front.svg", view: "front", description: "正面：从大开口滑向收圆" },
-      { imageUrl: "/assets/images/mouth/aʊ_side.svg", view: "side", description: "侧面：舌位从低到高，由前向后" },
-    ],
+        { imageUrl: "/assets/video/mouth/aʊ.mp4", view: "front", description: "正面：从大开口滑向收圆" }
+      ],
     words: [
       { word: "cow", meaning: "奶牛", image: "🐄", position: 0 },
       { word: "house", meaning: "房子", image: "🏠", position: 0 },
@@ -452,9 +435,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「伊尔」连读但不卷舌",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ɪə_front.svg", view: "front", description: "正面：嘴唇从微展滑向自然张开" },
-      { imageUrl: "/assets/images/mouth/ɪə_side.svg", view: "side", description: "侧面：舌位从高向中央滑动" },
-    ],
+        { imageUrl: "/assets/video/mouth/ɪə.mp4", view: "front", description: "正面：嘴唇从微展滑向自然张开" }
+      ],
     words: [
       { word: "ear", meaning: "耳朵", image: "👂", position: 0 },
       { word: "deer", meaning: "鹿", image: "🦌", position: 0 },
@@ -476,9 +458,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「埃尔」连读但不卷舌",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/eə_front.svg", view: "front", description: "正面：从半开滑向自然微张" },
-      { imageUrl: "/assets/images/mouth/eə_side.svg", view: "side", description: "侧面：舌位从低向中央滑动" },
-    ],
+        { imageUrl: "/assets/video/mouth/eə.mp4", view: "front", description: "正面：从半开滑向自然微张" }
+      ],
     words: [
       { word: "bear", meaning: "熊", image: "🐻", position: 0 },
       { word: "hair", meaning: "头发", image: "💇", position: 0 },
@@ -500,9 +481,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「乌尔」连读但不卷舌",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ʊə_front.svg", view: "front", description: "正面：嘴唇从微圆滑向自然" },
-      { imageUrl: "/assets/images/mouth/ʊə_side.svg", view: "side", description: "侧面：舌位从后向中央滑动" },
-    ],
+        { imageUrl: "/assets/video/mouth/ʊə.mp4", view: "front", description: "正面：嘴唇从微圆滑向自然" }
+      ],
     words: [
       { word: "tour", meaning: "旅游", image: "🧳", position: 0 },
       { word: "poor", meaning: "贫穷", image: "🪙", position: 0 },
@@ -527,9 +507,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「泼」的声母但送气更强",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/p_front.svg", view: "front", description: "正面：双唇紧闭后突然张开" },
-      { imageUrl: "/assets/images/mouth/p_side.svg", view: "side", description: "侧面：双唇闭合，气流冲出" },
-    ],
+        { imageUrl: "/assets/video/mouth/p.mp4", view: "front", description: "正面：双唇紧闭后突然张开" }
+      ],
     words: [
       { word: "pig", meaning: "猪", image: "🐷", position: 0 },
       { word: "pen", meaning: "笔", image: "🖊️", position: 0 },
@@ -549,9 +528,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「波」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/b_front.svg", view: "front", description: "正面：双唇紧闭后张开，声带振动" },
-      { imageUrl: "/assets/images/mouth/b_side.svg", view: "side", description: "侧面：口型与 /p/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/b.mp4", view: "front", description: "正面：双唇紧闭后张开，声带振动" }
+      ],
     words: [
       { word: "book", meaning: "书", image: "📖", position: 0 },
       { word: "bird", meaning: "鸟", image: "🐦", position: 0 },
@@ -573,9 +551,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「特」的声母但舌尖位置不同",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/t_front.svg", view: "front", description: "正面：嘴巴微张，舌尖抵上齿龈" },
-      { imageUrl: "/assets/images/mouth/t_side.svg", view: "side", description: "侧面：舌尖抵上齿龈后突然离开" },
-    ],
+        { imageUrl: "/assets/video/mouth/t.mp4", view: "front", description: "正面：嘴巴微张，舌尖抵上齿龈" }
+      ],
     words: [
       { word: "tea", meaning: "茶", image: "🍵", position: 0 },
       { word: "toy", meaning: "玩具", image: "🧸", position: 0 },
@@ -596,9 +573,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「的」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/d_front.svg", view: "front", description: "正面：舌尖抵上齿龈，声带振动" },
-      { imageUrl: "/assets/images/mouth/d_side.svg", view: "side", description: "侧面：口型与 /t/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/d.mp4", view: "front", description: "正面：舌尖抵上齿龈，声带振动" }
+      ],
     words: [
       { word: "dog", meaning: "狗", image: "🐕", position: 0 },
       { word: "door", meaning: "门", image: "🚪", position: 0 },
@@ -620,9 +596,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「科」的声母但送气更强",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/k_front.svg", view: "front", description: "正面：嘴巴微张，舌后部抬起" },
-      { imageUrl: "/assets/images/mouth/k_side.svg", view: "side", description: "侧面：舌后部抵软腭后突然离开" },
-    ],
+        { imageUrl: "/assets/video/mouth/k.mp4", view: "front", description: "正面：嘴巴微张，舌后部抬起" }
+      ],
     words: [
       { word: "cat", meaning: "猫", image: "🐱", position: 0 },
       { word: "cake", meaning: "蛋糕", image: "🎂", position: 0 },
@@ -643,9 +618,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「哥」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/g_front.svg", view: "front", description: "正面：口型与 /k/ 相同，声带振动" },
-      { imageUrl: "/assets/images/mouth/g_side.svg", view: "side", description: "侧面：口型与 /k/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/g.mp4", view: "front", description: "正面：口型与 /k/ 相同，声带振动" }
+      ],
     words: [
       { word: "girl", meaning: "女孩", image: "👧", position: 0 },
       { word: "green", meaning: "绿色", image: "🟢", position: 0 },
@@ -671,9 +645,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「佛」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/f_front.svg", view: "front", description: "正面：上齿轻咬下唇" },
-      { imageUrl: "/assets/images/mouth/f_side.svg", view: "side", description: "侧面：上齿接下唇，气流挤出" },
-    ],
+        { imageUrl: "/assets/video/mouth/f.mp4", view: "front", description: "正面：上齿轻咬下唇" }
+      ],
     words: [
       { word: "fish", meaning: "鱼", image: "🐟", position: 0 },
       { word: "foot", meaning: "脚", image: "🦶", position: 0 },
@@ -694,9 +667,8 @@ const phonemes: PhonemeSeed[] = [
       "中文没有这个音，注意区分 /f/ 和 /v/",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/v_front.svg", view: "front", description: "正面：口型与 /f/ 相同，声带振动" },
-      { imageUrl: "/assets/images/mouth/v_side.svg", view: "side", description: "侧面：口型与 /f/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/v.mp4", view: "front", description: "正面：口型与 /f/ 相同，声带振动" }
+      ],
     words: [
       { word: "five", meaning: "五", image: "5️⃣", position: 0 },
       { word: "love", meaning: "爱", image: "❤️", position: 2 },
@@ -718,9 +690,8 @@ const phonemes: PhonemeSeed[] = [
       "想象轻轻咬住舌尖吹气",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/θ_front.svg", view: "front", description: "正面：舌尖露出于上下齿间" },
-      { imageUrl: "/assets/images/mouth/θ_side.svg", view: "side", description: "侧面：舌尖在上下齿间，气流挤出" },
-    ],
+        { imageUrl: "/assets/video/mouth/θ.mp4", view: "front", description: "正面：舌尖露出于上下齿间" }
+      ],
     words: [
       { word: "three", meaning: "三", image: "3️⃣", position: 0 },
       { word: "mouth", meaning: "嘴巴", image: "👄", position: 3 },
@@ -741,9 +712,8 @@ const phonemes: PhonemeSeed[] = [
       "中文没有这个音！注意区分 /θ/ 和 /ð/",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ð_front.svg", view: "front", description: "正面：口型与 /θ/ 相同，声带振动" },
-      { imageUrl: "/assets/images/mouth/ð_side.svg", view: "side", description: "侧面：口型与 /θ/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/ð.mp4", view: "front", description: "正面：口型与 /θ/ 相同，声带振动" }
+      ],
     words: [
       { word: "mother", meaning: "妈妈", image: "👩", position: 2 },
       { word: "father", meaning: "爸爸", image: "👨", position: 2 },
@@ -765,9 +735,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「丝」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/s_front.svg", view: "front", description: "正面：嘴角微展，上下齿闭合" },
-      { imageUrl: "/assets/images/mouth/s_side.svg", view: "side", description: "侧面：舌尖靠近上齿龈，气流挤出" },
-    ],
+        { imageUrl: "/assets/video/mouth/s.mp4", view: "front", description: "正面：嘴角微展，上下齿闭合" }
+      ],
     words: [
       { word: "sun", meaning: "太阳", image: "☀️", position: 0 },
       { word: "star", meaning: "星星", image: "⭐", position: 0 },
@@ -788,9 +757,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「资」的声母但摩擦更强",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/z_front.svg", view: "front", description: "正面：口型与 /s/ 相同，声带振动" },
-      { imageUrl: "/assets/images/mouth/z_side.svg", view: "side", description: "侧面：口型与 /s/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/z.mp4", view: "front", description: "正面：口型与 /s/ 相同，声带振动" }
+      ],
     words: [
       { word: "zoo", meaning: "动物园", image: "🦁", position: 0 },
       { word: "nose", meaning: "鼻子", image: "👃", position: 2 },
@@ -811,9 +779,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「诗」的声母但嘴唇更突",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ʃ_front.svg", view: "front", description: "正面：双唇微突，上下齿靠近" },
-      { imageUrl: "/assets/images/mouth/ʃ_side.svg", view: "side", description: "侧面：舌尖靠近上齿龈后部" },
-    ],
+        { imageUrl: "/assets/video/mouth/ʃ.mp4", view: "front", description: "正面：双唇微突，上下齿靠近" }
+      ],
     words: [
       { word: "fish", meaning: "鱼", image: "🐟", position: 2 },
       { word: "ship", meaning: "船", image: "🚢", position: 0 },
@@ -834,9 +801,8 @@ const phonemes: PhonemeSeed[] = [
       "中文没有这个音！注意区分 /ʃ/ 和 /ʒ/",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ʒ_front.svg", view: "front", description: "正面：口型与 /ʃ/ 相同，声带振动" },
-      { imageUrl: "/assets/images/mouth/ʒ_side.svg", view: "side", description: "侧面：口型与 /ʃ/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/ʒ.mp4", view: "front", description: "正面：口型与 /ʃ/ 相同，声带振动" }
+      ],
     words: [
       { word: "television", meaning: "电视", image: "📺", position: 6 },
       { word: "usually", meaning: "通常", image: "🔄", position: 1 },
@@ -856,9 +822,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「喝」的声母但更轻",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/h_front.svg", view: "front", description: "正面：嘴巴自然张开，气流自由呼出" },
-      { imageUrl: "/assets/images/mouth/h_side.svg", view: "side", description: "侧面：声门处轻微摩擦" },
-    ],
+        { imageUrl: "/assets/video/mouth/h.mp4", view: "front", description: "正面：嘴巴自然张开，气流自由呼出" }
+      ],
     words: [
       { word: "hat", meaning: "帽子", image: "🎩", position: 0 },
       { word: "house", meaning: "房子", image: "🏠", position: 0 },
@@ -884,9 +849,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「吃」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/tʃ_front.svg", view: "front", description: "正面：双唇微突，舌尖抵上齿龈后" },
-      { imageUrl: "/assets/images/mouth/tʃ_side.svg", view: "side", description: "侧面：舌尖先堵后擦" },
-    ],
+        { imageUrl: "/assets/video/mouth/tʃ.mp4", view: "front", description: "正面：双唇微突，舌尖抵上齿龈后" }
+      ],
     words: [
       { word: "chair", meaning: "椅子", image: "🪑", position: 0 },
       { word: "chicken", meaning: "鸡", image: "🐔", position: 0 },
@@ -907,9 +871,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「知」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/dʒ_front.svg", view: "front", description: "正面：口型与 /tʃ/ 相同，声带振动" },
-      { imageUrl: "/assets/images/mouth/dʒ_side.svg", view: "side", description: "侧面：口型与 /tʃ/ 相同，但声带振动" },
-    ],
+        { imageUrl: "/assets/video/mouth/dʒ.mp4", view: "front", description: "正面：口型与 /tʃ/ 相同，声带振动" }
+      ],
     words: [
       { word: "orange", meaning: "橙子", image: "🍊", position: 4 },
       { word: "bridge", meaning: "桥", image: "🌉", position: 3 },
@@ -935,9 +898,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「摸」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/m_front.svg", view: "front", description: "正面：双唇紧闭" },
-      { imageUrl: "/assets/images/mouth/m_side.svg", view: "side", description: "侧面：双唇闭合，软腭下垂，鼻腔通气" },
-    ],
+        { imageUrl: "/assets/video/mouth/m.mp4", view: "front", description: "正面：双唇紧闭" }
+      ],
     words: [
       { word: "moon", meaning: "月亮", image: "🌙", position: 0 },
       { word: "mother", meaning: "妈妈", image: "👩", position: 0 },
@@ -959,9 +921,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「呢」的声母",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/n_front.svg", view: "front", description: "正面：嘴巴微张，舌尖抵上齿龈" },
-      { imageUrl: "/assets/images/mouth/n_side.svg", view: "side", description: "侧面：舌尖抵上齿龈，软腭下垂" },
-    ],
+        { imageUrl: "/assets/video/mouth/n.mp4", view: "front", description: "正面：嘴巴微张，舌尖抵上齿龈" }
+      ],
     words: [
       { word: "nose", meaning: "鼻子", image: "👃", position: 0 },
       { word: "nine", meaning: "九", image: "9️⃣", position: 0 },
@@ -984,9 +945,8 @@ const phonemes: PhonemeSeed[] = [
       "注意：普通话中 ŋ 只做韵尾，英语中可出现在词中",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/ŋ_front.svg", view: "front", description: "正面：嘴巴微张，舌后部抬升" },
-      { imageUrl: "/assets/images/mouth/ŋ_side.svg", view: "side", description: "侧面：舌后部抵软腭，鼻腔通气" },
-    ],
+        { imageUrl: "/assets/video/mouth/ŋ.mp4", view: "front", description: "正面：嘴巴微张，舌后部抬升" }
+      ],
     words: [
       { word: "sing", meaning: "唱歌", image: "🎤", position: 2 },
       { word: "king", meaning: "国王", image: "👑", position: 2 },
@@ -1013,9 +973,8 @@ const phonemes: PhonemeSeed[] = [
       "注意区分清晰的 /l/（词首）和含糊的 /l/（词尾）",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/l_front.svg", view: "front", description: "正面：舌尖抵上齿龈，嘴巴微张" },
-      { imageUrl: "/assets/images/mouth/l_side.svg", view: "side", description: "侧面：舌尖抵上齿龈，气流从舌两侧通过" },
-    ],
+        { imageUrl: "/assets/video/mouth/l.mp4", view: "front", description: "正面：舌尖抵上齿龈，嘴巴微张" }
+      ],
     words: [
       { word: "lion", meaning: "狮子", image: "🦁", position: 0 },
       { word: "ball", meaning: "球", image: "⚽", position: 2 },
@@ -1038,9 +997,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「日」的声母但更轻，不摩擦",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/r_front.svg", view: "front", description: "正面：双唇微突，舌尖卷起" },
-      { imageUrl: "/assets/images/mouth/r_side.svg", view: "side", description: "侧面：舌尖向上卷起但不接触" },
-    ],
+        { imageUrl: "/assets/video/mouth/r.mp4", view: "front", description: "正面：双唇微突，舌尖卷起" }
+      ],
     words: [
       { word: "red", meaning: "红色", image: "🔴", position: 0 },
       { word: "rice", meaning: "米饭", image: "🍚", position: 0 },
@@ -1062,9 +1020,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「也」的声母但更短",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/j_front.svg", view: "front", description: "正面：嘴角展开，舌前部抬起" },
-      { imageUrl: "/assets/images/mouth/j_side.svg", view: "side", description: "侧面：舌前部向硬腭抬升，快速滑过" },
-    ],
+        { imageUrl: "/assets/video/mouth/j.mp4", view: "front", description: "正面：嘴角展开，舌前部抬起" }
+      ],
     words: [
       { word: "yellow", meaning: "黄色", image: "🟡", position: 0 },
       { word: "yes", meaning: "是的", image: "✅", position: 0 },
@@ -1086,9 +1043,8 @@ const phonemes: PhonemeSeed[] = [
       "类似中文「我」的声母但嘴唇更突出",
     ]),
     mouthShapes: [
-      { imageUrl: "/assets/images/mouth/w_front.svg", view: "front", description: "正面：双唇收圆突出，形成小圆" },
-      { imageUrl: "/assets/images/mouth/w_side.svg", view: "side", description: "侧面：双唇前突，快速过渡到元音" },
-    ],
+        { imageUrl: "/assets/video/mouth/w.mp4", view: "front", description: "正面：双唇收圆突出，形成小圆" }
+      ],
     words: [
       { word: "water", meaning: "水", image: "💧", position: 0 },
       { word: "window", meaning: "窗户", image: "🪟", position: 0 },

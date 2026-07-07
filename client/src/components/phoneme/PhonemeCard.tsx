@@ -45,7 +45,7 @@ export function PhonemeCard({ phoneme }: PhonemeCardProps) {
       )}
 
       {/* Phoneme symbol */}
-      <span className="text-3xl font-bold text-gray-800 tracking-wide tabular-nums">
+      <span className="text-3xl font-bold text-gray-800 tracking-wide leading-none flex items-center justify-center h-10">
         {phoneme.symbol}
       </span>
 

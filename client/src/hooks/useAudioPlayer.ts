@@ -1,7 +1,4 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { getAudioContext } from "../audio/AudioContext";
-
-const bufferCache = new Map<string, AudioBuffer>();
 
 export interface AudioPlayerControls {
   play: () => void;
@@ -17,124 +14,151 @@ export interface AudioPlayerControls {
   retry: () => void;
 }
 
-const SPEEDS = [1.0, 0.75];
+export const SPEEDS = [1.0, 0.75];
 
 export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [hasAudio, setHasAudio] = useState(false);
   const [speed, setSpeed] = useState(1.0);
-  const [loop, setLoop] = useState(false);
+  const [loop, setLoopState] = useState(false);
 
-  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
-  const bufferRef = useRef<AudioBuffer | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const loopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const loopRef = useRef(loop);
+  loopRef.current = loop;
+  const speedRef = useRef(speed);
+  speedRef.current = speed;
 
-  // Load and decode audio
-  const loadBuffer = useCallback(async () => {
-    if (!audioUrl) return null;
-
-    // Check cache first
-    const cached = bufferCache.get(audioUrl);
-    if (cached) return cached;
+  // Create audio element and load
+  useEffect(() => {
+    if (!audioUrl) {
+      setHasAudio(false);
+      return;
+    }
 
     setIsLoading(true);
     setHasError(false);
-    try {
-      const ctx = getAudioContext();
-      const response = await fetch(audioUrl);
-      if (!response.ok) throw new Error(`Failed to fetch audio: ${response.status}`);
-      const arrayBuffer = await response.arrayBuffer();
-      const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-      bufferCache.set(audioUrl, audioBuffer);
-      return audioBuffer;
-    } catch {
-      setHasError(true);
-      return null;
-    } finally {
+    setHasAudio(false);
+
+    const audio = new Audio();
+    audio.preload = "auto";
+
+    const onCanPlay = () => {
       setIsLoading(false);
-    }
+      setHasAudio(true);
+      setHasError(false);
+    };
+
+    const onError = () => {
+      setIsLoading(false);
+      setHasError(true);
+      setHasAudio(false);
+    };
+
+    audio.addEventListener("canplaythrough", onCanPlay, { once: true });
+    audio.addEventListener("error", onError, { once: true });
+
+    // Also handle case where audio loads very fast
+    audio.addEventListener("loadeddata", () => {
+      setIsLoading(false);
+      setHasAudio(true);
+    }, { once: true });
+
+    audio.src = audioUrl;
+    audio.playbackRate = speed;
+    audioRef.current = audio;
+
+    return () => {
+      audio.removeEventListener("canplaythrough", onCanPlay);
+      audio.removeEventListener("error", onError);
+      audio.pause();
+      audio.src = "";
+      audioRef.current = null;
+      setIsPlaying(false);
+      setHasAudio(false);
+    };
   }, [audioUrl]);
 
-  // Preload buffer when URL changes
+  // Sync playbackRate when speed changes
   useEffect(() => {
-    let cancelled = false;
-
-    async function preload() {
-      const buffer = await loadBuffer();
-      if (!cancelled) {
-        bufferRef.current = buffer;
-      }
+    if (audioRef.current) {
+      audioRef.current.playbackRate = speed;
     }
+  }, [speed]);
 
-    preload();
-    return () => {
-      cancelled = true;
-    };
-  }, [loadBuffer]);
-
-  // Stop current source
+  // Stop and clean up loop timer
   const stopSource = useCallback(() => {
-    if (sourceRef.current) {
-      try {
-        sourceRef.current.stop();
-      } catch {
-        // Already stopped — ignore
-      }
-      sourceRef.current.disconnect();
-      sourceRef.current = null;
+    if (loopTimerRef.current) {
+      clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
     setIsPlaying(false);
   }, []);
 
   const play = useCallback(() => {
-    const buffer = bufferRef.current;
-    if (!buffer) return;
+    const audio = audioRef.current;
+    if (!audio) return;
 
     stopSource();
 
-    const ctx = getAudioContext();
-    if (ctx.state === "suspended") {
-      void ctx.resume();
-    }
+    audio.playbackRate = speedRef.current;
+    audio.currentTime = 0;
 
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    source.playbackRate.value = speed;
-    source.loop = loop;
-    source.connect(ctx.destination);
+    const handleEnded = () => {
+      setIsPlaying(false);
+      audio.removeEventListener("ended", handleEnded);
 
-    source.onended = () => {
-      if (sourceRef.current === source) {
-        sourceRef.current = null;
-        setIsPlaying(false);
+      if (loopRef.current) {
+        loopTimerRef.current = setTimeout(() => {
+          loopTimerRef.current = null;
+          play();
+        }, 1500);
       }
     };
 
-    sourceRef.current = source;
-    source.start(0);
-    setIsPlaying(true);
-  }, [speed, loop, stopSource]);
+    audio.addEventListener("ended", handleEnded, { once: true });
+
+    audio.play().then(() => {
+      setIsPlaying(true);
+    }).catch(() => {
+      // Autoplay blocked — user needs to interact
+      setIsPlaying(false);
+    });
+  }, [stopSource]);
 
   const pause = useCallback(() => {
     stopSource();
   }, [stopSource]);
 
+  const setLoop = useCallback((l: boolean) => {
+    setLoopState(l);
+  }, []);
+
+  const retry = useCallback(() => {
+    if (audioRef.current) {
+      setHasError(false);
+      setIsLoading(true);
+      audioRef.current.load();
+    }
+  }, []);
+
   // Cleanup on unmount
   useEffect(() => {
     return () => {
       stopSource();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = "";
+        audioRef.current = null;
+      }
     };
   }, [stopSource]);
-
-  const retry = useCallback(() => {
-    bufferRef.current = null;
-    setHasError(false);
-    loadBuffer().then((buf) => {
-      bufferRef.current = buf;
-    });
-  }, [loadBuffer]);
-
-  const hasAudio = bufferRef.current !== null;
 
   return {
     play,
@@ -150,5 +174,3 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
     retry,
   };
 }
-
-export { SPEEDS };

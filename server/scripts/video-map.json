@@ -1,0 +1,242 @@
+{
+  "/iː/": {
+    "video": "../assets/vowel_video/i.mp4",
+    "audio": "../assets/vowel/long_vowel_i.aac",
+    "words": {"bee": "../assets/words/bee.aac", "we": "../assets/words/we.aac", "read": "../assets/words/read.aac"}
+  },
+  "/ɜː/": {
+    "video": "../assets/vowel_video/long_3.mp4",
+    "audio": "../assets/vowel/long_vowel_3.aac",
+    "words": {"bird": "../assets/words/bird.aac", "word": "../assets/words/word.aac", "work": "../assets/words/work.aac"}
+  },
+  "/ɑː/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_11.mp4",
+    "audio": "../assets/vowel/long_vowel_2.aac",
+    "words": {"mark": "../assets/words/mark.aac", "shark": "../assets/words/shark.aac", "father": "../assets/words/father.aac"}
+  },
+  "/ɔː/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_08.mp4",
+    "audio": "../assets/vowel/long_vowel_4.aac",
+    "words": {"caught": "../assets/words/caught.aac", "walk": "../assets/words/walk.aac", "board": "../assets/words/board.aac"}
+  },
+  "/uː/": {
+    "video": "../assets/vowel_video/long_u.mp4",
+    "audio": "../assets/vowel/long_vowel_u.aac",
+    "words": {"cool": "../assets/words/cool.aac", "rude": "../assets/words/rude.aac", "tooth": "../assets/words/tooth.aac"}
+  },
+  "/ɪ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_02.mp4",
+    "audio": "../assets/vowel/short_vowel_I.aac",
+    "words": {"little": "../assets/words/little.aac", "sit": "../assets/words/sit.aac", "fish": "../assets/words/fish.aac"}
+  },
+  "/e/": {
+    "video": "../assets/vowel_video/short_e.mp4",
+    "audio": "../assets/vowel/short_vowel_e.aac",
+    "words": {"bed": "../assets/words/bed.aac", "red": "../assets/words/red.aac", "egg": "../assets/words/egg.aac"}
+  },
+  "/æ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_09_Sub_01.mp4",
+    "audio": "../assets/vowel/short_vowel_5.aac",
+    "words": {"mass": "../assets/words/mass.aac", "ant": "../assets/words/ant.aac", "lamb": "../assets/words/lamb.aac"}
+  },
+  "/ə/": {
+    "video": "../assets/vowel_video/e.mp4",
+    "audio": "../assets/vowel/short_vowel_6.aac",
+    "words": {"center": "../assets/words/center.aac", "panda": "../assets/words/panda.aac", "actor": "../assets/words/actor.aac"}
+  },
+  "/ʌ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_10_1.mp4",
+    "audio": "../assets/vowel/short_vowel_7.aac",
+    "words": {"cup": "../assets/words/cup.aac", "bus": "../assets/words/bus.aac", "sun": "../assets/words/sun.aac"}
+  },
+  "/ɒ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_12.mp4",
+    "audio": "../assets/vowel/short_vowel_8.aac",
+    "words": {"dog": "../assets/words/dog.aac", "box": "../assets/words/box.aac", "stop": "../assets/words/stop.aac"}
+  },
+  "/ʊ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_03.mp4",
+    "audio": "../assets/vowel/short_vowel_9.aac",
+    "words": {"book": "../assets/words/book.aac", "good": "../assets/words/good.aac", "full": "../assets/words/full.aac"}
+  },
+  "/eɪ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_14_1.mp4",
+    "audio": "../assets/vowel/two_vowel_ei.aac",
+    "words": {"wait": "../assets/words/wait.aac", "late": "../assets/words/late.aac", "hate": "../assets/words/hate.aac"}
+  },
+  "/aɪ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_19.mp4",
+    "audio": "../assets/vowel/two_vowel_1.aac",
+    "words": {"my": "../assets/words/my.aac", "why": "../assets/words/why.aac", "write": "../assets/words/write.aac"}
+  },
+  "/ɔɪ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_16.mp4",
+    "audio": "../assets/vowel/two_vowel_4.aac",
+    "words": {"noise": "../assets/words/noise.aac", "point": "../assets/words/point.aac", "oil": "../assets/words/oil.aac"}
+  },
+  "/aʊ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_20.mp4",
+    "audio": "../assets/vowel/two_vowel_2.aac",
+    "words": {"mouse": "../assets/words/mouse.aac", "town": "../assets/words/town.aac", "cloud": "../assets/words/cloud.aac"}
+  },
+  "/əʊ/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_17.mp4",
+    "audio": "../assets/vowel/two_vowel_5.aac",
+    "words": {"pose": "../assets/words/pose.aac", "mode": "../assets/words/mode.aac", "know": "../assets/words/know.aac"}
+  },
+  "/ɪə/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_13.mp4",
+    "audio": "../assets/vowel/two_vowel_6.aac",
+    "words": {"beer": "../assets/words/beer.aac", "mere": "../assets/words/mere.aac", "deer": "../assets/words/deer.aac"}
+  },
+  "/eə/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_18.mp4",
+    "audio": "../assets/vowel/two_vowel_3.aac",
+    "words": {"bear": "../assets/words/bear.aac", "wear": "../assets/words/wear.aac", "fare": "../assets/words/fare.aac"}
+  },
+  "/ʊə/": {
+    "video": "../assets/vowel_video/videoplayback_Sub_15.mp4",
+    "audio": "../assets/vowel/two_vowel_7.aac",
+    "words": {"poor": "../assets/words/poor.aac", "tour": "../assets/words/tour.aac", "pure": "../assets/words/pure.aac"}
+  },
+  "/p/": {
+    "video": "../assets/vowel_video/p.mp4",
+    "audio": "../assets/consonant/consonant_p.aac",
+    "words": {"sip": "../assets/words/sip.aac", "put": "../assets/words/put.aac", "cup": "../assets/words/cup.aac"}
+  },
+  "/t/": {
+    "video": "../assets/vowel_video/t.mp4",
+    "audio": "../assets/consonant/consonant_t.aac",
+    "words": {"tomorrow": "../assets/words/tomorrow.aac", "today": "../assets/words/today.aac", "top": "../assets/words/top.aac"}
+  },
+  "/k/": {
+    "video": "../assets/vowel_video/k.mp4",
+    "audio": "../assets/consonant/consonant_k.aac",
+    "words": {"cat": "../assets/words/cat.aac", "cup": "../assets/words/cup.aac", "card": "../assets/words/card.aac"}
+  },
+  "/f/": {
+    "video": "../assets/vowel_video/f.mp4",
+    "audio": "../assets/consonant/consonant_f.aac",
+    "words": {"fish": "../assets/words/fish.aac", "free": "../assets/words/free.aac", "floor": "../assets/words/floor.aac"}
+  },
+  "/s/": {
+    "video": "../assets/vowel_video/s.mp4",
+    "audio": "../assets/consonant/consonant_s.aac",
+    "words": {"nice": "../assets/words/nice.aac", "bus": "../assets/words/bus.aac", "sit": "../assets/words/sit.aac"}
+  },
+  "/∫/": {
+    "video": "../assets/vowel_video/01.mp4",
+    "audio": "../assets/consonant/consonant_1.aac",
+    "words": {"ship": "../assets/words/ship.aac", "fish": "../assets/words/fish.aac", "shirt": "../assets/words/shirt.aac"}
+  },
+  "/θ/": {
+    "video": "../assets/vowel_video/03.mp4",
+    "audio": "../assets/consonant/consonant_2.aac",
+    "words": {"path": "../assets/words/path.aac", "think": "../assets/words/think.aac", "math": "../assets/words/math.aac"}
+  },
+  "/h/": {
+    "video": "../assets/vowel_video/h.mp4",
+    "audio": "../assets/consonant/consonant_h.aac",
+    "words": {"hut": "../assets/words/hut.aac", "hello": "../assets/words/hello.aac", "home": "../assets/words/home.aac"}
+  },
+  "/t∫/": {
+    "video": "../assets/vowel_video/05.mp4",
+    "audio": "../assets/consonant/consonant_6.aac",
+    "words": {"chick": "../assets/words/chick.aac", "coach": "../assets/words/coach.aac", "rich": "../assets/words/rich.aac"}
+  },
+  "/ts/": {
+    "video": "../assets/vowel_video/ts.mp4",
+    "audio": "../assets/consonant/consonant_ts.aac",
+    "words": {"eats": "../assets/words/eats.aac", "cats": "../assets/words/cats.aac", "gifts": "../assets/words/gifts.aac"}
+  },
+  "/tr/": {
+    "video": "../assets/vowel_video/tr.mp4",
+    "audio": "../assets/consonant/consonant_tr.aac",
+    "words": {"track": "../assets/words/track.aac", "tree": "../assets/words/tree.aac", "trill": "../assets/words/trill.aac"}
+  },
+  "/b/": {
+    "video": "../assets/vowel_video/b.mp4",
+    "audio": "../assets/consonant/consonant_b.aac",
+    "words": {"bread": "../assets/words/bread.aac", "club": "../assets/words/club.aac", "lab": "../assets/words/lab.aac"}
+  },
+  "/d/": {
+    "video": "../assets/vowel_video/d.mp4",
+    "audio": "../assets/consonant/consonant_d.aac",
+    "words": {"dog": "../assets/words/dog.aac", "card": "../assets/words/card.aac", "bed": "../assets/words/bed.aac"}
+  },
+  "/g/": {
+    "video": "../assets/vowel_video/g.mp4",
+    "audio": "../assets/consonant/consonant_g.aac",
+    "words": {"egg": "../assets/words/egg.aac", "dig": "../assets/words/dig.aac", "gate": "../assets/words/gate.aac"}
+  },
+  "/v/": {
+    "video": "../assets/vowel_video/v.mp4",
+    "audio": "../assets/consonant/consonant_v.aac",
+    "words": {"very": "../assets/words/very.aac", "dove": "../assets/words/dove.aac", "ever": "../assets/words/ever.aac"}
+  },
+  "/z/": {
+    "video": "../assets/vowel_video/z.mp4",
+    "audio": "../assets/consonant/consonant_z.aac",
+    "words": {"seize": "../assets/words/seize.aac", "zero": "../assets/words/zero.aac", "size": "../assets/words/size.aac"}
+  },
+  "/ʒ/": {
+    "video": "../assets/vowel_video/6.mp4",
+    "audio": "../assets/consonant/consonant_3.aac",
+    "words": {"decision": "../assets/words/decision.aac", "television": "../assets/words/television.aac", "leisure": "../assets/words/leisure.aac"}
+  },
+  "/ð/": {
+    "video": "../assets/vowel_video/7.mp4",
+    "audio": "../assets/consonant/consonant_5.aac",
+    "words": {"they": "../assets/words/they.aac", "those": "../assets/words/those.aac", "other": "../assets/words/other.aac"}
+  },
+  "/r/": {
+    "video": "../assets/vowel_video/r.mp4",
+    "audio": "../assets/consonant/consonant_r.aac",
+    "words": {"read": "../assets/words/read.aac", "grass": "../assets/words/grass.aac", "write": "../assets/words/write.aac"}
+  },
+  "/dʒ/": {
+    "video": "../assets/vowel_video/8.mp4",
+    "audio": "../assets/consonant/consonant_7.aac",
+    "words": {"jam": "../assets/words/jam.aac", "bridge": "../assets/words/bridge.aac", "July": "../assets/words/July.aac"}
+  },
+  "/dz/": {
+    "video": "../assets/vowel_video/9.mp4",
+    "audio": "../assets/consonant/consonant_dz.aac",
+    "words": {"beds": "../assets/words/beds.aac", "adds": "../assets/words/adds.aac", "friends": "../assets/words/friends.aac"}
+  },
+  "/dr/": {
+    "video": "../assets/vowel_video/10.mp4",
+    "audio": "../assets/consonant/consonant_dr.aac",
+    "words": {"dress": "../assets/words/dress.aac", "drink": "../assets/words/drink.aac", "dream": "../assets/words/dream.aac"}
+  },
+  "/m/": {
+    "video": "../assets/vowel_video/m.mp4",
+    "audio": "../assets/consonant/consonant_m.aac",
+    "words": {"smart": "../assets/words/smart.aac", "move": "../assets/words/move.aac", "mud": "../assets/words/mud.aac"}
+  },
+  "/n/": {
+    "video": "../assets/vowel_video/n.mp4",
+    "audio": "../assets/consonant/consonant_n.aac",
+    "words": {"no": "../assets/words/no.aac", "hunt": "../assets/words/hunt.aac", "find": "../assets/words/find.aac"}
+  },
+  "/ŋ/": {
+    "video": "../assets/vowel_video/11.mp4",
+    "audio": "../assets/consonant/consonant_4.aac",
+    "words": {"spring": "../assets/words/spring.aac", "sing": "../assets/words/sing.aac", "ink": "../assets/words/ink.aac"}
+  },
+  "/l/": {
+    "video": "../assets/vowel_video/l.mp4",
+    "audio": "../assets/consonant/consonant_l.aac",
+    "words": {"line": "../assets/words/line.aac", "pool": "../assets/words/pool.aac", "alive": "../assets/words/alive.aac"}
+  },
+  "/w/": {
+    "video": "../assets/vowel_video/w.mp4",
+    "audio": "../assets/consonant/consonant_w.aac",
+    "words": {"work": "../assets/words/work.aac", "wood": "../assets/words/wood.aac", "what": "../assets/words/what.aac"}
+  },
+  "/j/": {
+    "video": "../assets/vowel_video/j.mp4",
+    "audio": "../assets/consonant/consonant_j.aac",
+    "words": {"yell": "../assets/words/yell.aac", "yak": "../assets/words/yak.aac", "youth": "../assets/words/youth.aac"}
+  }
+}
