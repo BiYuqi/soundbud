@@ -36,7 +36,8 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route path="/" element={<DashboardPage />} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/learn" element={<LearningMapPage />} />
         <Route path="/learn/phoneme/:id" element={<PhonemeDetailPage />} />
         <Route path="/learn/word/:id" element={<WordDetailPage />} />

@@ -90,6 +90,13 @@ const en: Translations = {
   "dashboard.practiceScore": "Practice Score",
   "dashboard.dayStreak": "Day Streak",
   "dashboard.days": "days",
+  "dashboard.quickActions": "Quick Actions",
+  "dashboard.startLearning": "Start Learning",
+  "dashboard.continueLast": "Continue",
+  "dashboard.todayPractice": "Practice",
+  "dashboard.noLastPhoneme": "No learning records yet",
+  "dashboard.recentActivity": "Recent Activity",
+  "dashboard.noRecentActivity": "No practice records yet. Let's go practice!",
 
   // Practice
   "practice.title": "Practice",

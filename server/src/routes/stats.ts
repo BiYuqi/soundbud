@@ -167,6 +167,21 @@ export default async function statsRoutes(fastify: FastifyInstance): Promise<voi
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([date, data]) => ({ date, ...data }));
 
+    // Last interacted phoneme
+    const lastProgress = await prisma.learningProgress.findFirst({
+      where: { userId },
+      orderBy: { updatedAt: "desc" },
+      select: { phonemeId: true },
+    });
+
+    // Recent practice records (last 5)
+    const recentPracticeRecords = await prisma.practiceRecord.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: { id: true, type: true, score: true, createdAt: true },
+    });
+
     return reply.send({
       today: {
         phonemesLearned: todayPhonemesLearned,
@@ -192,6 +207,13 @@ export default async function statsRoutes(fastify: FastifyInstance): Promise<voi
       },
       recentMistakes,
       weekActivity,
+      lastPhonemeId: lastProgress?.phonemeId ?? null,
+      recentRecords: recentPracticeRecords.map((r) => ({
+        id: r.id,
+        type: r.type,
+        score: r.score,
+        createdAt: r.createdAt.toISOString(),
+      })),
     });
   });
 }

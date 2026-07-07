@@ -219,6 +219,13 @@ export interface StatsResponse {
     minutes: number;
     practices: number;
   }>;
+  lastPhonemeId: number | null;
+  recentRecords: Array<{
+    id: number;
+    type: string;
+    score: number;
+    createdAt: string;
+  }>;
 }
 
 // Error

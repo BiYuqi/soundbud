@@ -88,6 +88,13 @@ const zh = {
   "dashboard.practiceScore": "练习得分",
   "dashboard.dayStreak": "连续天数",
   "dashboard.days": "天",
+  "dashboard.quickActions": "快捷入口",
+  "dashboard.startLearning": "开始学习",
+  "dashboard.continueLast": "继续上次",
+  "dashboard.todayPractice": "今日练习",
+  "dashboard.noLastPhoneme": "还没有学习记录",
+  "dashboard.recentActivity": "最近活动",
+  "dashboard.noRecentActivity": "还没有练习记录，快去练习吧！",
 
   // Practice
   "practice.title": "练习",

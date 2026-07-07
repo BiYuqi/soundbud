@@ -4,6 +4,8 @@ import { getStats } from "../api/stats";
 import { getProgress } from "../api/progress";
 import { TodayStats } from "../components/stats/TodayStats";
 import { WeekActivity } from "../components/stats/WeekActivity";
+import { QuickActions } from "../components/stats/QuickActions";
+import { RecentActivity } from "../components/stats/RecentActivity";
 import type { StatsResponse, ProgressResponse } from "../types/api";
 
 type LoadState =
@@ -76,6 +78,9 @@ export function DashboardPage() {
 
       {/* Today's Stats */}
       <TodayStats today={stats.today} />
+
+      {/* Quick Actions */}
+      <QuickActions lastPhonemeId={stats.lastPhonemeId} />
 
       {/* Overall Progress */}
       <div className="bg-white rounded-2xl border border-gray-200 p-5">
@@ -156,6 +161,9 @@ export function DashboardPage() {
 
       {/* Week Activity */}
       <WeekActivity weekActivity={stats.weekActivity} />
+
+      {/* Recent Activity */}
+      <RecentActivity records={stats.recentRecords} />
     </div>
   );
 }
