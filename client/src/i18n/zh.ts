@@ -132,6 +132,8 @@ const zh = {
   "practice.question": "题目",
   "practice.correct": "正确！",
   "practice.wrong": "不对哦",
+  "practice.tryAgainHint": "不对哦，再试一次！",
+  "practice.oneMoreChance": "你还有一次机会 💪",
   "practice.nextQuestion": "下一题",
   "practice.exit": "退出",
   "practice.loading": "正在准备题目…",

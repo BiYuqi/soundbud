@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from "react";
 import { useT } from "../i18n/I18nContext";
 import { usePracticeSession } from "../hooks/usePracticeSession";
 import { ListenQuestion } from "../components/practice/ListenQuestion";
@@ -5,6 +6,8 @@ import { MatchQuestion } from "../components/practice/MatchQuestion";
 import { SpellQuestion } from "../components/practice/SpellQuestion";
 import { MinimalQuestion } from "../components/practice/MinimalQuestion";
 import { ResultsScreen } from "../components/practice/ResultsScreen";
+import { ConfettiBurst } from "../components/practice/ConfettiBurst";
+import { playCelebrationSound } from "../audio/celebration-sound";
 import type { PracticeType, PracticeQuestion } from "../types/api";
 
 const QUESTION_COUNT = 10;
@@ -75,6 +78,7 @@ export function PracticePage() {
     currentIndex,
     lastAnswerCorrect,
     lastCorrectId,
+    attempts,
     result,
     error,
   } = state;
@@ -83,6 +87,24 @@ export function PracticePage() {
   const isFeedback = status === "feedback";
   const isFinished = status === "finished";
   const isIdle = status === "idle";
+  const isRetry = status === "active" && lastAnswerCorrect === false;
+
+  // Confetti trigger on correct answer
+  const [confettiTrigger, setConfettiTrigger] = useState(0);
+  const prevCorrectRef = useRef(-1);
+  // Reset on new session
+  useEffect(() => {
+    if (status === "active" && currentIndex === 0) {
+      prevCorrectRef.current = -1;
+    }
+  }, [status, currentIndex]);
+  useEffect(() => {
+    if (isFeedback && lastAnswerCorrect && currentIndex > prevCorrectRef.current) {
+      prevCorrectRef.current = currentIndex;
+      setConfettiTrigger((c) => c + 1);
+      playCelebrationSound();
+    }
+  }, [isFeedback, lastAnswerCorrect, currentIndex]);
 
   // ─── Idle: Mode selector ──────────────────────────────
   if (isIdle) {
@@ -179,9 +201,19 @@ export function PracticePage() {
       </div>
 
       {/* Question */}
-      <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
+      <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm relative overflow-visible">
+        <ConfettiBurst trigger={confettiTrigger} />
         {renderQuestion(currentQuestion, submitAnswer, isFeedback)}
       </div>
+
+      {/* Retry hint — first wrong attempt, still active */}
+      {isRetry && (
+        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 text-center animate-shake">
+          <span className="text-3xl">🤔</span>
+          <p className="text-lg font-bold text-amber-600 mt-1">{t("practice.tryAgainHint")}</p>
+          <p className="text-xs text-amber-400 mt-0.5">{t("practice.oneMoreChance")}</p>
+        </div>
+      )}
 
       {/* Feedback */}
       {isFeedback && (

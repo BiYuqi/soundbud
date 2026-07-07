@@ -134,6 +134,8 @@ const en: Translations = {
   "practice.question": "Question",
   "practice.correct": "Correct!",
   "practice.wrong": "Not quite",
+  "practice.tryAgainHint": "Not quite, try again!",
+  "practice.oneMoreChance": "You have one more chance 💪",
   "practice.nextQuestion": "Next",
   "practice.exit": "Exit",
   "practice.loading": "Preparing questions…",

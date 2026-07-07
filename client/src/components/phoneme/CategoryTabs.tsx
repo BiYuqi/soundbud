@@ -57,6 +57,25 @@ export function CategoryTabs({
     <div className="space-y-3">
       {/* Main type tabs */}
       <div className="flex gap-2" role="tablist" aria-label="音标分类">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeType === "all"}
+          onClick={() => {
+            onTypeChange("all");
+            onSubtypeChange(null);
+          }}
+          className={`px-5 py-2.5 rounded-xl text-base font-bold transition-all duration-200 cursor-pointer
+            ${
+              activeType === "all"
+                ? "bg-primary-500 text-white shadow-md shadow-primary-200"
+                : "bg-white text-gray-600 border border-gray-200 hover:bg-primary-50"
+            }
+          `}
+        >
+          {t("learn.all")} (44)
+        </button>
+
         {groups.map((group) => (
           <button
             key={group.id}
@@ -67,7 +86,7 @@ export function CategoryTabs({
               onTypeChange(group.id);
               onSubtypeChange(null);
             }}
-            className={`px-5 py-2.5 rounded-xl text-base font-bold transition-all duration-200
+            className={`px-5 py-2.5 rounded-xl text-base font-bold transition-all duration-200 cursor-pointer
               ${
                 activeType === group.id
                   ? "bg-primary-500 text-white shadow-md shadow-primary-200"
@@ -78,25 +97,6 @@ export function CategoryTabs({
             {group.label}
           </button>
         ))}
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeType === "all"}
-          onClick={() => {
-            onTypeChange("all");
-            onSubtypeChange(null);
-          }}
-          className={`px-5 py-2.5 rounded-xl text-base font-bold transition-all duration-200
-            ${
-              activeType === "all"
-                ? "bg-primary-500 text-white shadow-md shadow-primary-200"
-                : "bg-white text-gray-600 border border-gray-200 hover:bg-primary-50"
-            }
-          `}
-        >
-          {t("learn.all")} (44)
-        </button>
       </div>
 
       {/* Subtype pills */}
@@ -108,7 +108,7 @@ export function CategoryTabs({
             role="tab"
             aria-selected={activeSubtype === null}
             onClick={() => onSubtypeChange(null)}
-            className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200
+            className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer
               ${
                 activeSubtype === null
                   ? "bg-primary-100 text-primary-700 border border-primary-300"
@@ -125,7 +125,7 @@ export function CategoryTabs({
               role="tab"
               aria-selected={activeSubtype === sub.id}
               onClick={() => onSubtypeChange(sub.id)}
-              className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200
+              className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer
                 ${
                   activeSubtype === sub.id
                     ? "bg-primary-100 text-primary-700 border border-primary-300"

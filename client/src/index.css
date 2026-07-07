@@ -54,6 +54,10 @@
 
 /* ── Base Styles ── */
 
+button {
+  cursor: pointer;
+}
+
 body {
   margin: 0;
   background-color: #fffbeb;
@@ -109,6 +113,24 @@ body {
 
 .animate-correct-pulse {
   animation: correct-pulse 0.6s ease-out;
+}
+
+/* ── Confetti ── */
+
+@keyframes confetti-fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ── Safe areas for mobile browsers ── */

@@ -21,6 +21,7 @@ export interface SessionState {
   questionStartTime: number;
   lastAnswerCorrect: boolean | null;
   lastCorrectId: string | null;
+  attempts: number;
   result: PracticeSubmitResult | null;
   error: string | null;
 }
@@ -29,6 +30,7 @@ type SessionAction =
   | { type: "START_LOADING"; practiceType: PracticeType }
   | { type: "QUESTIONS_LOADED"; questions: PracticeQuestion[] }
   | { type: "ANSWER_QUESTION"; selectedId: string; correct: boolean; correctId: string; timeMs: number }
+  | { type: "RETRY" }
   | { type: "NEXT_QUESTION" }
   | { type: "FINISH"; result: PracticeSubmitResult }
   | { type: "RESET" }
@@ -51,6 +53,7 @@ function sessionReducer(state: SessionState, action: SessionAction): SessionStat
         questions: action.questions,
         currentIndex: 0,
         answers: [],
+        attempts: 0,
         questionStartTime: Date.now(),
         lastAnswerCorrect: null,
         lastCorrectId: null,
@@ -64,6 +67,16 @@ function sessionReducer(state: SessionState, action: SessionAction): SessionStat
         timeMs: action.timeMs,
         correctId: action.correctId,
       };
+      // First wrong attempt → stay active, give retry
+      if (!action.correct && state.attempts === 0) {
+        return {
+          ...state,
+          attempts: 1,
+          lastAnswerCorrect: false,
+          lastCorrectId: action.correctId,
+        };
+      }
+      // Correct, or second wrong → go to feedback
       return {
         ...state,
         status: "feedback",
@@ -76,17 +89,18 @@ function sessionReducer(state: SessionState, action: SessionAction): SessionStat
     case "NEXT_QUESTION": {
       const nextIndex = state.currentIndex + 1;
       if (nextIndex >= state.questions.length) {
-        // Will transition to finished after submit
         return {
           ...state,
           status: "loading",
           currentIndex: nextIndex,
+          attempts: 0,
         };
       }
       return {
         ...state,
         status: "active",
         currentIndex: nextIndex,
+        attempts: 0,
         questionStartTime: Date.now(),
         lastAnswerCorrect: null,
         lastCorrectId: null,
@@ -122,6 +136,7 @@ function getInitialState(): SessionState {
     questions: [],
     currentIndex: 0,
     answers: [],
+    attempts: 0,
     questionStartTime: 0,
     lastAnswerCorrect: null,
     lastCorrectId: null,
