@@ -1,7 +1,7 @@
 # Task 12: 数据层 — 星星能量 + 森林成长 + 精灵收集
 
 ## 状态
-- [ ] 未开始
+- [x] 已完成
 
 ## 设计原则
 - 只设一种货币：「星星能量 ⭐」
@@ -220,13 +220,13 @@ spriteEmoji 存 Twemoji codepoint（如 `1f430` = 🐰），前端渲染为 SVG 
 | PUT | /api/feed/:phonemeId | 喂精灵 |
 
 ## 产出
-- [ ] Schema migration（User + Phoneme + UserPhoneme + DailyQuest + Achievement + StoreItem）
-- [ ] 48 精灵 Seed + 25 商店物品 Seed
-- [ ] 森林等级常量
-- [ ] 能量发放服务（含防刷）
-- [ ] 每日任务服务
-- [ ] 成就检查服务
-- [ ] 商店/宝箱服务
-- [ ] API 路由
-- [ ] 前端类型更新
-- [ ] typecheck 通过
+- [x] Schema migration（User + Phoneme + UserPhoneme + DailyActivity + DailyQuest + Achievement + StoreItem）
+- [x] 48 精灵 Seed + 25 商店物品 Seed
+- [x] 森林等级常量
+- [x] 能量发放服务（含防刷）
+- [x] 每日任务服务
+- [x] 成就检查服务
+- [x] 商店/宝箱服务
+- [x] API 路由
+- [x] 前端类型更新
+- [x] typecheck 通过

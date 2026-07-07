@@ -13,6 +13,11 @@ import progressRoutes from "./routes/progress.js";
 import practiceRoutes from "./routes/practice.js";
 import statsRoutes from "./routes/stats.js";
 import profileRoutes from "./routes/profile.js";
+import forestRoutes from "./routes/forest.js";
+import dailyQuestRoutes from "./routes/daily-quests.js";
+import achievementRoutes from "./routes/achievements.js";
+import storeRoutes from "./routes/store.js";
+import feedRoutes from "./routes/feed.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -52,6 +57,13 @@ export async function createApp() {
   await app.register(practiceRoutes, { prefix: "/api/practice" });
   await app.register(statsRoutes, { prefix: "/api/stats" });
   await app.register(profileRoutes, { prefix: "/api/profile" });
+
+  // Game routes
+  await app.register(forestRoutes, { prefix: "/api/forest" });
+  await app.register(dailyQuestRoutes, { prefix: "/api/daily-quests" });
+  await app.register(achievementRoutes, { prefix: "/api/achievements" });
+  await app.register(storeRoutes, { prefix: "/api/store" });
+  await app.register(feedRoutes, { prefix: "/api/feed" });
 
   return app;
 }

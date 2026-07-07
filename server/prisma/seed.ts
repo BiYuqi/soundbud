@@ -8,6 +8,12 @@ const prisma = new PrismaClient({
   }),
 });
 
+interface SpriteInfo {
+  name: string;
+  emoji: string;
+  intro: string;
+}
+
 interface PhonemeSeed {
   symbol: string;
   type: string;
@@ -16,8 +22,17 @@ interface PhonemeSeed {
   difficulty: number;
   sortOrder: number;
   tips: string;
+  sprite: SpriteInfo;
   mouthShapes: { imageUrl: string; view: string; description: string }[];
   words: { word: string; meaning: string; image: string; phonetic: string; audio: string; position: number }[];
+}
+
+interface StoreItemSeed {
+  key: string;
+  name: string;
+  type: string;
+  price: number;
+  forestLevel: number;
 }
 
 const phonemes: PhonemeSeed[] = [
@@ -28,6 +43,7 @@ const phonemes: PhonemeSeed[] = [
     description: "长元音 [i:] — 舌尖抵下齿，舌前部向硬腭抬起，嘴唇向两侧拉开",
     difficulty: 1,
     sortOrder: 1,
+    sprite: { name: "长音兔", emoji: "1f430", intro: "声音很长很长，像唱歌一样" },
     tips: JSON.stringify([
       "嘴角向两侧展开，呈微笑状",
       "舌前部抬高靠近上颚",
@@ -50,6 +66,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [ɪ] — 舌位比 /iː/ 略低，口腔肌肉放松，发音短促",
     difficulty: 1,
     sortOrder: 2,
+    sprite: { name: "跳跳鱼", emoji: "1f41f", intro: "短促有力，轻轻一跳" },
     tips: JSON.stringify([
       "口腔比 /iː/ 更放松",
       "舌位略低于 /iː/",
@@ -72,6 +89,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [e] — 舌尖抵下齿，舌前部稍抬起，开口中等",
     difficulty: 1,
     sortOrder: 3,
+    sprite: { name: "蛋壳鸡", emoji: "1f95a", intro: "嘴巴微张，不大不小刚刚好" },
     tips: JSON.stringify([
       "舌尖抵住下齿",
       "舌前部微微抬起",
@@ -94,6 +112,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [æ] — 舌尖抵下齿，舌前部压低，开口较大",
     difficulty: 2,
     sortOrder: 4,
+    sprite: { name: "大嘴羊", emoji: "1f411", intro: "嘴巴张得大大的，超大声" },
     tips: JSON.stringify([
       "嘴巴张大，上下齿间约两指宽",
       "舌尖抵下齿，舌前部压低",
@@ -116,6 +135,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [ʌ] — 舌中部抬起，舌尖轻触下齿，口腔自然张开",
     difficulty: 2,
     sortOrder: 5,
+    sprite: { name: "小太阳", emoji: "2600-fe0f", intro: "温暖又短促，充满活力" },
     tips: JSON.stringify([
       "口腔自然张开，放松",
       "舌中部微微抬起",
@@ -138,6 +158,7 @@ const phonemes: PhonemeSeed[] = [
     description: "长元音 [ɑː] — 嘴巴张大，舌身压低后缩，发音拉长",
     difficulty: 2,
     sortOrder: 6,
+    sprite: { name: "长啸鲨", emoji: "1f988", intro: "张大嘴巴，声音拉得长长的" },
     tips: JSON.stringify([
       "嘴巴充分张大",
       "舌身后缩，舌后部压低",
@@ -160,6 +181,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [ɒ] — 嘴巴张大，舌后部压低，双唇收圆",
     difficulty: 2,
     sortOrder: 7,
+    sprite: { name: "圆嘴猫头鹰", emoji: "1f989", intro: "嘴巴圆圆短短的，好可爱" },
     tips: JSON.stringify([
       "嘴巴张大，双唇略收圆",
       "舌后部压低并后缩",
@@ -182,6 +204,7 @@ const phonemes: PhonemeSeed[] = [
     description: "长元音 [ɔː] — 双唇收圆突出，舌后部抬起，发音拉长",
     difficulty: 2,
     sortOrder: 8,
+    sprite: { name: "高音鹰", emoji: "1f985", intro: "嘴唇圆圆突出，声音高昂" },
     tips: JSON.stringify([
       "双唇收圆并向前突出",
       "舌后部向软腭抬起",
@@ -204,6 +227,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [ʊ] — 双唇收圆微突，舌后部抬起，发音短促",
     difficulty: 2,
     sortOrder: 9,
+    sprite: { name: "短尾狐", emoji: "1f98a", intro: "短短的轻轻的，像小狐狸的尾巴" },
     tips: JSON.stringify([
       "双唇收圆，微微突出",
       "舌后部向软腭抬起",
@@ -226,6 +250,7 @@ const phonemes: PhonemeSeed[] = [
     description: "长元音 [uː] — 双唇收圆突出，舌后部抬高，发音拉长",
     difficulty: 1,
     sortOrder: 10,
+    sprite: { name: "长笛熊", emoji: "1f43b", intro: "嘴唇突出声音拉长，像在吹笛子" },
     tips: JSON.stringify([
       "双唇收圆并充分突出",
       "舌后部向软腭充分抬起",
@@ -248,6 +273,7 @@ const phonemes: PhonemeSeed[] = [
     description: "长元音 [ɜː] — 舌中部抬起，嘴唇自然放松，发音拉长",
     difficulty: 3,
     sortOrder: 11,
+    sprite: { name: "中音雀", emoji: "1f424", intro: "舌在中央，声音平稳悠长" },
     tips: JSON.stringify([
       "嘴唇自然放松，不圆不扁",
       "舌中部抬起至口腔中部",
@@ -270,6 +296,7 @@ const phonemes: PhonemeSeed[] = [
     description: "短元音 [ə] — 最放松的中央元音，舌头平放，嘴唇自然",
     difficulty: 1,
     sortOrder: 12,
+    sprite: { name: "懒懒龟", emoji: "1f422", intro: "最放松最省力的发音，躺平了" },
     tips: JSON.stringify([
       "整个口腔最放松的状态",
       "舌头自然平放在口腔底部",
@@ -293,6 +320,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [eɪ] — 从 /e/ 滑向 /ɪ/，类似字母 A 的发音",
     difficulty: 2,
     sortOrder: 13,
+    sprite: { name: "滑音蛇", emoji: "1f40d", intro: "从开到合，滑过去咯" },
     tips: JSON.stringify([
       "从 /e/ 的位置开始",
       "平滑滑向 /ɪ/ 的位置",
@@ -316,6 +344,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [aɪ] — 从 /a/ 滑向 /ɪ/，类似字母 I 的发音",
     difficulty: 2,
     sortOrder: 14,
+    sprite: { name: "大嘴虎", emoji: "1f405", intro: "嘴巴从大到小，嗷呜" },
     tips: JSON.stringify([
       "从张大嘴的 /a/ 开始",
       "平滑滑向 /ɪ/",
@@ -338,6 +367,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [ɔɪ] — 从 /ɔ/ 滑向 /ɪ/，嘴唇从圆到扁",
     difficulty: 3,
     sortOrder: 15,
+    sprite: { name: "泡泡海豚", emoji: "1f42c", intro: "从圆到扁，像吐泡泡" },
     tips: JSON.stringify([
       "从 /ɔ/ 的位置开始（圆唇）",
       "滑向 /ɪ/（展唇）",
@@ -360,6 +390,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [əʊ] — 从 /ə/ 滑向 /ʊ/，类似字母 O 的发音",
     difficulty: 2,
     sortOrder: 16,
+    sprite: { name: "渐变鹿", emoji: "1f98c", intro: "嘴巴从开到圆，优雅的过渡" },
     tips: JSON.stringify([
       "从放松的 /ə/ 开始",
       "滑向 /ʊ/，嘴唇逐渐收圆",
@@ -382,6 +413,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [aʊ] — 从 /a/ 滑向 /ʊ/，嘴巴从大到小",
     difficulty: 2,
     sortOrder: 17,
+    sprite: { name: "云中龙", emoji: "1f409", intro: "从大到小到圆，腾云驾雾" },
     tips: JSON.stringify([
       "从张大嘴的 /a/ 开始",
       "滑向 /ʊ/，嘴唇收圆",
@@ -404,6 +436,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [ɪə] — 从 /ɪ/ 滑向 /ə/，舌位从高到低",
     difficulty: 3,
     sortOrder: 18,
+    sprite: { name: "轻盈蝶", emoji: "1f98b", intro: "从高滑到低，轻盈优雅" },
     tips: JSON.stringify([
       "从 /ɪ/ 的位置开始",
       "滑向中央元音 /ə/",
@@ -426,6 +459,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [eə] — 从 /e/ 滑向 /ə/",
     difficulty: 3,
     sortOrder: 19,
+    sprite: { name: "双音松鼠", emoji: "1f43f", intro: "从半开到自然，活泼可爱" },
     tips: JSON.stringify([
       "从 /e/ 的位置开始",
       "滑向中央元音 /ə/",
@@ -448,6 +482,7 @@ const phonemes: PhonemeSeed[] = [
     description: "双元音 [ʊə] — 从 /ʊ/ 滑向 /ə/",
     difficulty: 3,
     sortOrder: 20,
+    sprite: { name: "圆唇企鹅", emoji: "1f427", intro: "从圆到自然，摇摇摆摆" },
     tips: JSON.stringify([
       "从 /ʊ/ 的位置开始（圆唇）",
       "滑向中央元音 /ə/",
@@ -470,6 +505,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [p] — 双唇紧闭，气流冲出，声带不振动",
     difficulty: 1,
     sortOrder: 21,
+    sprite: { name: "爆破熊猫", emoji: "1f43c", intro: "双唇紧闭，突然放出气流" },
     tips: JSON.stringify([
       "双唇紧闭形成阻碍",
       "气流突然冲出",
@@ -492,6 +528,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [b] — 双唇紧闭，气流冲出，声带振动",
     difficulty: 1,
     sortOrder: 22,
+    sprite: { name: "大嗓门熊", emoji: "1f43b", intro: "和/p/一样但喉咙要振动" },
     tips: JSON.stringify([
       "双唇紧闭形成阻碍，与 /p/ 相同",
       "气流冲出时声带振动（浊辅音）",
@@ -513,6 +550,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [t] — 舌尖抵上齿龈，气流冲出，声带不振动",
     difficulty: 1,
     sortOrder: 23,
+    sprite: { name: "轻啄鸟", emoji: "1f426", intro: "舌尖轻轻啄一下上齿龈" },
     tips: JSON.stringify([
       "舌尖抵住上齿龈",
       "气流突然冲出",
@@ -535,6 +573,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [d] — 舌尖抵上齿龈，气流冲出，声带振动",
     difficulty: 1,
     sortOrder: 24,
+    sprite: { name: "重敲鹿", emoji: "1f98c", intro: "和/t/一样但喉咙要振动" },
     tips: JSON.stringify([
       "舌尖抵住上齿龈，与 /t/ 相同",
       "气流冲出时声带振动（浊辅音）",
@@ -556,6 +595,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [k] — 舌后部抵软腭，气流冲出，声带不振动",
     difficulty: 1,
     sortOrder: 25,
+    sprite: { name: "咳嗽猫", emoji: "1f408", intro: "舌后部抵软腭，轻轻咳一下" },
     tips: JSON.stringify([
       "舌后部抵住软腭",
       "气流突然冲出",
@@ -578,6 +618,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [g] — 舌后部抵软腭，气流冲出，声带振动",
     difficulty: 1,
     sortOrder: 26,
+    sprite: { name: "咕咕鸽", emoji: "1f54a-fe0f", intro: "和/k/一样但喉咙要振动" },
     tips: JSON.stringify([
       "舌后部抵住软腭，与 /k/ 相同",
       "气流冲出时声带振动（浊辅音）",
@@ -599,6 +640,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [f] — 上齿咬下唇，气流挤出，声带不振动",
     difficulty: 1,
     sortOrder: 27,
+    sprite: { name: "吹风狐", emoji: "1f98a", intro: "上齿咬下唇，轻轻吹气" },
     tips: JSON.stringify([
       "上齿轻轻接触下唇",
       "气流从唇齿间挤出",
@@ -621,6 +663,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [v] — 上齿咬下唇，气流挤出，声带振动",
     difficulty: 2,
     sortOrder: 28,
+    sprite: { name: "嗡嗡蜂", emoji: "1f41d", intro: "上齿咬下唇，喉咙嗡嗡振动" },
     tips: JSON.stringify([
       "上齿轻咬下唇，与 /f/ 相同",
       "气流挤出时声带振动（浊辅音）",
@@ -642,6 +685,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [θ] — 舌尖置于上下齿间，气流挤出，声带不振动",
     difficulty: 3,
     sortOrder: 29,
+    sprite: { name: "舌尖蛇", emoji: "1f40d", intro: "舌尖轻轻放在齿间，嘶嘶" },
     tips: JSON.stringify([
       "舌尖轻轻放在上下齿之间",
       "气流从舌齿缝隙挤出",
@@ -665,6 +709,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [ð] — 舌尖置于上下齿间，气流挤出，声带振动",
     difficulty: 4,
     sortOrder: 30,
+    sprite: { name: "嗡嗡蚊", emoji: "1f99f", intro: "舌尖齿间，喉咙嗡嗡振动" },
     tips: JSON.stringify([
       "舌尖轻轻放在上下齿之间，与 /θ/ 相同",
       "气流挤出时声带振动（浊辅音）",
@@ -686,6 +731,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [s] — 舌尖靠近上齿龈，气流挤出，声带不振动",
     difficulty: 1,
     sortOrder: 31,
+    sprite: { name: "丝丝蛇", emoji: "1f40d", intro: "舌尖靠近齿龈，丝丝声不断" },
     tips: JSON.stringify([
       "舌尖靠近上齿龈但不接触",
       "气流从舌齿缝隙挤出",
@@ -708,6 +754,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [z] — 舌尖靠近上齿龈，气流挤出，声带振动",
     difficulty: 2,
     sortOrder: 32,
+    sprite: { name: "蜜蜂侠", emoji: "1f41d", intro: "和/s/一样但喉咙要振动" },
     tips: JSON.stringify([
       "舌尖靠近上齿龈，与 /s/ 相同",
       "气流挤出时声带振动（浊辅音）",
@@ -729,6 +776,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [ʃ] — 舌尖靠近上齿龈后，双唇微突，声带不振动",
     difficulty: 2,
     sortOrder: 33,
+    sprite: { name: "安静猴", emoji: "1f412", intro: "双唇微突，嘘——请安静" },
     tips: JSON.stringify([
       "舌尖靠近上齿龈后部",
       "双唇微微突出",
@@ -751,6 +799,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [ʒ] — 舌尖靠近上齿龈后，双唇微突，声带振动",
     difficulty: 3,
     sortOrder: 34,
+    sprite: { name: "震动蛙", emoji: "1f438", intro: "双唇微突，喉咙嗡嗡振动" },
     tips: JSON.stringify([
       "舌尖靠近上齿龈后部，与 /ʃ/ 相同",
       "气流挤出时声带振动（浊辅音）",
@@ -772,6 +821,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [h] — 声门摩擦，气流自由通过，声带不振动",
     difficulty: 1,
     sortOrder: 35,
+    sprite: { name: "哈气狗", emoji: "1f415", intro: "轻轻哈一口气，温暖的感觉" },
     tips: JSON.stringify([
       "气流从声门通过，轻微摩擦",
       "口腔形状取决于后面的元音",
@@ -794,6 +844,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [tʃ] — 舌尖抵上齿龈后，气流冲出摩擦，声带不振动",
     difficulty: 2,
     sortOrder: 36,
+    sprite: { name: "喷嚏鸡", emoji: "1f413", intro: "先堵住再摩擦，像打喷嚏" },
     tips: JSON.stringify([
       "舌尖抵住上齿龈后部",
       "气流先阻塞后摩擦",
@@ -816,6 +867,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [dʒ] — 舌尖抵上齿龈后，气流冲出摩擦，声带振动",
     difficulty: 2,
     sortOrder: 37,
+    sprite: { name: "跳跃袋鼠", emoji: "1f998", intro: "先堵再摩擦，喉咙振动" },
     tips: JSON.stringify([
       "舌尖抵住上齿龈后部，与 /tʃ/ 相同",
       "气流冲出时声带振动（浊辅音）",
@@ -837,6 +889,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [m] — 双唇紧闭，气流从鼻腔通过，声带振动",
     difficulty: 1,
     sortOrder: 38,
+    sprite: { name: "鼻音牛", emoji: "1f402", intro: "双唇紧闭，鼻子发出声音" },
     tips: JSON.stringify([
       "双唇紧闭",
       "软腭下垂，气流从鼻腔通过",
@@ -859,6 +912,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [n] — 舌尖抵上齿龈，气流从鼻腔通过，声带振动",
     difficulty: 1,
     sortOrder: 39,
+    sprite: { name: "鼻音马", emoji: "1f40e", intro: "舌尖抵齿龈，鼻子发声" },
     tips: JSON.stringify([
       "舌尖抵住上齿龈",
       "软腭下垂，气流从鼻腔通过",
@@ -881,6 +935,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [ŋ] — 舌后部抵软腭，气流从鼻腔通过，声带振动",
     difficulty: 2,
     sortOrder: 40,
+    sprite: { name: "后鼻龙", emoji: "1f409", intro: "舌后部抬起来，鼻子发声" },
     tips: JSON.stringify([
       "舌后部抵住软腭",
       "气流从鼻腔通过",
@@ -904,6 +959,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [l] — 舌尖抵上齿龈，气流从舌两侧通过，声带振动",
     difficulty: 2,
     sortOrder: 41,
+    sprite: { name: "弹舌蜥蜴", emoji: "1f98e", intro: "舌尖弹齿龈，两边出气" },
     tips: JSON.stringify([
       "舌尖抵住上齿龈",
       "气流从舌头两侧通过",
@@ -927,6 +983,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [r] — 舌尖向硬腭卷起，气流通过，声带振动",
     difficulty: 3,
     sortOrder: 42,
+    sprite: { name: "卷舌狮", emoji: "1f981", intro: "舌尖卷起来但不碰任何地方" },
     tips: JSON.stringify([
       "舌尖向上卷起靠近硬腭",
       "舌尖不接触任何部位",
@@ -950,6 +1007,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [j] — 舌前部向硬腭抬起，快速滑向后面的元音",
     difficulty: 1,
     sortOrder: 43,
+    sprite: { name: "滑翔燕", emoji: "1f424", intro: "轻轻一滑，飞向后面的元音" },
     tips: JSON.stringify([
       "舌前部向硬腭抬起",
       "快速滑向后面的元音",
@@ -972,6 +1030,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [w] — 双唇收圆突出，快速滑向后面的元音",
     difficulty: 1,
     sortOrder: 44,
+    sprite: { name: "圆唇鲸", emoji: "1f40b", intro: "双唇突出，像吹泡泡一样" },
     tips: JSON.stringify([
       "双唇收圆并突出",
       "快速滑向后面的元音",
@@ -994,6 +1053,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [dr] — 辅音连缀，/d/ + /r/ 快速连读",
     difficulty: 2,
     sortOrder: 45,
+    sprite: { name: "连击鼓手", emoji: "1f941", intro: "d和r快速连读，咚咚咚" },
     tips: JSON.stringify([
       "舌尖抵上齿龈发 /d/",
       "快速滑向 /r/ 的位置",
@@ -1016,6 +1076,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [tr] — 辅音连缀，/t/ + /r/ 快速连读",
     difficulty: 2,
     sortOrder: 46,
+    sprite: { name: "轻敲树懒", emoji: "1f9a5", intro: "t和r快速连读，轻轻敲" },
     tips: JSON.stringify([
       "舌尖抵上齿龈发 /t/",
       "快速滑向 /r/ 的位置",
@@ -1038,6 +1099,7 @@ const phonemes: PhonemeSeed[] = [
     description: "清辅音 [ts] — 辅音连缀，/t/ + /s/ 快速连读",
     difficulty: 2,
     sortOrder: 47,
+    sprite: { name: "冲刺豹", emoji: "1f406", intro: "t和s快速连读，嗖的一下" },
     tips: JSON.stringify([
       "舌尖抵上齿龈发 /t/",
       "快速滑向 /s/",
@@ -1060,6 +1122,7 @@ const phonemes: PhonemeSeed[] = [
     description: "浊辅音 [dz] — 辅音连缀，/d/ + /z/ 快速连读",
     difficulty: 2,
     sortOrder: 48,
+    sprite: { name: "重奏蝉", emoji: "1f997", intro: "d和z快速连读，嗡嗡嗡" },
     tips: JSON.stringify([
       "舌尖抵上齿龈发 /d/",
       "快速滑向 /z/",
@@ -1077,10 +1140,46 @@ const phonemes: PhonemeSeed[] = [
   }
 ];
 
+const storeItems: StoreItemSeed[] = [
+  // 装饰品 (20种)
+  { key: "flower_01", name: "🌸 小红花", type: "decoration", price: 10, forestLevel: 1 },
+  { key: "flower_02", name: "🌻 向日葵", type: "decoration", price: 20, forestLevel: 1 },
+  { key: "flower_03", name: "🌹 玫瑰", type: "decoration", price: 30, forestLevel: 3 },
+  { key: "mushroom_01", name: "🍄 红蘑菇", type: "decoration", price: 15, forestLevel: 1 },
+  { key: "mushroom_02", name: "🍄‍🟫 蓝蘑菇", type: "decoration", price: 25, forestLevel: 3 },
+  { key: "tree_01", name: "🌳 大榕树", type: "decoration", price: 50, forestLevel: 5 },
+  { key: "tree_02", name: "🎄 圣诞树", type: "decoration", price: 80, forestLevel: 8 },
+  { key: "lamp_01", name: "🏮 星星灯", type: "decoration", price: 30, forestLevel: 3 },
+  { key: "lamp_02", name: "💡 萤火虫灯", type: "decoration", price: 40, forestLevel: 5 },
+  { key: "bridge_01", name: "🌈 彩虹桥", type: "decoration", price: 100, forestLevel: 12 },
+  { key: "house_01", name: "🛖 小木屋", type: "decoration", price: 60, forestLevel: 5 },
+  { key: "house_02", name: "🏰 迷你城堡", type: "decoration", price: 120, forestLevel: 16 },
+  { key: "pond_01", name: "🪷 荷花池", type: "decoration", price: 40, forestLevel: 3 },
+  { key: "waterfall_01", name: "💧 小瀑布", type: "decoration", price: 70, forestLevel: 8 },
+  { key: "path_01", name: "🪨 石子小路", type: "decoration", price: 15, forestLevel: 1 },
+  { key: "fence_01", name: "🪵 木栅栏", type: "decoration", price: 20, forestLevel: 1 },
+  { key: "statue_01", name: "🗿 精灵雕像", type: "decoration", price: 90, forestLevel: 12 },
+  { key: "swing_01", name: "🎪 秋千", type: "decoration", price: 45, forestLevel: 3 },
+  { key: "cave_01", name: "🕳️ 神秘洞穴", type: "decoration", price: 80, forestLevel: 8 },
+  { key: "star_01", name: "🌟 金色星星", type: "decoration", price: 100, forestLevel: 16 },
+  // 宝箱 (3种)
+  { key: "chest_small", name: "📦 小宝箱", type: "chest", price: 20, forestLevel: 1 },
+  { key: "chest_medium", name: "🎁 中宝箱", type: "chest", price: 50, forestLevel: 3 },
+  { key: "chest_large", name: "👑 大宝箱", type: "chest", price: 100, forestLevel: 5 },
+  // 游戏券 (2种)
+  { key: "ticket_monster", name: "🎫 音标打怪兽券", type: "game_ticket", price: 30, forestLevel: 5 },
+  { key: "ticket_detective", name: "🔍 口型侦探券", type: "game_ticket", price: 30, forestLevel: 8 },
+];
+
 async function main() {
   console.log("🌱 Seeding database...");
 
   // Clear existing data (order matters due to FK constraints)
+  await prisma.dailyActivity.deleteMany();
+  await prisma.dailyQuest.deleteMany();
+  await prisma.achievement.deleteMany();
+  await prisma.userPhoneme.deleteMany();
+  await prisma.storeItem.deleteMany();
   await prisma.practiceRecord.deleteMany();
   await prisma.learningProgress.deleteMany();
   await prisma.wordPhoneme.deleteMany();
@@ -1115,6 +1214,10 @@ async function main() {
         difficulty: p.difficulty,
         sortOrder: p.sortOrder,
         tips: p.tips,
+        spriteName: p.sprite.name,
+        spriteEmoji: p.sprite.emoji,
+        spriteIntro: p.sprite.intro,
+        region: p.type === "vowel" ? "vowel" : "consonant",
       },
     });
 
@@ -1165,6 +1268,12 @@ async function main() {
       });
     }
   }
+
+  // Create store items
+  for (const item of storeItems) {
+    await prisma.storeItem.create({ data: item });
+  }
+  console.log(`  ✅ ${storeItems.length} store items created`);
 
   const phonemeCount = await prisma.phoneme.count();
   const wordCount = await prisma.word.count();

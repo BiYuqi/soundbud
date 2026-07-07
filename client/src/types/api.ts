@@ -232,6 +232,141 @@ export interface StatsResponse {
   }>;
 }
 
+// =====================
+// Game / Forest
+// =====================
+export interface ForestStage {
+  name: string;
+  visual: string;
+}
+
+export interface ForestSprite {
+  phonemeId: number;
+  symbol: string;
+  type: string;
+  spriteName: string | null;
+  spriteEmoji: string | null;
+  spriteIntro: string | null;
+  region: string;
+  spriteLevel: number;
+  fedCount: number;
+}
+
+export interface ForestResponse {
+  forestLevel: number;
+  forestXP: number;
+  starEnergy: number;
+  currentStage: ForestStage;
+  collectedCount: number;
+  totalPhonemes: number;
+  sprites: ForestSprite[];
+}
+
+// =====================
+// Daily Quests
+// =====================
+export interface DailyQuestItem {
+  questKey: string;
+  progress: number;
+  target: number;
+  completed: boolean;
+}
+
+export interface DailyQuestsResponse {
+  quests: DailyQuestItem[];
+  allCompleted: boolean;
+}
+
+// =====================
+// Achievements
+// =====================
+export interface AchievementItem {
+  key: string;
+  name: string;
+  condition: string;
+  reward: number;
+  hidden: boolean;
+  unlocked: boolean;
+  unlockedAt: string | null;
+}
+
+export interface AchievementsResponse {
+  achievements: AchievementItem[];
+  total: number;
+  unlockedCount: number;
+}
+
+// =====================
+// Store
+// =====================
+export interface StoreItemData {
+  id: number;
+  key: string;
+  name: string;
+  type: "decoration" | "chest" | "game_ticket";
+  price: number;
+  forestLevel: number;
+  canBuy: boolean;
+}
+
+export interface StoreResponse {
+  items: StoreItemData[];
+  starEnergy: number;
+  forestLevel: number;
+}
+
+export interface BuyResponse {
+  success: boolean;
+  message: string;
+  newBalance: number;
+}
+
+export interface ChestOpenResponse {
+  success: boolean;
+  message: string;
+  reward?: {
+    energy: number;
+    description: string;
+  };
+}
+
+// =====================
+// Feed
+// =====================
+export interface FeedResponse {
+  success: boolean;
+  message: string;
+  newBalance: number;
+}
+
+// =====================
+// Enhanced Progress
+// =====================
+export interface EnergyResult {
+  source: string;
+  earned: number;
+}
+
+export interface UserPhonemeState {
+  learnCount: number;
+  mastery: number;
+  isCollected: boolean;
+  spriteLevel: number;
+  fedCount: number;
+}
+
+export interface EnhancedProgressResponse {
+  id: number;
+  userId: number;
+  phonemeId: number;
+  status: string;
+  mastery: number;
+  updatedAt: string;
+  userPhoneme: UserPhonemeState;
+  energy: EnergyResult[];
+  newAchievements: Array<{ key: string; name: string; reward: number }>;
+}
+
 // Error
 export interface ApiError {
   error: {

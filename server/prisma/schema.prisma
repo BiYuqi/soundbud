@@ -18,8 +18,19 @@ model User {
   avatar    String?
   createdAt DateTime @default(now())
 
-  progress  LearningProgress[]
-  practices PracticeRecord[]
+  // 游戏化字段
+  starEnergy     Int     @default(0)
+  forestXP       Int     @default(0)
+  forestLevel    Int     @default(1)
+  streak         Int     @default(0)
+  lastActiveDate String?
+
+  progress       LearningProgress[]
+  practices      PracticeRecord[]
+  userPhonemes   UserPhoneme[]
+  dailyActivities DailyActivity[]
+  dailyQuests    DailyQuest[]
+  achievements   Achievement[]
 }
 
 // =====================
@@ -35,10 +46,18 @@ model Phoneme {
   sortOrder   Int     @default(0)
   tips        String?
 
-  audio       PhonemeAudio[]
-  mouthShapes MouthShape[]
-  wordLinks   WordPhoneme[]
-  progress    LearningProgress[]
+  // 精灵系统
+  spriteName  String?
+  spriteEmoji String?
+  spriteIntro String?
+  region      String  @default("vowel")
+
+  audio         PhonemeAudio[]
+  mouthShapes   MouthShape[]
+  wordLinks     WordPhoneme[]
+  progress      LearningProgress[]
+  userPhonemes  UserPhoneme[]
+  dailyActivities DailyActivity[]
 }
 
 // =====================
@@ -127,4 +146,84 @@ model PracticeRecord {
   createdAt     DateTime @default(now())
 
   user          User @relation(fields: [userId], references: [id])
+}
+
+// =====================
+// UserPhoneme — 用户对每个音标的精灵收集与养成
+// =====================
+model UserPhoneme {
+  id          Int     @id @default(autoincrement())
+  userId      Int
+  phonemeId   Int
+  learnCount  Int     @default(0)
+  mastery     Int     @default(0)
+  isCollected Boolean @default(false)
+  fedCount    Int     @default(0)
+  spriteLevel Int     @default(1)
+
+  user        User    @relation(fields: [userId], references: [id])
+  phoneme     Phoneme @relation(fields: [phonemeId], references: [id])
+
+  @@unique([userId, phonemeId])
+}
+
+// =====================
+// DailyActivity — 每日防刷行为记录
+// =====================
+model DailyActivity {
+  id            Int    @id @default(autoincrement())
+  userId        Int
+  date          String
+  phonemeId     Int
+  learnCount    Int    @default(0)
+  practiceCount Int    @default(0)
+  rewardEnergy  Int    @default(0)
+
+  user          User    @relation(fields: [userId], references: [id])
+  phoneme       Phoneme @relation(fields: [phonemeId], references: [id])
+
+  @@unique([userId, date, phonemeId])
+}
+
+// =====================
+// DailyQuest — 每日任务
+// =====================
+model DailyQuest {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  date      String
+  questKey  String
+  progress  Int     @default(0)
+  target    Int
+  completed Boolean @default(false)
+
+  user      User    @relation(fields: [userId], references: [id])
+
+  @@unique([userId, date, questKey])
+}
+
+// =====================
+// Achievement — 成就解锁记录
+// =====================
+model Achievement {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  key        String
+  unlockedAt DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, key])
+}
+
+// =====================
+// StoreItem — 商店物品
+// =====================
+model StoreItem {
+  id          Int    @id @default(autoincrement())
+  key         String @unique
+  name        String
+  type        String
+  price       Int
+  forestLevel Int    @default(1)
 }
