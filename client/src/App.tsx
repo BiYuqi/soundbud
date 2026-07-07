@@ -16,6 +16,9 @@ const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ 
 const PracticePage = lazy(() => import("./routes/practice").then((m) => ({ default: m.PracticePage })));
 const ReviewPage = lazy(() => import("./routes/review").then((m) => ({ default: m.ReviewPage })));
 const ProfilePage = lazy(() => import("./routes/profile").then((m) => ({ default: m.ProfilePage })));
+const CollectionPage = lazy(() => import("./routes/collection").then((m) => ({ default: m.CollectionPage })));
+const StorePage = lazy(() => import("./routes/store").then((m) => ({ default: m.StorePage })));
+const AchievementsPage = lazy(() => import("./routes/achievements").then((m) => ({ default: m.AchievementsPage })));
 
 // Catch-all — eager (small, always needed)
 import { NotFoundPage } from "./routes/not-found";
@@ -61,6 +64,9 @@ function AppRoutes() {
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/collection" element={<CollectionPage />} />
+        <Route path="/store" element={<StorePage />} />
+        <Route path="/achievements" element={<AchievementsPage />} />
       </Route>
 
       {/* Catch-all */}
