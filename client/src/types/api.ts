@@ -41,6 +41,26 @@ export interface PhonemeListItem {
   progress: PhonemeProgressSummary | null;
 }
 
+export interface PhonemeMouthShapes {
+  front: MouthShapeItem[];
+  side: MouthShapeItem[];
+}
+
+export interface PhonemeProgressDetail {
+  status: string;
+  mastery: number;
+  updatedAt: string;
+}
+
+export interface PhonemeDetailWord {
+  id: number;
+  word: string;
+  meaning: string;
+  image: string | null;
+  audio: string | null;
+  position: number;
+}
+
 export interface PhonemeDetail {
   id: number;
   symbol: string;
@@ -50,9 +70,9 @@ export interface PhonemeDetail {
   difficulty: number;
   pronunciationTips: string[];
   audio: PhonemeAudioItem[];
-  mouthShapes: MouthShapeItem[];
-  words: Array<{ id: number; word: string; meaning: string; image: string | null }>;
-  progress: PhonemeProgressSummary | null;
+  mouthShapes: PhonemeMouthShapes;
+  words: PhonemeDetailWord[];
+  progress: PhonemeProgressDetail | null;
 }
 
 // Word

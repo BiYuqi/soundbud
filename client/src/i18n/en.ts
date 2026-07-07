@@ -99,6 +99,27 @@ const en: Translations = {
 
   // Phoneme Detail
   "detail.comingSoon": "Phoneme detail coming soon",
+  "detail.title": "Phoneme Detail",
+  "detail.audio": "Audio",
+  "detail.play": "Play",
+  "detail.pause": "Pause",
+  "detail.speed": "Speed",
+  "detail.loop": "Loop",
+  "detail.noAudio": "No audio available",
+  "detail.tips": "Pronunciation Tips",
+  "detail.mouthShape": "Mouth Shape",
+  "detail.front": "Front",
+  "detail.side": "Side",
+  "detail.noMouthShape": "No mouth shape available",
+  "detail.words": "Related Words",
+  "detail.startPractice": "Start Practice",
+  "detail.prev": "Previous",
+  "detail.next": "Next",
+  "detail.backToMap": "Back to Map",
+  "detail.notFound": "Phoneme Not Found",
+  "detail.notFoundMessage": "This phoneme doesn't exist. Let's try another!",
+  "detail.enlarge": "Click to enlarge",
+  "detail.closeLightbox": "Close",
 
   // Profile
   "profile.comingSoon": "Profile page coming soon",

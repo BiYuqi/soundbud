@@ -1,0 +1,76 @@
+import { useAudioPlayer, SPEEDS } from "../../hooks/useAudioPlayer";
+import { useT } from "../../i18n/I18nContext";
+
+interface AudioPlayerProps {
+  audioUrl: string | null;
+}
+
+export function AudioPlayer({ audioUrl }: AudioPlayerProps) {
+  const t = useT();
+  const { play, pause, isPlaying, speed, setSpeed, loop, setLoop, isLoading, hasAudio } =
+    useAudioPlayer(audioUrl);
+
+  if (!audioUrl) {
+    return null;
+  }
+
+  return (
+    <div className="flex items-center gap-3 flex-wrap">
+      {/* Play / Pause button */}
+      <button
+        type="button"
+        onClick={isPlaying ? pause : play}
+        disabled={isLoading || !hasAudio}
+        className="w-16 h-16 rounded-full bg-primary-500 text-white flex items-center justify-center
+                   hover:bg-primary-600 active:scale-95 transition-all duration-200 cursor-pointer
+                   disabled:opacity-40 disabled:cursor-not-allowed
+                   focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"
+        aria-label={isPlaying ? t("detail.pause") : t("detail.play")}
+      >
+        {isLoading ? (
+          <span className="text-xl animate-spin">⏳</span>
+        ) : isPlaying ? (
+          <span className="text-2xl">⏸</span>
+        ) : (
+          <span className="text-2xl ml-1">▶</span>
+        )}
+      </button>
+
+      {/* Speed toggle */}
+      <div className="flex gap-1 bg-gray-100 rounded-xl p-1">
+        {SPEEDS.map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setSpeed(s)}
+            className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-150 cursor-pointer
+              ${speed === s
+                ? "bg-white text-primary-600 shadow-sm"
+                : "text-gray-500 hover:text-gray-700"
+              }`}
+          >
+            {s}x
+          </button>
+        ))}
+      </div>
+
+      {/* Loop toggle */}
+      <button
+        type="button"
+        onClick={() => setLoop(!loop)}
+        className={`px-3 py-1.5 rounded-xl text-sm font-semibold transition-all duration-150 cursor-pointer
+          ${loop
+            ? "bg-secondary-100 text-secondary-600 shadow-sm"
+            : "bg-gray-100 text-gray-500 hover:text-gray-700"
+          }`}
+      >
+        🔁 {t("detail.loop")}
+      </button>
+
+      {/* No audio fallback */}
+      {!hasAudio && !isLoading && (
+        <span className="text-xs text-gray-400 italic">{t("detail.noAudio")}</span>
+      )}
+    </div>
+  );
+}

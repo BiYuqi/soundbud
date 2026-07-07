@@ -97,6 +97,27 @@ const zh = {
 
   // Phoneme Detail
   "detail.comingSoon": "音标详情即将上线",
+  "detail.title": "音标详情",
+  "detail.audio": "发音",
+  "detail.play": "播放",
+  "detail.pause": "暂停",
+  "detail.speed": "语速",
+  "detail.loop": "循环",
+  "detail.noAudio": "暂无音频",
+  "detail.tips": "发音技巧",
+  "detail.mouthShape": "口型示范",
+  "detail.front": "正面",
+  "detail.side": "侧面",
+  "detail.noMouthShape": "暂无口型示意图",
+  "detail.words": "相关单词",
+  "detail.startPractice": "开始练习",
+  "detail.prev": "上一个",
+  "detail.next": "下一个",
+  "detail.backToMap": "返回学习地图",
+  "detail.notFound": "音标未找到",
+  "detail.notFoundMessage": "这个音标不存在哦，我们换个看看？",
+  "detail.enlarge": "点击放大",
+  "detail.closeLightbox": "关闭",
 
   // Profile
   "profile.comingSoon": "个人主页即将上线",
