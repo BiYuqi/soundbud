@@ -1,4 +1,5 @@
 import type { PhonemeListItem } from "../../types/api";
+import { useT } from "../../i18n/I18nContext";
 import { PhonemeCard } from "./PhonemeCard";
 
 interface PhonemeGridProps {
@@ -7,6 +8,8 @@ interface PhonemeGridProps {
 }
 
 export function PhonemeGrid({ phonemes, isLoading }: PhonemeGridProps) {
+  const t = useT();
+
   if (isLoading) {
     return (
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
@@ -29,8 +32,8 @@ export function PhonemeGrid({ phonemes, isLoading }: PhonemeGridProps) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <span className="text-6xl mb-4">🔍</span>
-        <p className="text-xl font-bold text-gray-700 mb-1">No phonemes found</p>
-        <p className="text-gray-400">Try selecting a different category</p>
+        <p className="text-xl font-bold text-gray-700 mb-1">{t("learn.noPhonemes")}</p>
+        <p className="text-gray-400">{t("learn.tryDifferent")}</p>
       </div>
     );
   }

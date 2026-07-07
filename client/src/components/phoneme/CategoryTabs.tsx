@@ -1,28 +1,16 @@
-const categoryGroups = [
-  {
-    id: "vowel",
-    label: "元音",
-    count: 20,
-    subtypes: [
-      { id: "long", label: "长元音", count: 5 },
-      { id: "short", label: "短元音", count: 7 },
-      { id: "diphthong", label: "双元音", count: 8 },
-    ],
+import { useT } from "../../i18n/I18nContext";
+
+const subtypeKeys: Record<string, Record<string, string>> = {
+  vowel: { long: "cat.long", short: "cat.short", diphthong: "cat.diphthong" },
+  consonant: {
+    plosive: "cat.plosive",
+    fricative: "cat.fricative",
+    affricate: "cat.affricate",
+    nasal: "cat.nasal",
+    liquid: "cat.liquid",
+    glide: "cat.glide",
   },
-  {
-    id: "consonant",
-    label: "辅音",
-    count: 24,
-    subtypes: [
-      { id: "plosive", label: "爆破音", count: 6 },
-      { id: "fricative", label: "摩擦音", count: 9 },
-      { id: "affricate", label: "破擦音", count: 2 },
-      { id: "nasal", label: "鼻音", count: 3 },
-      { id: "liquid", label: "流音", count: 2 },
-      { id: "glide", label: "滑音", count: 2 },
-    ],
-  },
-];
+};
 
 interface CategoryTabsProps {
   activeType: string;
@@ -37,13 +25,39 @@ export function CategoryTabs({
   onTypeChange,
   onSubtypeChange,
 }: CategoryTabsProps) {
-  const selectedGroup = categoryGroups.find((g) => g.id === activeType);
+  const t = useT();
+
+  const groups = [
+    {
+      id: "vowel",
+      label: t("cat.vowel"),
+      subtypes: [
+        { id: "long", count: 5 },
+        { id: "short", count: 7 },
+        { id: "diphthong", count: 8 },
+      ],
+    },
+    {
+      id: "consonant",
+      label: t("cat.consonant"),
+      subtypes: [
+        { id: "plosive", count: 6 },
+        { id: "fricative", count: 9 },
+        { id: "affricate", count: 2 },
+        { id: "nasal", count: 3 },
+        { id: "liquid", count: 2 },
+        { id: "glide", count: 2 },
+      ],
+    },
+  ];
+
+  const selectedGroup = groups.find((g) => g.id === activeType);
 
   return (
     <div className="space-y-3">
       {/* Main type tabs */}
-      <div className="flex gap-2" role="tablist" aria-label="Phoneme type">
-        {categoryGroups.map((group) => (
+      <div className="flex gap-2" role="tablist" aria-label="音标分类">
+        {groups.map((group) => (
           <button
             key={group.id}
             type="button"
@@ -62,13 +76,9 @@ export function CategoryTabs({
             `}
           >
             {group.label}
-            <span className="ml-1.5 text-xs font-normal opacity-70">
-              ({group.count})
-            </span>
           </button>
         ))}
 
-        {/* "All" button to show all phonemes */}
         <button
           type="button"
           role="tab"
@@ -85,14 +95,13 @@ export function CategoryTabs({
             }
           `}
         >
-          全部
-          <span className="ml-1.5 text-xs font-normal opacity-70">(44)</span>
+          {t("learn.all")} (44)
         </button>
       </div>
 
       {/* Subtype pills */}
       {selectedGroup && (
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Phoneme subtype">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="子分类">
           <button
             key="all-sub"
             type="button"
@@ -107,7 +116,7 @@ export function CategoryTabs({
               }
             `}
           >
-            全部 ({selectedGroup.count})
+            {t("learn.all")}
           </button>
           {selectedGroup.subtypes.map((sub) => (
             <button
@@ -124,7 +133,7 @@ export function CategoryTabs({
                 }
               `}
             >
-              {sub.label}
+              {t(subtypeKeys[activeType]?.[sub.id] ?? sub.id)}
               <span className="ml-1 text-xs font-normal opacity-60">
                 ({sub.count})
               </span>

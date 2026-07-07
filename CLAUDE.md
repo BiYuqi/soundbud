@@ -176,6 +176,20 @@ cd client && npm run test    # Run client tests
 cd server && npm run test    # Run server tests
 ```
 
+## Development Process
+
+**重要：以下规则必须严格遵守，违反将导致返工。**
+
+1. **需求确认优先** — 任何新功能、新页面、新组件在编写代码之前，必须先与用户确认需求是否在计划内。不允许擅自扩展 scope。
+2. **大需求必须有 Task 文档** — 凡是涉及新页面、新功能模块、跨多个文件变更的需求，必须先创建 `docs/tasks/XX-task-name.md` 文档，描述目标、子任务、依赖、产出，并在 `docs/task.md` 中注册。
+3. **先问再做** — 拿不准的设计决策（交互方式、UI 布局、技术方案），用 `AskUserQuestion` 问清楚再动手，不要替用户做决定。
+4. **遵循现有 Task 列表** — `docs/task.md` 是唯一的需求来源。Task 列表中未列出的功能，必须先讨论是否纳入，再动手。
+5. **变更范围最小化** — 一个 task 只做它该做的事，不顺手改无关代码、不加"顺便"的功能。
+
+**违反示例（反面教材）：**
+- 用户说"继续下一个任务"，在 Task 03 完成后发现缺少登录页面，未经确认就直接实现 → ❌ 错误
+- 正确做法：发现问题后告知用户"缺少登录页面，是否要作为新 task 实现？" → ✅ 正确
+
 ## Key Design Decisions
 
 1. **SQLite + Prisma** — file-based DB, zero config, can migrate to PostgreSQL later; Prisma provides type-safe queries

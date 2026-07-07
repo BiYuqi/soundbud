@@ -1,11 +1,13 @@
 import { useState, useEffect, useMemo } from "react";
 import { getPhonemes } from "../api/phonemes";
 import type { PhonemeListItem } from "../types/api";
+import { useT } from "../i18n/I18nContext";
 import { CategoryTabs } from "../components/phoneme/CategoryTabs";
 import { PhonemeGrid } from "../components/phoneme/PhonemeGrid";
 import { CategoryProgress } from "../components/phoneme/CategoryProgress";
 
 export function LearningMapPage() {
+  const t = useT();
   const [phonemes, setPhonemes] = useState<PhonemeListItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +30,7 @@ export function LearningMapPage() {
           const message =
             err && typeof err === "object" && "error" in err
               ? (err as { error: { message: string } }).error.message
-              : "Failed to load phonemes";
+              : t("error.loadFailed");
           setError(message);
         }
       } finally {
@@ -42,7 +44,7 @@ export function LearningMapPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [t]);
 
   const filteredPhonemes = useMemo(() => {
     if (activeType === "all") return phonemes;
@@ -57,32 +59,30 @@ export function LearningMapPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-primary-600">Learning Map</h1>
-        <p className="text-gray-500 text-lg mt-1">
-          Explore all 44 English phonemes! Tap a card to start learning.
-        </p>
+        <h1 className="text-3xl font-bold text-primary-600">{t("learn.title")}</h1>
+        <p className="text-gray-500 text-lg mt-1">{t("learn.subtitle")}</p>
       </div>
 
       {/* Error state */}
       {error && (
         <div className="rounded-2xl bg-red-50 border border-red-200 p-6 text-center">
           <span className="text-4xl mb-2 block">⚠️</span>
-          <p className="text-lg font-bold text-red-600 mb-1">Oops! Something went wrong</p>
+          <p className="text-lg font-bold text-red-600 mb-1">{t("error.oops")}</p>
           <p className="text-sm text-red-400 mb-4">{error}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
             className="px-5 py-2 rounded-xl bg-red-500 text-white font-semibold hover:bg-red-600 transition-colors"
           >
-            Try Again
+            {t("error.tryAgain")}
           </button>
         </div>
       )}
 
-      {/* Progress stats (always visible after load, even if empty) */}
+      {/* Progress stats */}
       {!error && !isLoading && (
         <div className="bg-white rounded-2xl border border-gray-200 p-5">
-          <h2 className="text-lg font-bold text-gray-700 mb-3">📊 Learning Progress</h2>
+          <h2 className="text-lg font-bold text-gray-700 mb-3">{t("learn.progress")}</h2>
           <CategoryProgress phonemes={phonemes} />
         </div>
       )}

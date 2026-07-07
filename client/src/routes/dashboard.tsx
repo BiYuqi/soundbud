@@ -1,13 +1,17 @@
+import { useT } from "../i18n/I18nContext";
+
 export function DashboardPage() {
+  const t = useT();
+
   return (
     <div className="space-y-6">
       <h1 className="text-4xl font-bold text-primary-600">
-        Welcome, Learner! 👋
+        {t("dashboard.welcome")}
       </h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard title="Phonemes Learned" value="0" total="44" color="primary" />
-        <StatCard title="Practice Score" value="--" total="100" color="secondary" />
-        <StatCard title="Day Streak" value="0" total="🔥" color="fun-pink" />
+        <StatCard title={t("dashboard.phonemesLearned")} value="0" total="44" color="primary" />
+        <StatCard title={t("dashboard.practiceScore")} value="--" total="100" color="secondary" />
+        <StatCard title={t("dashboard.dayStreak")} value="0" total="🔥" color="fun-pink" />
       </div>
     </div>
   );
