@@ -149,16 +149,14 @@ phono-kids/
 
 ```bash
 # === Root ===
-npm run dev              # Start both client & server
-npm run build            # Build client + compile server
-npm run lint             # Lint all
-npm run typecheck        # TypeScript check all
+./dev.sh                 # Start both client & server (one command)
 
 # === Client (Vite) ===
 cd client
 npm run dev              # Vite dev server (:5173)
-npm run build            # Production build
+npm run build            # Production build (tsc + vite)
 npm run preview          # Preview build
+npm run typecheck        # TypeScript check
 
 # === Server (Express) ===
 cd server
@@ -174,8 +172,8 @@ npx prisma studio        # GUI on :5555
 npx prisma generate      # Regenerate client
 
 # === Testing ===
-npm run test             # Run tests
-npm run test:ci          # CI mode
+cd client && npm run test    # Run client tests
+cd server && npm run test    # Run server tests
 ```
 
 ## Key Design Decisions

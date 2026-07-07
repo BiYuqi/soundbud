@@ -1,7 +1,7 @@
 # Task 01: 项目初始化
 
 ## 状态
-- [ ] 未开始
+- [x] 已完成
 
 ## 目标
 搭建 PhonoKids 全栈项目骨架：client（Vite + React）+ server（Express）。
