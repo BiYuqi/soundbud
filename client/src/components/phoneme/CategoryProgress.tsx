@@ -97,7 +97,7 @@ export function CategoryProgress({ phonemes }: CategoryProgressProps) {
               {t(`cat.${group.id}`)}
             </h3>
             <span className="text-xs text-gray-400 font-medium">
-              已掌握 {group.completed}/{group.total}
+              {t("status.completed")} {group.completed}/{group.total}
             </span>
           </div>
           <ProgressBar value={group.completed} total={group.total} color={group.id} />

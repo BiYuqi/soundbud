@@ -14,6 +14,7 @@ export interface SubmitParams {
     selectedId: string;
     correct: boolean;
     timeMs: number;
+    correctId: string;
   }>;
 }
 

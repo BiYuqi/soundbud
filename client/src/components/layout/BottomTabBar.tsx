@@ -14,6 +14,7 @@ export function BottomTabBar() {
     { to: "/", icon: "🏠", label: t("nav.home") },
     { to: "/learn", icon: "📚", label: t("nav.learn") },
     { to: "/practice", icon: "✏️", label: t("nav.practice") },
+    { to: "/review", icon: "📝", label: t("nav.review") },
     { to: "/profile", icon: "👤", label: t("nav.profile") },
   ];
 

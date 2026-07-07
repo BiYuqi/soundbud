@@ -6,6 +6,7 @@ const en: Translations = {
   "nav.learn": "Learn",
   "nav.practice": "Practice",
   "nav.profile": "Profile",
+  "nav.review": "Review",
   "nav.logout": "Logout",
 
   // Auth - shared
@@ -84,9 +85,11 @@ const en: Translations = {
 
   // Dashboard
   "dashboard.welcome": "Welcome, Learner! 👋",
-  "dashboard.phonemesLearned": "Phonemes Learned",
+  "dashboard.phonemesLearned": "Learned Today",
+  "dashboard.practiceCount": "Practices",
   "dashboard.practiceScore": "Practice Score",
   "dashboard.dayStreak": "Day Streak",
+  "dashboard.days": "days",
 
   // Practice
   "practice.title": "Practice",
@@ -174,8 +177,31 @@ const en: Translations = {
   "word.notFound": "Word Not Found",
   "word.notFoundMessage": "This word doesn't exist. Let's try another!",
 
+  // Review
+  "review.title": "Review Center",
+  "review.subtitle": "Review mistakes and strengthen weak spots!",
+  "review.empty": "No mistakes — awesome!",
+  "review.emptyHint": "Keep practicing to maintain your streak",
+  "review.errorCount": "Errors",
+  "review.lastError": "Last error",
+
+  // Stats
+  "stats.weekActivity": "This Week",
+  "stats.noActivity": "No practice this week yet",
+  "stats.minutes": "min",
+  "stats.sun": "Sun",
+  "stats.mon": "Mon",
+  "stats.tue": "Tue",
+  "stats.wed": "Wed",
+  "stats.thu": "Thu",
+  "stats.fri": "Fri",
+  "stats.sat": "Sat",
+
   // Profile
   "profile.comingSoon": "Profile page coming soon",
+  "profile.myProfile": "My Learning Profile",
+  "profile.overallProgress": "Overall Progress",
+  "profile.guest": "Learner",
 
   // Error & Not Found
   "error.oops": "Oops! Something went wrong",

@@ -9,6 +9,7 @@ import { LearningMapPage } from "./routes/learning-map";
 import { PhonemeDetailPage } from "./routes/phoneme-detail";
 import { WordDetailPage } from "./routes/word-detail";
 import { PracticePage } from "./routes/practice";
+import { ReviewPage } from "./routes/review";
 import { ProfilePage } from "./routes/profile";
 import { NotFoundPage } from "./routes/not-found";
 
@@ -40,6 +41,7 @@ function AppRoutes() {
         <Route path="/learn/phoneme/:id" element={<PhonemeDetailPage />} />
         <Route path="/learn/word/:id" element={<WordDetailPage />} />
         <Route path="/practice" element={<PracticePage />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>
 

@@ -9,6 +9,7 @@ export interface AnswerRecord {
   selectedId: string;
   correct: boolean;
   timeMs: number;
+  correctId: string;
 }
 
 export interface SessionState {
@@ -61,6 +62,7 @@ function sessionReducer(state: SessionState, action: SessionAction): SessionStat
         selectedId: action.selectedId,
         correct: action.correct,
         timeMs: action.timeMs,
+        correctId: action.correctId,
       };
       return {
         ...state,

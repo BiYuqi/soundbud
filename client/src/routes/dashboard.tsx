@@ -1,48 +1,161 @@
+import { useState, useEffect, useCallback } from "react";
 import { useT } from "../i18n/I18nContext";
+import { getStats } from "../api/stats";
+import { getProgress } from "../api/progress";
+import { TodayStats } from "../components/stats/TodayStats";
+import { WeekActivity } from "../components/stats/WeekActivity";
+import type { StatsResponse, ProgressResponse } from "../types/api";
+
+type LoadState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "success"; stats: StatsResponse; progress: ProgressResponse };
 
 export function DashboardPage() {
   const t = useT();
+  const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
+
+  const fetchData = useCallback(async () => {
+    setLoadState({ status: "loading" });
+    try {
+      const [stats, progress] = await Promise.all([getStats(), getProgress()]);
+      setLoadState({ status: "success", stats, progress });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : t("error.loadFailed");
+      setLoadState({ status: "error", message });
+    }
+  }, [t]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  // ─── Loading ──────────────────────────────────────────
+  if (loadState.status === "loading") {
+    return (
+      <div className="space-y-6 animate-pulse">
+        <div className="h-10 w-64 bg-gray-200 rounded-xl" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-28 bg-gray-100 rounded-2xl" />
+          ))}
+        </div>
+        <div className="h-48 bg-gray-100 rounded-2xl" />
+      </div>
+    );
+  }
+
+  // ─── Error ────────────────────────────────────────────
+  if (loadState.status === "error") {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 space-y-4 text-center">
+        <span className="text-5xl">😵</span>
+        <h2 className="text-xl font-bold text-gray-700">{t("error.oops")}</h2>
+        <p className="text-gray-400">{loadState.message}</p>
+        <button
+          type="button"
+          onClick={fetchData}
+          className="px-6 py-3 rounded-2xl bg-primary-500 text-white text-lg font-bold
+                     hover:bg-primary-600 active:scale-95 transition-all"
+        >
+          {t("error.tryAgain")}
+        </button>
+      </div>
+    );
+  }
+
+  // ─── Success ──────────────────────────────────────────
+  const { stats, progress } = loadState;
 
   return (
     <div className="space-y-6">
-      <h1 className="text-4xl font-bold text-primary-600">
+      {/* Welcome */}
+      <h1 className="text-3xl font-bold text-primary-600">
         {t("dashboard.welcome")}
       </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard title={t("dashboard.phonemesLearned")} value="0" total="44" color="primary" />
-        <StatCard title={t("dashboard.practiceScore")} value="--" total="100" color="secondary" />
-        <StatCard title={t("dashboard.dayStreak")} value="0" total="🔥" color="fun-pink" />
+
+      {/* Today's Stats */}
+      <TodayStats today={stats.today} />
+
+      {/* Overall Progress */}
+      <div className="bg-white rounded-2xl border border-gray-200 p-5">
+        <h3 className="text-sm font-bold text-gray-700 mb-4">
+          {t("learn.progress")}
+        </h3>
+
+        {/* Overall bar */}
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-medium text-gray-600">
+              {t("profile.overallProgress")}
+            </span>
+            <span className="text-xs font-bold text-gray-500">
+              {stats.progress.overall.completed}/{stats.progress.overall.total} ({stats.progress.overall.percent}%)
+            </span>
+          </div>
+          <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-primary-400 rounded-full transition-all duration-500"
+              style={{ width: `${stats.progress.overall.percent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Vowels bar */}
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-medium text-gray-600">
+              {t("cat.vowel")}
+            </span>
+            <span className="text-xs font-bold text-gray-500">
+              {stats.progress.vowel.completed}/{stats.progress.vowel.total} ({stats.progress.vowel.percent}%)
+            </span>
+          </div>
+          <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-fun-pink rounded-full transition-all duration-500"
+              style={{ width: `${stats.progress.vowel.percent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Consonants bar */}
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-medium text-gray-600">
+              {t("cat.consonant")}
+            </span>
+            <span className="text-xs font-bold text-gray-500">
+              {stats.progress.consonant.completed}/{stats.progress.consonant.total} ({stats.progress.consonant.percent}%)
+            </span>
+          </div>
+          <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-fun-sky rounded-full transition-all duration-500"
+              style={{ width: `${stats.progress.consonant.percent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Summary breakdown */}
+        <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-gray-100">
+          <div className="text-center">
+            <p className="text-2xl font-bold text-green-600">{progress.summary.completed}</p>
+            <p className="text-xs text-gray-400">{t("status.completed")}</p>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl font-bold text-amber-500">{progress.summary.learning}</p>
+            <p className="text-xs text-gray-400">{t("status.learning")}</p>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl font-bold text-gray-300">{progress.summary.notStarted}</p>
+            <p className="text-xs text-gray-400">{t("status.not_started")}</p>
+          </div>
+        </div>
       </div>
-    </div>
-  );
-}
 
-function StatCard({
-  title,
-  value,
-  total,
-  color,
-}: {
-  title: string;
-  value: string;
-  total: string;
-  color: string;
-}) {
-  const colorMap: Record<string, string> = {
-    primary: "bg-primary-100 text-primary-600 border-primary-200",
-    secondary: "bg-secondary-100 text-yellow-700 border-secondary-200",
-    "fun-pink": "bg-pink-50 text-pink-500 border-pink-200",
-  };
-
-  return (
-    <div
-      className={`rounded-2xl border p-6 ${colorMap[color] || colorMap.primary}`}
-    >
-      <p className="text-sm font-medium opacity-80">{title}</p>
-      <p className="text-4xl font-bold mt-2">
-        {value}
-        <span className="text-lg font-normal opacity-60 ml-1">/ {total}</span>
-      </p>
+      {/* Week Activity */}
+      <WeekActivity weekActivity={stats.weekActivity} />
     </div>
   );
 }

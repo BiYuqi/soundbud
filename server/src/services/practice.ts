@@ -1,4 +1,5 @@
 import prisma from "../db.js";
+import { upsertProgress } from "./progress.js";
 
 // --- helpers ---
 
@@ -295,6 +296,7 @@ export async function submitAnswers(
       selectedId: string;
       correct: boolean;
       timeMs: number;
+      correctId?: string;
     }>;
   },
 ) {
@@ -319,6 +321,43 @@ export async function submitAnswers(
     },
   });
 
+  // Update LearningProgress for each answered phoneme
+  const MASTERY_BOOST = 15;
+  const MASTERY_MAX = 100;
+  const COMPLETED_THRESHOLD = 80;
+
+  for (const answer of data.answers) {
+    const phonemeId = answer.correctId
+      ? Number(answer.correctId)
+      : extractPhonemeId(answer.questionId);
+
+    if (Number.isNaN(phonemeId) || phonemeId <= 0) continue;
+
+    try {
+      if (answer.correct) {
+        // Get current progress to calculate new mastery
+        const current = await prisma.learningProgress.findUnique({
+          where: { userId_phonemeId: { userId, phonemeId } },
+          select: { mastery: true },
+        });
+        const newMastery = Math.min(
+          MASTERY_MAX,
+          (current?.mastery ?? 0) + MASTERY_BOOST,
+        );
+        const newStatus = newMastery >= COMPLETED_THRESHOLD ? "completed" : "learning";
+        await upsertProgress(userId, phonemeId, {
+          status: newStatus,
+          mastery: newMastery,
+        });
+      } else {
+        // Mark as learning if not already tracked
+        await upsertProgress(userId, phonemeId, { status: "learning" });
+      }
+    } catch {
+      // Non-critical: don't fail the submission if progress update fails
+    }
+  }
+
   return {
     id: record.id,
     score,
@@ -327,4 +366,20 @@ export async function submitAnswers(
     timeMs: totalTimeMs,
     mistakes: mistakeItems,
   };
+}
+
+/** Fallback: extract phoneme ID from questionId when correctId is not provided */
+function extractPhonemeId(questionId: string): number {
+  // Formats: "listen-{id}", "match-{wordId}", "spell-{wordId}-{pos}", "minimal-{idA}-{idB}"
+  const parts = questionId.split("-");
+  if (parts[0] === "listen" || parts[0] === "match") {
+    return Number(parts[1]);
+  }
+  if (parts[0] === "spell") {
+    return Number(parts[1]); // wordId — not ideal, but fallback
+  }
+  if (parts[0] === "minimal") {
+    return Number(parts[1]); // first phoneme ID
+  }
+  return 0;
 }

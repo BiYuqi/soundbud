@@ -4,6 +4,7 @@ const zh = {
   "nav.learn": "学习",
   "nav.practice": "练习",
   "nav.profile": "我的",
+  "nav.review": "复习",
   "nav.logout": "退出登录",
 
   // Auth - shared
@@ -82,9 +83,11 @@ const zh = {
 
   // Dashboard
   "dashboard.welcome": "你好，小学习者！👋",
-  "dashboard.phonemesLearned": "已学音标",
+  "dashboard.phonemesLearned": "今日新学",
+  "dashboard.practiceCount": "练习次数",
   "dashboard.practiceScore": "练习得分",
   "dashboard.dayStreak": "连续天数",
+  "dashboard.days": "天",
 
   // Practice
   "practice.title": "练习",
@@ -172,8 +175,31 @@ const zh = {
   "word.notFound": "单词未找到",
   "word.notFoundMessage": "这个单词不存在哦，我们换个看看？",
 
+  // Review
+  "review.title": "复习中心",
+  "review.subtitle": "回顾错题，巩固薄弱环节！",
+  "review.empty": "没有错题，太棒了！",
+  "review.emptyHint": "继续练习，保持好成绩",
+  "review.errorCount": "错误次数",
+  "review.lastError": "最近出错",
+
+  // Stats
+  "stats.weekActivity": "本周学习",
+  "stats.noActivity": "本周还没有练习记录",
+  "stats.minutes": "分钟",
+  "stats.sun": "日",
+  "stats.mon": "一",
+  "stats.tue": "二",
+  "stats.wed": "三",
+  "stats.thu": "四",
+  "stats.fri": "五",
+  "stats.sat": "六",
+
   // Profile
   "profile.comingSoon": "个人主页即将上线",
+  "profile.myProfile": "我的学习档案",
+  "profile.overallProgress": "总进度",
+  "profile.guest": "小学习者",
 
   // Error & Not Found
   "error.oops": "哎呀，出问题了！",
