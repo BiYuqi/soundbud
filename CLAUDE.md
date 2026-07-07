@@ -24,7 +24,7 @@
 
 | Layer       | Choice                        |
 | ----------- | ----------------------------- |
-| Runtime     | Node.js + Express 4           |
+| Runtime     | Node.js + Fastify 5            |
 | Language    | TypeScript (strict mode)      |
 | ORM         | Prisma 7                      |
 | Database    | SQLite                        |
@@ -60,7 +60,7 @@ phono-kids/
 │       ├── audio/             # Web Audio API utilities
 │       ├── types/             # TypeScript type definitions
 │       └── utils/             # Pure utility functions
-├── server/                    # Backend (Express)
+├── server/                    # Backend (Fastify)
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── prisma/
@@ -68,7 +68,7 @@ phono-kids/
 │   │   └── seed.ts            # 44 phonemes + words + mouth shapes
 │   └── src/
 │       ├── index.ts           # Entry point
-│       ├── app.ts             # Express app setup
+│       ├── app.ts             # Fastify app setup
 │       ├── config.ts          # Env / constants
 │       ├── routes/
 │       ├── middleware/
@@ -158,7 +158,7 @@ npm run build            # Production build (tsc + vite)
 npm run preview          # Preview build
 npm run typecheck        # TypeScript check
 
-# === Server (Express) ===
+# === Server (Fastify) ===
 cd server
 npm run dev              # tsx watch (:3000)
 npm run build            # tsc compile
@@ -179,18 +179,18 @@ cd server && npm run test    # Run server tests
 ## Key Design Decisions
 
 1. **SQLite + Prisma** — file-based DB, zero config, can migrate to PostgreSQL later; Prisma provides type-safe queries
-2. **Express over Next.js** — keeps frontend/backend separated; Vite dev server is faster for frontend iteration
+2. **Fastify over Next.js** — keeps frontend/backend separated; Vite dev server is faster for frontend iteration
 3. **JWT auth** — stateless, simple, no session storage needed
 4. **Rule-based practice evaluation** — deterministic scoring, no AI hallucination risk
 5. **Mouth shape SVG/GIF** instead of AI recognition — simpler, more reliable, no privacy concerns
 6. **Web Audio API** for precise playback control (speed, loop, scheduling)
-7. **Static asset hosting from Express** — audio and images served directly, no CDN needed for MVP
+7. **Static asset hosting from Fastify** — audio and images served directly, no CDN needed for MVP
 
 ## MVP Scope
 
 See `docs/task.md` for detailed tracking. High-level MVP checklist:
 
-- [ ] Project setup (client Vite + server Express + TS + TailwindCSS)
+- [ ] Project setup (client Vite + server Fastify + TS + TailwindCSS)
 - [ ] Prisma schema + migrations + seed data (44 phonemes)
 - [ ] API: auth, phonemes, words, progress, practice, stats
 - [ ] Phoneme list / Learning Map page

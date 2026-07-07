@@ -21,7 +21,7 @@
 ┌─────────────────┼─────────────────────────────────────┐
 │  Server         ▼                                      │
 │  ┌──────────────────────────────────────────────┐   │
-│  │         Express + TypeScript                  │   │
+│  │         Fastify + TypeScript                  │   │
 │  │  ┌──────────┐  ┌──────────┐  ┌───────────┐  │   │
 │  │  │  Routes   │  │   Auth   │  │ Middleware │  │   │
 │  │  │           │  │  (JWT)   │  │ (cors/log) │  │   │
@@ -56,7 +56,7 @@
 
 | 技术              | 用途           |
 | ----------------- | -------------- |
-| Express 4         | HTTP 框架      |
+| Fastify 5         | HTTP 框架      |
 | TypeScript 5+     | 类型安全       |
 | Prisma 5          | ORM            |
 | SQLite            | 数据库         |
@@ -84,7 +84,7 @@ phono-kids/
 │       ├── audio/            # Web Audio API utils
 │       ├── types/            # Shared TS types
 │       └── utils/            # Pure helpers
-├── server/                   # Backend (Express)
+├── server/                   # Backend (Fastify)
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── prisma/
@@ -92,7 +92,7 @@ phono-kids/
 │   │   └── seed.ts           # 44 phonemes + words + mouth shapes
 │   └── src/
 │       ├── index.ts          # Entry point
-│       ├── app.ts            # Express app setup
+│       ├── app.ts            # Fastify app setup
 │       ├── config.ts         # Env / constants
 │       ├── routes/
 │       │   ├── auth.ts
@@ -129,7 +129,7 @@ API Client (client/src/api/)
     ↓
 HTTP Request (JSON + JWT header)
     ↓
-Express Router → Middleware (auth, validate)
+Fastify Router → Middleware (auth, validate)
     ↓
 Service Layer (server/src/services/)
     ↓

@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,4 +5,124 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+}
+
+// =====================
+// User
+// =====================
+model User {
+  id        Int      @id @default(autoincrement())
+  nickname  String   @unique
+  password  String
+  avatar    String?
+  createdAt DateTime @default(now())
+
+  progress  LearningProgress[]
+  practices PracticeRecord[]
+}
+
+// =====================
+// Phoneme
+// =====================
+model Phoneme {
+  id          Int     @id @default(autoincrement())
+  symbol      String  @unique
+  type        String
+  subtype     String
+  description String
+  difficulty  Int     @default(1)
+  sortOrder   Int     @default(0)
+  tips        String?
+
+  audio       PhonemeAudio[]
+  mouthShapes MouthShape[]
+  wordLinks   WordPhoneme[]
+  progress    LearningProgress[]
+}
+
+// =====================
+// PhonemeAudio
+// =====================
+model PhonemeAudio {
+  id        Int    @id @default(autoincrement())
+  phonemeId Int
+  audioUrl  String
+  duration  Float?
+  speed     String @default("normal")
+
+  phoneme   Phoneme @relation(fields: [phonemeId], references: [id])
+}
+
+// =====================
+// MouthShape
+// =====================
+model MouthShape {
+  id          Int     @id @default(autoincrement())
+  phonemeId   Int
+  imageUrl    String
+  videoUrl    String?
+  description String
+  view        String  @default("front")
+
+  phoneme     Phoneme @relation(fields: [phonemeId], references: [id])
+}
+
+// =====================
+// Word
+// =====================
+model Word {
+  id      Int    @id @default(autoincrement())
+  word    String @unique
+  meaning String
+  image   String?
+  audio   String?
+
+  phonemeLinks WordPhoneme[]
+}
+
+// =====================
+// WordPhoneme
+// =====================
+model WordPhoneme {
+  id        Int @id @default(autoincrement())
+  wordId    Int
+  phonemeId Int
+  position  Int
+
+  word      Word    @relation(fields: [wordId], references: [id])
+  phoneme   Phoneme @relation(fields: [phonemeId], references: [id])
+}
+
+// =====================
+// LearningProgress
+// =====================
+model LearningProgress {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  phonemeId Int
+  status    String   @default("learning")
+  mastery   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  user      User    @relation(fields: [userId], references: [id])
+  phoneme   Phoneme @relation(fields: [phonemeId], references: [id])
+
+  @@unique([userId, phonemeId])
+}
+
+// =====================
+// PracticeRecord
+// =====================
+model PracticeRecord {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  type          String
+  score         Int
+  totalQuestions Int
+  correctCount  Int
+  timeMs        Int
+  mistakes      String?
+  createdAt     DateTime @default(now())
+
+  user          User @relation(fields: [userId], references: [id])
 }

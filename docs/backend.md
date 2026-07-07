@@ -1,6 +1,6 @@
 # PhonoKids 后端 API 设计
 
-> Express + TypeScript + Prisma + SQLite
+> Fastify + TypeScript + Prisma + SQLite
 
 ## 基础信息
 

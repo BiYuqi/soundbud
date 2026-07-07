@@ -1,6 +1,5 @@
 #!/bin/bash
 # PhonoKids — 一键启动 client + server
-set -e
 
 echo "🚀 Starting PhonoKids..."
 echo ""
@@ -28,9 +27,14 @@ echo ""
 cleanup() {
   echo ""
   echo "🛑 Stopping PhonoKids..."
-  kill $SERVER_PID 2>/dev/null
-  kill $CLIENT_PID 2>/dev/null
-  wait
+  # Kill child processes first (tsx watch, vite), then the npm parents
+  [ -n "$SERVER_PID" ] && pkill -P "$SERVER_PID" 2>/dev/null
+  [ -n "$CLIENT_PID" ] && pkill -P "$CLIENT_PID" 2>/dev/null
+  kill $SERVER_PID $CLIENT_PID 2>/dev/null
+  sleep 0.5
+  # Force kill any survivors
+  kill -9 $SERVER_PID $CLIENT_PID 2>/dev/null
+  wait 2>/dev/null
   echo "Done."
 }
 trap cleanup EXIT INT TERM
