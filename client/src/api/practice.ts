@@ -1,14 +1,14 @@
 import { api } from "./client";
-import type { PracticeQuestion, PracticeSubmitResult } from "../types/api";
+import type { PracticeQuestion, PracticeSubmitResult, PracticeType } from "../types/api";
 
 export interface GenerateParams {
-  type: string;
+  type: PracticeType;
   count: number;
   phonemeIds?: number[];
 }
 
 export interface SubmitParams {
-  type: string;
+  type: PracticeType;
   answers: Array<{
     questionId: string;
     selectedId: string;

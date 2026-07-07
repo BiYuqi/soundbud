@@ -90,10 +90,52 @@ const zh = {
   "practice.title": "练习",
   "practice.subtitle": "选择一种练习方式，巩固你的发音！",
   "practice.listenMatch": "听音选择",
+  "practice.matchMode": "音标匹配",
   "practice.spellIt": "拼写练习",
   "practice.minimalPairs": "最小对比",
   "practice.recordCompare": "录音对比",
   "practice.comingSoon": "即将上线",
+
+  // Practice mode descriptions
+  "practice.listenDesc": "听发音，选出正确的音标",
+  "practice.matchDesc": "看单词，选出包含的音标",
+  "practice.spellDesc": "看单词，按顺序拼出音标",
+  "practice.minimalDesc": "听发音，辨别相似音标",
+
+  // Practice prompts
+  "practice.listenPrompt": "👂 仔细听，这是哪个音标？",
+  "practice.matchPrompt": "🔍 这个单词包含哪个音标？",
+  "practice.matchHint": "选出单词中包含的音标",
+  "practice.spellPrompt": "✍️ 这个单词的某个字母发什么音？",
+  "practice.spellHintPrefix": "第",
+  "practice.spellHintSuffix": "个字母的音标是？",
+  "practice.minimalPrompt": "👂 听发音，这是哪个音标？",
+  "practice.minimalHint": "根据听到的发音选择音标",
+
+  // Practice flow
+  "practice.question": "题目",
+  "practice.correct": "正确！",
+  "practice.wrong": "不对哦",
+  "practice.nextQuestion": "下一题",
+  "practice.loading": "正在准备题目…",
+  "practice.error": "加载失败，请重试",
+
+  // Results
+  "practice.results": "练习结果",
+  "practice.yourScore": "得分",
+  "practice.scoreLabel": "分",
+  "practice.correctCount": "正确",
+  "practice.time": "用时",
+  "practice.questionsCount": "题数",
+  "practice.mistakes": "错题回顾",
+  "practice.mistakeItem": "回答错误",
+  "practice.tryAgain": "再来一次",
+  "practice.backToModes": "换种练习",
+  "practice.perfect": "完美！满分通关！🎉",
+  "practice.greatJob": "太棒了！做得很好！",
+  "practice.goodEffort": "不错哦，继续加油！",
+  "practice.keepPracticing": "别灰心，多练练就好了！💪",
+  "practice.retry": "重试",
 
   // Phoneme Detail
   "detail.comingSoon": "音标详情即将上线",

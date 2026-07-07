@@ -92,10 +92,52 @@ const en: Translations = {
   "practice.title": "Practice",
   "practice.subtitle": "Choose a practice mode to sharpen your skills!",
   "practice.listenMatch": "Listen & Match",
+  "practice.matchMode": "Phoneme Match",
   "practice.spellIt": "Spell It",
   "practice.minimalPairs": "Minimal Pairs",
   "practice.recordCompare": "Record & Compare",
   "practice.comingSoon": "Coming soon",
+
+  // Practice mode descriptions
+  "practice.listenDesc": "Listen to the sound and pick the correct phoneme",
+  "practice.matchDesc": "See a word and pick the phoneme it contains",
+  "practice.spellDesc": "See a word and spell it with phonemes",
+  "practice.minimalDesc": "Listen and tell similar sounds apart",
+
+  // Practice prompts
+  "practice.listenPrompt": "👂 Listen carefully — which phoneme is this?",
+  "practice.matchPrompt": "🔍 Which phoneme is in this word?",
+  "practice.matchHint": "Pick the phoneme in this word",
+  "practice.spellPrompt": "✍️ What sound does this letter make?",
+  "practice.spellHintPrefix": "Position ",
+  "practice.spellHintSuffix": " — which phoneme?",
+  "practice.minimalPrompt": "👂 Listen — which phoneme do you hear?",
+  "practice.minimalHint": "Pick the phoneme you heard",
+
+  // Practice flow
+  "practice.question": "Question",
+  "practice.correct": "Correct!",
+  "practice.wrong": "Not quite",
+  "practice.nextQuestion": "Next",
+  "practice.loading": "Preparing questions…",
+  "practice.error": "Failed to load, please retry",
+
+  // Results
+  "practice.results": "Results",
+  "practice.yourScore": "Score",
+  "practice.scoreLabel": "pts",
+  "practice.correctCount": "Correct",
+  "practice.time": "Time",
+  "practice.questionsCount": "Questions",
+  "practice.mistakes": "Mistakes",
+  "practice.mistakeItem": "Wrong answer",
+  "practice.tryAgain": "Try Again",
+  "practice.backToModes": "Change Mode",
+  "practice.perfect": "Perfect score! 🎉",
+  "practice.greatJob": "Great job! Well done!",
+  "practice.goodEffort": "Good effort, keep it up!",
+  "practice.keepPracticing": "Don't give up, practice makes perfect! 💪",
+  "practice.retry": "Retry",
 
   // Phoneme Detail
   "detail.comingSoon": "Phoneme detail coming soon",

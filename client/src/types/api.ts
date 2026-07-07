@@ -138,24 +138,61 @@ export interface ProgressResponse {
 }
 
 // Practice
-export interface PracticeQuestion {
+export type PracticeType = "listen" | "match" | "spell" | "minimal";
+
+export interface PracticeOption {
   id: string;
-  type: string;
-  prompt: Record<string, unknown>;
-  options: Array<{ id: string; [key: string]: unknown }>;
-  correctId: string;
+  symbol: string;
 }
+
+interface BaseQuestion {
+  questionId: string;
+  type: PracticeType;
+  correctId: string;
+  options: PracticeOption[];
+}
+
+export interface ListenQuestion extends BaseQuestion {
+  type: "listen";
+  audioUrl: string;
+}
+
+export interface MatchQuestion extends BaseQuestion {
+  type: "match";
+  word: string;
+  meaning: string;
+}
+
+export interface SpellQuestion extends BaseQuestion {
+  type: "spell";
+  word: string;
+  meaning: string;
+  position: number;
+}
+
+export interface MinimalQuestion extends BaseQuestion {
+  type: "minimal";
+  audioUrl: string;
+  wordA: { word: string; phonemeSymbol: string };
+  wordB: { word: string; phonemeSymbol: string };
+}
+
+export type PracticeQuestion =
+  | ListenQuestion
+  | MatchQuestion
+  | SpellQuestion
+  | MinimalQuestion;
 
 export interface PracticeSubmitResult {
   score: number;
-  totalQuestions: number;
-  correctCount: number;
+  total: number;
+  correct: number;
   timeMs: number;
   mistakes: Array<{
     questionId: string;
-    phonemeId?: number;
-    yourAnswer: string;
-    correctAnswer: string;
+    selectedId: string;
+    correct: boolean;
+    timeMs: number;
   }>;
 }
 
