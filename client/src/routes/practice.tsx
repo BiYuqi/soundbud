@@ -78,7 +78,6 @@ export function PracticePage() {
     currentIndex,
     lastAnswerCorrect,
     lastCorrectId,
-    attempts,
     result,
     error,
   } = state;

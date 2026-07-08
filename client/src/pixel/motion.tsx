@@ -1,0 +1,106 @@
+import { useCallback, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+
+// ── 通用动效基建 ── 供 G5 战斗 / G6 结算复用。全部基于 framer-motion。
+
+/** 飘字(伤害/暴击/加成)。 */
+export interface FloatingText {
+  id: number;
+  text: string;
+  crit?: boolean;
+  color?: string;
+}
+
+/**
+ * 飘字层 hook —— 调 push() 冒一条飘字,自动上浮淡出。
+ * 用法:const { items, push, Layer } = useFloatingText(); 战斗命中时 push("-12", {crit:true})。
+ */
+export function useFloatingText() {
+  const [items, setItems] = useState<FloatingText[]>([]);
+
+  const push = useCallback((text: string, opts?: { crit?: boolean; color?: string }) => {
+    const id = Date.now() + Math.random();
+    setItems((prev) => [...prev, { id, text, ...opts }]);
+    setTimeout(() => setItems((prev) => prev.filter((i) => i.id !== id)), 900);
+  }, []);
+
+  const Layer = useCallback(
+    () => (
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible">
+        <AnimatePresence>
+          {items.map((it) => (
+            <motion.span
+              key={it.id}
+              className="font-pixel absolute font-bold"
+              style={{
+                color: it.color ?? (it.crit ? "#f2c14e" : "#fff"),
+                fontSize: it.crit ? 32 : 22,
+                textShadow: "2px 2px 0 #000",
+              }}
+              initial={{ y: 0, opacity: 0, scale: it.crit ? 0.5 : 0.8 }}
+              animate={{ y: -60, opacity: 1, scale: it.crit ? 1.4 : 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.9, ease: "easeOut" }}
+            >
+              {it.text}
+            </motion.span>
+          ))}
+        </AnimatePresence>
+      </div>
+    ),
+    [items],
+  );
+
+  return { items, push, Layer };
+}
+
+/** 屏幕/元素震动(受击反馈)。key 变化触发一次震动。 */
+export function ShakeBox({ shakeKey, children, intensity = 8 }: { shakeKey: number | string; children: ReactNode; intensity?: number }) {
+  return (
+    <motion.div
+      key={shakeKey}
+      animate={{ x: [0, -intensity, intensity, -intensity * 0.6, intensity * 0.6, 0] }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** 弹入(角色/怪物/奖励登场)。 */
+export function PopIn({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 18, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * 揭雾遮罩 —— revealed=false 时盖一层迷雾;true 时淡出散开(地图区域解锁)。
+ * 包在要被雾遮住的内容外层。
+ */
+export function FogReveal({ revealed, children, className }: { revealed: boolean; children: ReactNode; className?: string }) {
+  return (
+    <div className={`relative${className ? ` ${className}` : ""}`}>
+      {children}
+      <AnimatePresence>
+        {!revealed && (
+          <motion.div
+            className="pixelated pointer-events-none absolute inset-0"
+            style={{ background: "#202430", imageRendering: "pixelated" }}
+            initial={{ opacity: 0.92 }}
+            animate={{ opacity: 0.92 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+            transition={{ duration: 0.6 }}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

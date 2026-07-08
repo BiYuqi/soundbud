@@ -12,30 +12,36 @@
 ## 子任务
 
 ### G1.1 素材接入
-- [ ] 选定并下载**一个** Kenney 素材家族(建议 16px:Tiny Town + Tiny Dungeon + Roguelike Characters + UI Pack + Particle Pack)
-- [ ] 素材放入 `client/src/assets/pixel/`(或 `assets/`),Vite 本地打包,**不走 CDN**
-- [ ] 记录素材来源/许可(CC0)到 `assets/CREDITS.md`
+- [x] 选定并下载 Kenney 素材家族(16px:**Tiny Dungeon**=地块/角色/怪/道具 + **UI Pack RPG**;户外/据点 Tiny Town 留 G7)
+- [x] 素材放入 `client/src/assets/pixel/{tinydungeon,ui}/`,Vite 本地打包,**不走 CDN**
+- [x] 记录素材来源/许可(CC0)到 `assets/CREDITS.md`
 
 ### G1.2 渲染组件
-- [ ] `<Sprite>` — 渲染单个精灵(支持 sprite-sheet `background-position` 或独立 img)
-- [ ] `<TileGrid>` — 网格地图渲染(接受 tile 二维数组,给 G3 地图 / G7 据点复用)
-- [ ] 全局 `image-rendering: pixelated`;基准网格常量(16/32px,支持整数倍缩放)
+- [x] `<Sprite>` — 渲染单个精灵(sprite-sheet `background-position`,按 col/row/index)
+- [x] `<TileGrid>` — 网格地图渲染(tile 二维数组 + onCellClick + renderOverlay,给 G3/G7 复用)
+- [x] 全局 `image-rendering: pixelated`(`.pixelated`);基准 `TILE=16` + 整数倍 `scale`
 
 ### G1.3 UI 皮肤(像素化设计系统)
-- [ ] `<PixelPanel>` / `<PixelButton>` / `<PixelBar>`(血条/经验条)—— 用 Kenney UI Pack 9-slice
-- [ ] 色板(探险大地色 + 点缀色)写入 Tailwind config;像素标题字体接入(免费像素字体,正文仍系统字体保可读)
-- [ ] 保持儿童友好:大触控区(≥44px)、少文字
+- [x] `<PixelPanel>` / `<PixelButton>` / `<PixelBar>`(hp/xp/crystal)—— CSS 像素描边(`.pixel-border`)+ framer-motion 平滑填充
+- [x] 冒险大地色板写入 `@theme`(land/stone/hp/xp/crystal/gold/fog);`--font-family-pixel` + `.font-pixel`(webfont 文件待补,先回退栈)
+- [x] 保持儿童友好:大触控区(≥44px)、少文字
 
 ### G1.4 动效基建
-- [ ] 接入 **Framer Motion**
-- [ ] 建立通用动效:飘字(伤害/暴击)、屏幕震动、pop-in、揭雾遮罩 —— 抽成可复用 hook/组件供 G5/G6 用
+- [x] 接入 **Framer Motion**
+- [x] 通用动效抽成复用件供 G5/G6:`useFloatingText`(飘字/暴击)、`ShakeBox`(震动)、`PopIn`、`FogReveal`(揭雾)
 
 ## 产出
-- [ ] 素材本地化 + CREDITS
-- [ ] Sprite / TileGrid / Pixel UI 组件 + Storybook 式预览页(可选)
-- [ ] Tailwind 主题(色板/字体)
-- [ ] Framer Motion 动效工具
-- [ ] typecheck 通过
+- [x] 素材本地化 + CREDITS
+- [x] Sprite / TileGrid / Pixel UI 组件 + `/pixel-preview` 预览页(兼作 132 tile 索引参照表)
+- [x] Tailwind 主题(色板/字体)
+- [x] Framer Motion 动效工具
+- [x] typecheck + build 通过
+
+## 遗留 / 交接给后续任务
+- 像素中文/英文 **webfont 文件**未内嵌(需下载字体,归 G12 打磨或单独小任务);现用回退栈。
+- `tiles.ts` 命名 tile 仅临时;精确索引见 `/pixel-preview` 参照表,G3/G4/G5 按图回填。
+- 修了一处**无关的**既有编译错误(`practice.tsx` 未用的 `attempts` 解构)以让 build 通过。
+- Tiny Town(户外/据点素材)留到 G7 再补,保持同一 16px 家族。
 
 ## 备注
 - 只做底座,不做具体业务页面(那是 G3+)。

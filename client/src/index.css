@@ -31,6 +31,34 @@
   --color-fun-purple: #a78bfa;
   --color-fun-sky: #38bdf8;
 
+  /* ── 冒险大地色板 (发音勇者 · 像素 RPG) ── */
+  /* 大地 / 地块底色 */
+  --color-land-50: #faf3e4;
+  --color-land-100: #ecdcb8;
+  --color-land-200: #d8b98a;
+  --color-land-300: #c89b63;
+  --color-land-400: #a9743f;
+  --color-land-500: #8a5a30;
+  --color-land-600: #6b4423;
+  --color-land-700: #4a2f18;
+  /* 石墙 / 面板 */
+  --color-stone-100: #d7d9dd;
+  --color-stone-200: #aab0ba;
+  --color-stone-300: #7f8794;
+  --color-stone-400: #5b6472;
+  --color-stone-500: #3d4451;
+  --color-stone-600: #292d38;
+  /* 冒险点缀 */
+  --color-hp: #e5484d;       /* 血条红 */
+  --color-hp-dark: #a01e22;
+  --color-xp: #34b3f1;       /* 经验蓝 */
+  --color-crystal: #35c9a3;  /* 材料/水晶(货币) */
+  --color-gold: #f2c14e;     /* 金/暴击 */
+  --color-fog: #202430;      /* 揭雾遮罩 */
+
+  /* 像素标题字体(webfont 文件为后续任务;先给回退栈) */
+  --font-family-pixel: "Silkscreen", "Press Start 2P", ui-monospace, "Courier New", monospace;
+
   /* Large, readable font sizes for children */
   --font-size-xs: 0.875rem;
   --font-size-sm: 1rem;
@@ -131,6 +159,27 @@ body {
 @keyframes confetti-flash {
   0% { opacity: 1; }
   100% { opacity: 0; }
+}
+
+/* ── Pixel-art rendering (crisp upscaling for sprites) ── */
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel {
+  font-family: var(--font-family-pixel);
+  letter-spacing: 0.02em;
+}
+
+/* 像素描边阴影 (给像素 UI 面板/按钮用,替代 canvas 手绘边框) */
+.pixel-border {
+  box-shadow:
+    0 -4px 0 0 var(--pb, #292d38),
+    0 4px 0 0 var(--pb, #292d38),
+    -4px 0 0 0 var(--pb, #292d38),
+    4px 0 0 0 var(--pb, #292d38);
 }
 
 /* ── Safe areas for mobile browsers ── */

@@ -20,6 +20,9 @@ const CollectionPage = lazy(() => import("./routes/collection").then((m) => ({ d
 const StorePage = lazy(() => import("./routes/store").then((m) => ({ default: m.StorePage })));
 const AchievementsPage = lazy(() => import("./routes/achievements").then((m) => ({ default: m.AchievementsPage })));
 
+// Dev/preview — G1 像素底座自查页 + tile 索引参照
+const PixelPreviewPage = lazy(() => import("./routes/pixel-preview").then((m) => ({ default: m.PixelPreviewPage })));
+
 // Catch-all — eager (small, always needed)
 import { NotFoundPage } from "./routes/not-found";
 
@@ -45,6 +48,9 @@ function AppRoutes() {
       {/* Auth pages — full screen, no Layout */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+
+      {/* G1 像素底座预览(dev,无需登录) */}
+      <Route path="/pixel-preview" element={<Suspense fallback={<PageLoader />}><PixelPreviewPage /></Suspense>} />
 
       {/* Protected pages — wrapped in Layout + Suspense */}
       <Route
