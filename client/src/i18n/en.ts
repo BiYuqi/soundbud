@@ -61,13 +61,30 @@ const en: Translations = {
   "lang.switch": "中文",
   "lang.label": "Language",
 
-  // Learning Map
-  "learn.title": "Learning Map",
-  "learn.subtitle": "Explore all 44 English phonemes! Tap a card to start learning.",
+  // Dashboard (reused label)
   "learn.progress": "📊 Learning Progress",
-  "learn.noPhonemes": "No phonemes found",
-  "learn.tryDifferent": "Try selecting a different category",
-  "learn.all": "All",
+
+  // Continent Map (G3)
+  "map.title": "Continent Map",
+  "map.subtitle": "Clear the fog, find the shrines, become a Phonics Hero!",
+  "map.materials": "Materials",
+  "map.conquered": "Conquered",
+  "map.loading": "Drawing the continent…",
+  "map.empty": "No shrines in this region yet",
+  "map.lockedPrefix": "🔒 Conquer ",
+  "map.lockedSuffix": " more to unlock",
+  "map.enter": "Enter Shrine",
+  "map.mastery": "Mastery",
+  "map.regionLocked": "Region locked",
+
+  // Continent regions
+  "region.vowel_plains": "Vowel Plains",
+  "region.diphthong_valley": "Diphthong Valley",
+  "region.plosive_volcano": "Plosive Volcano",
+  "region.fricative_desert": "Fricative Desert",
+  "region.affricate_canyon": "Affricate Canyon",
+  "region.nasal_swamp": "Nasal Swamp",
+  "region.approximant_forest": "Approximant Forest",
 
   // Phoneme status
   "status.completed": "Mastered",

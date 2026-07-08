@@ -11,7 +11,7 @@ import { RegisterPage } from "./routes/register";
 
 // Protected pages — lazy loaded
 const DashboardPage = lazy(() => import("./routes/dashboard").then((m) => ({ default: m.DashboardPage })));
-const LearningMapPage = lazy(() => import("./routes/learning-map").then((m) => ({ default: m.LearningMapPage })));
+const ContinentMapPage = lazy(() => import("./routes/continent-map").then((m) => ({ default: m.ContinentMapPage })));
 const PhonemeDetailPage = lazy(() => import("./routes/phoneme-detail").then((m) => ({ default: m.PhonemeDetailPage })));
 const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ default: m.WordDetailPage })));
 const PracticePage = lazy(() => import("./routes/practice").then((m) => ({ default: m.PracticePage })));
@@ -67,7 +67,7 @@ function AppRoutes() {
             不套,直接在 Layout 全屏区铺满。 */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<PageContainer><DashboardPage /></PageContainer>} />
-        <Route path="/learn" element={<PageContainer><LearningMapPage /></PageContainer>} />
+        <Route path="/learn" element={<ContinentMapPage />} />
         <Route path="/learn/phoneme/:id" element={<PageContainer><PhonemeDetailPage /></PageContainer>} />
         <Route path="/learn/word/:id" element={<PageContainer><WordDetailPage /></PageContainer>} />
         <Route path="/practice" element={<PageContainer><PracticePage /></PageContainer>} />

@@ -59,13 +59,30 @@ const zh = {
   "lang.switch": "EN",
   "lang.label": "语言",
 
-  // Learning Map
-  "learn.title": "学习地图",
-  "learn.subtitle": "探索全部 44 个英语音标！点击卡片开始学习。",
+  // Dashboard (reused label)
   "learn.progress": "📊 学习进度",
-  "learn.noPhonemes": "没有找到音标",
-  "learn.tryDifferent": "试试选择其他分类",
-  "learn.all": "全部",
+
+  // Continent Map (G3)
+  "map.title": "发音大陆",
+  "map.subtitle": "揭开迷雾，找到神庙，成为发音勇者！",
+  "map.materials": "材料",
+  "map.conquered": "已攻克",
+  "map.loading": "正在绘制大陆…",
+  "map.empty": "这个区域还没有神庙",
+  "map.lockedPrefix": "🔒 还需攻克 ",
+  "map.lockedSuffix": " 个音标解锁",
+  "map.enter": "进入神庙",
+  "map.mastery": "掌握度",
+  "map.regionLocked": "区域未解锁",
+
+  // Continent regions
+  "region.vowel_plains": "元音草原",
+  "region.diphthong_valley": "双元音山谷",
+  "region.plosive_volcano": "爆破火山",
+  "region.fricative_desert": "摩擦沙漠",
+  "region.affricate_canyon": "塞擦峡谷",
+  "region.nasal_swamp": "鼻音沼泽",
+  "region.approximant_forest": "半元音森林",
 
   // Phoneme status
   "status.completed": "已掌握",

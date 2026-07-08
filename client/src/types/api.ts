@@ -35,6 +35,7 @@ export interface PhonemeListItem {
   symbol: string;
   type: string;
   subtype: string;
+  region: string;
   description: string;
   difficulty: number;
   audioUrl: string | null;
@@ -266,6 +267,14 @@ export interface ConqueredMonster {
   battleCount: number;
 }
 
+/** 大陆区域解锁状态（区域名/图标由前端 i18n 决定，见 regions.ts 常量镜像）。 */
+export interface RegionState {
+  key: string;
+  order: number;
+  unlockAtConquered: number;
+  unlocked: boolean;
+}
+
 /** GET /api/forest — 据点/勇者状态 */
 export interface ForestResponse {
   hero: HeroState;
@@ -273,6 +282,7 @@ export interface ForestResponse {
   conqueredCount: number;
   totalMonsters: number;
   monsters: ConqueredMonster[];
+  regions: RegionState[];
 }
 
 // =====================

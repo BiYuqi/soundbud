@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { authHook } from "../middleware/auth.js";
 import prisma from "../db.js";
 import { heroLevelInfo, heroMaxHp, unlockedSkills } from "../services/game/hero.js";
+import { REGIONS } from "../services/game/regions.js";
 
 /**
  * GET /api/forest — 据点/勇者状态（原「森林」语义 remap）。
@@ -71,6 +72,12 @@ export default async function forestRoutes(fastify: FastifyInstance): Promise<vo
       conqueredCount: monsters.length,
       totalMonsters: 48,
       monsters,
+      regions: REGIONS.map((r) => ({
+        key: r.key,
+        order: r.order,
+        unlockAtConquered: r.unlockAtConquered,
+        unlocked: monsters.length >= r.unlockAtConquered,
+      })),
     });
   });
 }
