@@ -12,11 +12,11 @@ export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
 
   const navItems = [
-    { to: "/dashboard", icon: "🏠", label: t("nav.forest") },
-    { to: "/learn", icon: "🌳", label: t("nav.explore") },
-    { to: "/practice", icon: "🎮", label: t("nav.challenge") },
-    { to: "/collection", icon: "🎒", label: t("nav.collection") },
-    { to: "/store", icon: "🏪", label: t("nav.store") },
+    { to: "/dashboard", icon: "🏰", label: t("nav.forest") },
+    { to: "/learn", icon: "🗺️", label: t("nav.explore") },
+    { to: "/practice", icon: "⚔️", label: t("nav.challenge") },
+    { to: "/collection", icon: "📖", label: t("nav.collection") },
+    { to: "/store", icon: "🔨", label: t("nav.store") },
   ];
 
   return (

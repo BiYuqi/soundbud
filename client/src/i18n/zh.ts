@@ -6,11 +6,11 @@ const zh = {
   "nav.profile": "我的",
   "nav.review": "复习",
   "nav.logout": "退出登录",
-  "nav.forest": "森林",
-  "nav.explore": "探索",
-  "nav.challenge": "挑战",
+  "nav.forest": "据点",
+  "nav.explore": "探险",
+  "nav.challenge": "训练场",
   "nav.collection": "图鉴",
-  "nav.store": "商店",
+  "nav.store": "工坊",
 
   // Auth - shared
   "auth.nickname": "昵称",

@@ -19,7 +19,7 @@ export function StorePage() {
           to="/practice"
           className="mt-4 inline-flex items-center gap-2 bg-primary-500 text-white px-6 py-3 rounded-xl text-lg font-semibold hover:bg-primary-600 transition-colors"
         >
-          🎮 {t("nav.challenge")}
+          ⚔️ {t("nav.challenge")}
         </Link>
       </div>
     </div>

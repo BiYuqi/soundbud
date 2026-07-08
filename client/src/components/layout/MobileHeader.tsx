@@ -58,7 +58,7 @@ export function MobileHeader() {
               className="px-2 py-1.5 rounded-lg text-lg text-gray-500 hover:bg-gray-50 transition-colors cursor-pointer"
               title={t("nav.store")}
             >
-              🏪
+              🔨
             </button>
 
             {/* Menu button */}

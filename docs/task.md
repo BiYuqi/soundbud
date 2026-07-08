@@ -24,7 +24,8 @@
 | # | 任务 | 一句话 | 类型 | 状态 | 依赖 |
 |---|------|--------|------|------|------|
 | G1 | [g1-pixel-art-foundation](./tasks/g1-pixel-art-foundation.md) | 像素美术底座:CC0 素材接入 + tile/精灵渲染 + UI 皮肤 + 动效基建 | 前端 | ✅ | — |
-| G2 | [g2-data-remap](./tasks/g2-data-remap.md) | 数据层:发音怪 seed 重写 + 语义 remap + UserBuild + 勇者成长常量 + API | 后端 | ⬜ | 现有 schema |
+| G2 | [g2-data-remap](./tasks/g2-data-remap.md) | 数据层:发音怪 seed 重写 + 语义 remap + UserBuild + 勇者成长常量 + API | 后端 | ✅ | 现有 schema |
+| GS | [gs-shell-remap](./tasks/gs-shell-remap.md) | 外壳收尾:导航 IA 改名 + 布局全屏(PageContainer 按页自决宽度) | 前端 | ✅ | G1 |
 | G3 | [g3-continent-map](./tasks/g3-continent-map.md) | 大陆地图:区域揭雾 + 神庙节点(tile 渲染) | 前端 | ⬜ | G1,G2 |
 | G4 | [g4-shrine-learning](./tasks/g4-shrine-learning.md) | 神庙学习页:听音→口型→规则→单词(详情页冒险皮肤化) | 前端 | ⬜ | G1,G3 |
 | G5 | [g5-battle-system](./tasks/g5-battle-system.md) | ★战斗系统:练习引擎→回合制战斗(HP/连击/暴击/Boss/胜负/掉落) | 前端 | ⬜ | G1,G4 |
@@ -39,7 +40,7 @@
 > † G7–G12(M2/M3)详情文档待 M1 定稿后编写,避免后期方案变动返工。G1–G6(M1)已就绪。
 
 ```
-底座        █████░░░░░  G1✅ G2
+底座        ██████████  G1✅ G2✅
 核心闭环    ░░░░░░░░░░  G3 G4 G5 G6   ← MVP 首刀
 据点建造    ░░░░░░░░░░  G7 G8
 激励+打磨   ░░░░░░░░░░  G9 G10 G11 G12

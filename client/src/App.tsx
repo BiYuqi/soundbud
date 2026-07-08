@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { I18nProvider } from "./i18n/I18nContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Layout } from "./components/layout/Layout";
+import { PageContainer } from "./components/layout/PageContainer";
 
 // Auth pages — eager (entry points)
 import { LoginPage } from "./routes/login";
@@ -62,17 +63,19 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       >
+        {/* 内容页套 PageContainer(居中列)。G3 起的游戏页(大陆地图/战斗/据点)
+            不套,直接在 Layout 全屏区铺满。 */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/learn" element={<LearningMapPage />} />
-        <Route path="/learn/phoneme/:id" element={<PhonemeDetailPage />} />
-        <Route path="/learn/word/:id" element={<WordDetailPage />} />
-        <Route path="/practice" element={<PracticePage />} />
-        <Route path="/review" element={<ReviewPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/collection" element={<CollectionPage />} />
-        <Route path="/store" element={<StorePage />} />
-        <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/dashboard" element={<PageContainer><DashboardPage /></PageContainer>} />
+        <Route path="/learn" element={<PageContainer><LearningMapPage /></PageContainer>} />
+        <Route path="/learn/phoneme/:id" element={<PageContainer><PhonemeDetailPage /></PageContainer>} />
+        <Route path="/learn/word/:id" element={<PageContainer><WordDetailPage /></PageContainer>} />
+        <Route path="/practice" element={<PageContainer><PracticePage /></PageContainer>} />
+        <Route path="/review" element={<PageContainer><ReviewPage /></PageContainer>} />
+        <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
+        <Route path="/collection" element={<PageContainer><CollectionPage /></PageContainer>} />
+        <Route path="/store" element={<PageContainer><StorePage /></PageContainer>} />
+        <Route path="/achievements" element={<PageContainer><AchievementsPage /></PageContainer>} />
       </Route>
 
       {/* Catch-all */}

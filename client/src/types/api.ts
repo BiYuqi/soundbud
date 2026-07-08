@@ -233,33 +233,80 @@ export interface StatsResponse {
 }
 
 // =====================
-// Game / Forest
+// Game / 勇者 · 据点 (原 Forest，语义 remap)
 // =====================
-export interface ForestStage {
+export interface HeroSkillState {
+  key: string;
   name: string;
-  visual: string;
+  effect: string;
+  description: string;
 }
 
-export interface ForestSprite {
+export interface HeroState {
+  level: number;
+  xp: number;
+  xpIntoLevel: number;
+  xpToNextLevel: number | null;
+  maxHp: number;
+  skills: HeroSkillState[];
+}
+
+/** 已攻克的发音怪 */
+export interface ConqueredMonster {
   phonemeId: number;
   symbol: string;
   type: string;
   spriteName: string | null;
   spriteEmoji: string | null;
   spriteIntro: string | null;
+  monsterSprite: string | null;
   region: string;
-  spriteLevel: number;
-  fedCount: number;
+  mastery: number;
+  masteryLevel: number;
+  battleCount: number;
 }
 
+/** GET /api/forest — 据点/勇者状态 */
 export interface ForestResponse {
-  forestLevel: number;
-  forestXP: number;
+  hero: HeroState;
+  materials: number;
+  conqueredCount: number;
+  totalMonsters: number;
+  monsters: ConqueredMonster[];
+}
+
+// =====================
+// Battle — POST /api/battle/result
+// =====================
+export interface BattleResultRequest {
+  phonemeId: number;
+  won: boolean;
+  correctCount: number;
+  totalQuestions: number;
+  maxCombo?: number;
+}
+
+export interface BattleResultResponse {
+  won: boolean;
+  score: number;
+  firstConquer: boolean;
+  isReplay: boolean;
+  rewardCapped: boolean;
+  mastery: number;
+  masteryLevel: number;
+  battleCount: number;
+  materialsEarned: number;
+  xpEarned: number;
   starEnergy: number;
-  currentStage: ForestStage;
-  collectedCount: number;
-  totalPhonemes: number;
-  sprites: ForestSprite[];
+  hero: {
+    level: number;
+    leveledUp: boolean;
+    maxHp: number;
+    xp: number;
+    xpIntoLevel: number;
+    xpToNextLevel: number | null;
+  };
+  newAchievements: Array<{ key: string; name: string; reward: number }>;
 }
 
 // =====================
@@ -303,7 +350,7 @@ export interface StoreItemData {
   id: number;
   key: string;
   name: string;
-  type: "decoration" | "chest" | "game_ticket";
+  type: "decoration" | "chest" | "game_ticket" | "blueprint" | "skill";
   price: number;
   forestLevel: number;
   canBuy: boolean;
@@ -331,15 +378,6 @@ export interface ChestOpenResponse {
 }
 
 // =====================
-// Feed
-// =====================
-export interface FeedResponse {
-  success: boolean;
-  message: string;
-  newBalance: number;
-}
-
-// =====================
 // Enhanced Progress
 // =====================
 export interface EnergyResult {
@@ -351,8 +389,8 @@ export interface UserPhonemeState {
   learnCount: number;
   mastery: number;
   isCollected: boolean;
-  spriteLevel: number;
-  fedCount: number;
+  masteryLevel: number;
+  battleCount: number;
 }
 
 export interface EnhancedProgressResponse {

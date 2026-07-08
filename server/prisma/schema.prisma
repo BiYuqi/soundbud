@@ -31,6 +31,7 @@ model User {
   dailyActivities DailyActivity[]
   dailyQuests    DailyQuest[]
   achievements   Achievement[]
+  builds         UserBuild[]
 }
 
 // =====================
@@ -46,11 +47,12 @@ model Phoneme {
   sortOrder   Int     @default(0)
   tips        String?
 
-  // 精灵系统
-  spriteName  String?
-  spriteEmoji String?
-  spriteIntro String?
-  region      String  @default("vowel")
+  // 发音怪系统（原「精灵」字段语义 remap）
+  spriteName    String? // 发音怪名字
+  spriteEmoji   String? // 发音怪形象（emoji 占位）
+  spriteIntro   String? // 发音怪介绍
+  region        String  @default("vowel_plains") // 大陆区域归属（见 services/game/regions.ts）
+  monsterSprite String? // 像素怪物素材 key（引用 G1 素材，预留替换，如 "td:96"）
 
   audio         PhonemeAudio[]
   mouthShapes   MouthShape[]
@@ -152,19 +154,35 @@ model PracticeRecord {
 // UserPhoneme — 用户对每个音标的精灵收集与养成
 // =====================
 model UserPhoneme {
-  id          Int     @id @default(autoincrement())
-  userId      Int
-  phonemeId   Int
-  learnCount  Int     @default(0)
-  mastery     Int     @default(0)
-  isCollected Boolean @default(false)
-  fedCount    Int     @default(0)
-  spriteLevel Int     @default(1)
+  id           Int     @id @default(autoincrement())
+  userId       Int
+  phonemeId    Int
+  learnCount   Int     @default(0)
+  mastery      Int     @default(0) // 掌握度 0-100
+  isCollected  Boolean @default(false) // 已攻克
+  battleCount  Int     @default(0) @map("fedCount") // 战斗/再战次数（复用旧列，避免数据迁移）
+  masteryLevel Int     @default(1) @map("spriteLevel") // 精通等级（复习强化）
 
-  user        User    @relation(fields: [userId], references: [id])
-  phoneme     Phoneme @relation(fields: [phonemeId], references: [id])
+  user         User    @relation(fields: [userId], references: [id])
+  phoneme      Phoneme @relation(fields: [phonemeId], references: [id])
 
   @@unique([userId, phonemeId])
+}
+
+// =====================
+// UserBuild — 据点上已放置的建筑（G7 据点建造）
+// =====================
+model UserBuild {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  blueprintKey String
+  gridX        Int
+  gridY        Int
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, gridX, gridY])
 }
 
 // =====================

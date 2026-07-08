@@ -1,26 +1,26 @@
 import type { FastifyInstance } from "fastify";
 import { authHook } from "../middleware/auth.js";
 import prisma from "../db.js";
-import { getForestStage } from "../services/game/constants.js";
+import { heroLevelInfo, heroMaxHp, unlockedSkills } from "../services/game/hero.js";
 
+/**
+ * GET /api/forest — 据点/勇者状态（原「森林」语义 remap）。
+ * 返回勇者等级/经验/HP、材料余额、已攻克发音怪列表。
+ * （据点建造预览 UserBuild 属 G7，此处暂不返回。）
+ */
 export default async function forestRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("preHandler", authHook);
 
-  // GET /api/forest — 森林状态
   fastify.get("/", async (request, reply) => {
     const userId = request.userId;
     const user = await prisma.user.findUniqueOrThrow({
       where: { id: userId },
-      select: {
-        forestLevel: true,
-        forestXP: true,
-        starEnergy: true,
-      },
+      select: { forestLevel: true, forestXP: true, starEnergy: true },
     });
 
-    const stage = getForestStage(user.forestLevel);
+    const info = heroLevelInfo(user.forestXP);
 
-    // 已收集的精灵
+    // 已攻克的发音怪
     const userPhonemes = await prisma.userPhoneme.findMany({
       where: { userId, isCollected: true },
       include: {
@@ -32,35 +32,45 @@ export default async function forestRoutes(fastify: FastifyInstance): Promise<vo
             spriteName: true,
             spriteEmoji: true,
             spriteIntro: true,
+            monsterSprite: true,
             region: true,
           },
         },
       },
     });
 
-    const sprites = userPhonemes.map((up) => ({
+    const monsters = userPhonemes.map((up) => ({
       phonemeId: up.phoneme.id,
       symbol: up.phoneme.symbol,
       type: up.phoneme.type,
       spriteName: up.phoneme.spriteName,
       spriteEmoji: up.phoneme.spriteEmoji,
       spriteIntro: up.phoneme.spriteIntro,
+      monsterSprite: up.phoneme.monsterSprite,
       region: up.phoneme.region,
-      spriteLevel: up.spriteLevel,
-      fedCount: up.fedCount,
+      mastery: up.mastery,
+      masteryLevel: up.masteryLevel,
+      battleCount: up.battleCount,
     }));
 
     return reply.send({
-      forestLevel: user.forestLevel,
-      forestXP: user.forestXP,
-      starEnergy: user.starEnergy,
-      currentStage: {
-        name: stage.name,
-        visual: stage.visual,
+      hero: {
+        level: info.level,
+        xp: user.forestXP,
+        xpIntoLevel: info.xpIntoLevel,
+        xpToNextLevel: info.xpToNextLevel,
+        maxHp: heroMaxHp(info.level),
+        skills: unlockedSkills(info.level).map((s) => ({
+          key: s.key,
+          name: s.name,
+          effect: s.effect,
+          description: s.description,
+        })),
       },
-      collectedCount: sprites.length,
-      totalPhonemes: 48,
-      sprites,
+      materials: user.starEnergy,
+      conqueredCount: monsters.length,
+      totalMonsters: 48,
+      monsters,
     });
   });
 }

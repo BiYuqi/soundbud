@@ -1,10 +1,9 @@
 import prisma from "../../db.js";
 import {
   ENERGY_REWARDS,
-  ENERGY_COSTS,
   DAILY_LIMITS,
-  computeForestLevel,
 } from "./constants.js";
+import { computeHeroLevel } from "./hero.js";
 
 function todayDate(): string {
   return new Date().toISOString().slice(0, 10);
@@ -47,7 +46,7 @@ async function grantEnergy(
   const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
   const newStar = user.starEnergy + amount;
   const newXP = user.forestXP + amount;
-  const newLevel = computeForestLevel(newXP);
+  const newLevel = computeHeroLevel(newXP);
   const leveledUp = newLevel > user.forestLevel;
 
   await prisma.user.update({
@@ -162,51 +161,6 @@ export async function allQuestsCompletedReward(userId: number): Promise<EarnResu
 // =====================
 // Energy spending
 // =====================
-
-/** 喂精灵 — 消费星星 */
-export async function feedSprite(userId: number, phonemeId: number): Promise<{
-  success: boolean;
-  message: string;
-  newBalance: number;
-} | null> {
-  const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
-
-  if (user.starEnergy < ENERGY_COSTS.FEED_SPRITE) {
-    return { success: false, message: "星星能量不足！", newBalance: user.starEnergy };
-  }
-
-  const userPhoneme = await prisma.userPhoneme.findUnique({
-    where: { userId_phonemeId: { userId, phonemeId } },
-  });
-  if (!userPhoneme) {
-    return { success: false, message: "还没有发现这个精灵哦", newBalance: user.starEnergy };
-  }
-  if (userPhoneme.spriteLevel >= 3) {
-    return { success: false, message: "精灵已经满级啦！", newBalance: user.starEnergy };
-  }
-
-  const newBalance = user.starEnergy - ENERGY_COSTS.FEED_SPRITE;
-
-  await prisma.$transaction([
-    prisma.user.update({
-      where: { id: userId },
-      data: { starEnergy: newBalance },
-    }),
-    prisma.userPhoneme.update({
-      where: { id: userPhoneme.id },
-      data: {
-        fedCount: { increment: 1 },
-        spriteLevel: { increment: 1 },
-      },
-    }),
-  ]);
-
-  return {
-    success: true,
-    message: `精灵升级到 Lv.${userPhoneme.spriteLevel + 1}！`,
-    newBalance,
-  };
-}
 
 /** 购买商店物品 */
 export async function buyItem(

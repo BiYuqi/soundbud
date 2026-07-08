@@ -8,11 +8,11 @@ const en: Translations = {
   "nav.profile": "Profile",
   "nav.review": "Review",
   "nav.logout": "Logout",
-  "nav.forest": "Forest",
-  "nav.explore": "Explore",
-  "nav.challenge": "Challenge",
-  "nav.collection": "Collection",
-  "nav.store": "Store",
+  "nav.forest": "Base",
+  "nav.explore": "Adventure",
+  "nav.challenge": "Training",
+  "nav.collection": "Codex",
+  "nav.store": "Workshop",
 
   // Auth - shared
   "auth.nickname": "Nickname",

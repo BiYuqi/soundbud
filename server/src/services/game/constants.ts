@@ -105,6 +105,6 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { key: "streak_7", name: "🔥 一周勇士", condition: "连续 7 天学习", reward: 60, hidden: false },
   { key: "streak_30", name: "👑 月度传说", condition: "连续 30 天学习", reward: 200, hidden: false },
   { key: "perfect_5", name: "💯 完美主义", condition: "5 次满分练习", reward: 80, hidden: false },
-  { key: "feed_20", name: "🍖 精灵饲养员", condition: "喂食精灵 20 次", reward: 100, hidden: true },
+  { key: "battle_20", name: "⚔️ 百战勇者", condition: "再战强化 20 次", reward: 100, hidden: true },
   { key: "night_owl", name: "🦉 夜猫子", condition: "晚上 9 点后学习", reward: 50, hidden: true },
 ];

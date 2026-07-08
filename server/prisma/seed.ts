@@ -1,5 +1,6 @@
 import { PrismaClient } from "../src/generated/prisma/client.js";
 import { PrismaLibSql } from "@prisma/adapter-libsql";
+import { regionForSubtype } from "../src/services/game/regions.js";
 import "dotenv/config";
 
 const prisma = new PrismaClient({
@@ -1169,7 +1170,84 @@ const storeItems: StoreItemSeed[] = [
   // 游戏券 (2种)
   { key: "ticket_monster", name: "🎫 音标打怪兽券", type: "game_ticket", price: 30, forestLevel: 5 },
   { key: "ticket_detective", name: "🔍 口型侦探券", type: "game_ticket", price: 30, forestLevel: 8 },
+  // 建造蓝图 (G7 据点建造) —— forestLevel 语义为「勇者等级」解锁门槛
+  { key: "blueprint_torch", name: "🔥 火把蓝图", type: "blueprint", price: 15, forestLevel: 1 },
+  { key: "blueprint_wall", name: "🧱 城墙蓝图", type: "blueprint", price: 30, forestLevel: 1 },
+  { key: "blueprint_farm", name: "🌾 农田蓝图", type: "blueprint", price: 40, forestLevel: 2 },
+  { key: "blueprint_house", name: "🏠 木屋蓝图", type: "blueprint", price: 60, forestLevel: 3 },
+  { key: "blueprint_flag", name: "🚩 旗帜蓝图", type: "blueprint", price: 25, forestLevel: 3 },
+  { key: "blueprint_tower", name: "🗼 瞭望塔蓝图", type: "blueprint", price: 90, forestLevel: 5 },
+  // 技能强化 (skill) —— 材料购买解锁战斗加成（与等级解锁并行）
+  { key: "skill_combo", name: "⚡ 连击强化", type: "skill", price: 80, forestLevel: 2 },
+  { key: "skill_heal", name: "💗 战斗回血", type: "skill", price: 100, forestLevel: 3 },
+  { key: "skill_shield", name: "🛡️ 护盾术", type: "skill", price: 120, forestLevel: 5 },
 ];
+
+// =====================================================================
+// 发音怪文案（G2.1）—— 覆盖 phoneme 内联 sprite，把「精灵」remap 为「发音怪」。
+// 按音标符号索引；名字为冒险/怪物风，介绍保留发音口型教学线索。
+// emoji 沿用原占位；像素怪物精灵走 Phoneme.monsterSprite（下方按 sortOrder 生成占位 key）。
+// =====================================================================
+interface MonsterInfo {
+  name: string;
+  intro: string;
+}
+
+const MONSTERS: Record<string, MonsterInfo> = {
+  "/iː/": { name: "长嘶妖", intro: "把嘴角咧到最开，声音拖得又长又尖，像它的尖啸" },
+  "/ɪ/": { name: "短刺怪", intro: "嘴巴放松半张，声音短短一戳就收，像它的小尖刺" },
+  "/e/": { name: "半张兽", intro: "嘴巴不大不小张开，一声脆响正好卡住你" },
+  "/æ/": { name: "巨口魔", intro: "把嘴张到最大，一声大吼震得地面发抖" },
+  "/ʌ/": { name: "火花精", intro: "嘴巴中央轻轻一顿，短促迸出像火花" },
+  "/ɑː/": { name: "深喉鲨", intro: "张大嘴巴，从喉咙深处拉出悠长的低吼" },
+  "/ɒ/": { name: "圆瞳怪", intro: "嘴唇圆圆短短一收，瞪着圆眼睛盯住你" },
+  "/ɔː/": { name: "号角妖", intro: "嘴唇撅圆向前突，吹出又圆又长的号角声" },
+  "/ʊ/": { name: "缩尾兽", intro: "嘴唇微圆轻轻一送，短促收回，像缩起的尾巴" },
+  "/uː/": { name: "长笛魔", intro: "嘴唇突出成小圆，长长送气，像幽幽笛声" },
+  "/ɜː/": { name: "卷舌灵", intro: "舌头卷在中央，声音平稳绵长地回荡" },
+  "/ə/": { name: "慵懒魔", intro: "全身放松，最省力地哼出一声轻音" },
+  "/eɪ/": { name: "滑行蛇妖", intro: "嘴巴从开滑到合，一路溜过去" },
+  "/aɪ/": { name: "巨颚虎怪", intro: "嘴巴从大猛地收小，咬合发出双段音" },
+  "/ɔɪ/": { name: "吐泡海妖", intro: "嘴唇从圆变扁，像连着吐出泡泡" },
+  "/əʊ/": { name: "渐圆鹿灵", intro: "嘴巴从张缓缓收圆，优雅地滑过" },
+  "/aʊ/": { name: "腾云龙怪", intro: "嘴巴从大到圆一路收拢，腾云而起" },
+  "/ɪə/": { name: "轻翼妖", intro: "声音从高轻轻滑向低，像振翅掠过" },
+  "/eə/": { name: "双鸣鼠怪", intro: "嘴巴从半开滑回自然，蹦出两段音" },
+  "/ʊə/": { name: "摇摆企魔", intro: "嘴唇从圆滑回自然，一摇一摆" },
+  "/p/": { name: "爆气魔", intro: "双唇紧闭憋住气，猛地爆开一口气流" },
+  "/b/": { name: "震喉熊怪", intro: "和爆气魔一样爆开，但喉咙要嗡嗡震动" },
+  "/t/": { name: "弹舌雀妖", intro: "舌尖在上齿龈轻轻一弹，脆响出击" },
+  "/d/": { name: "重击鹿怪", intro: "和弹舌一样弹舌尖，但喉咙要震动" },
+  "/k/": { name: "咳喉猫妖", intro: "舌根抵住软腭，从喉咙轻轻咳出一击" },
+  "/g/": { name: "咕噜怪", intro: "和咳喉一样，但喉咙要嗡嗡震动" },
+  "/f/": { name: "送风狐妖", intro: "上齿咬住下唇，长长送出一阵气" },
+  "/v/": { name: "振翅蜂魔", intro: "上齿咬下唇，喉咙嗡嗡震动送气" },
+  "/θ/": { name: "咬舌蛇怪", intro: "舌尖轻轻伸到齿缝间，嘶嘶漏气" },
+  "/ð/": { name: "震舌蚊妖", intro: "舌尖伸到齿缝，喉咙一起嗡嗡震动" },
+  "/s/": { name: "丝鸣蛇魔", intro: "舌尖靠近齿龈，丝丝丝地不断漏气" },
+  "/z/": { name: "嗡鸣蜂怪", intro: "和丝鸣一样，但喉咙要嗡嗡震动" },
+  "/ʃ/": { name: "噤声猿妖", intro: "双唇微微撅起，嘘——一声让四周安静" },
+  "/ʒ/": { name: "震声蛙怪", intro: "双唇微撅，喉咙嗡嗡地震动送气" },
+  "/h/": { name: "哈气犬魔", intro: "轻轻哈出一口暖气，像叹息一击" },
+  "/tʃ/": { name: "喷嚏鸟怪", intro: "先堵住气再摩擦放开，像打个喷嚏" },
+  "/dʒ/": { name: "跃击袋兽", intro: "先堵后擦，喉咙一起震动地跳击" },
+  "/m/": { name: "闭唇牛怪", intro: "双唇紧闭，声音从鼻子里嗡嗡冒出" },
+  "/n/": { name: "抵舌马妖", intro: "舌尖抵住齿龈，声音从鼻子哼出" },
+  "/ŋ/": { name: "后鼻龙怪", intro: "舌根抬起堵住口腔，声音从鼻腔轰出" },
+  "/l/": { name: "弹舌蜥怪", intro: "舌尖弹上齿龈，气流从两边溜走" },
+  "/r/": { name: "卷舌狮妖", intro: "舌尖卷起悬空不碰任何地方，低吼一声" },
+  "/j/": { name: "滑翔燕妖", intro: "舌位轻轻一滑，飞速冲向后面的元音" },
+  "/w/": { name: "圆唇鲸怪", intro: "双唇突圆向前一送，像吹出一个泡" },
+  "/dr/": { name: "连鼓兽", intro: "d 和 r 咚咚连读，鼓点般连击" },
+  "/tr/": { name: "敲木懒怪", intro: "t 和 r 快速连读，轻轻叩两下" },
+  "/ts/": { name: "疾冲豹妖", intro: "t 和 s 嗖地连读，一闪而过" },
+  "/dz/": { name: "嗡奏蝉怪", intro: "d 和 z 连读，嗡嗡地震动作响" },
+};
+
+/** 像素怪物素材占位 key（G5 按 /pixel-preview 精确回填）。 */
+function monsterSpriteKey(sortOrder: number): string {
+  return `td:${96 + ((sortOrder - 1) % 36)}`;
+}
 
 async function main() {
   console.log("🌱 Seeding database...");
@@ -1214,10 +1292,11 @@ async function main() {
         difficulty: p.difficulty,
         sortOrder: p.sortOrder,
         tips: p.tips,
-        spriteName: p.sprite.name,
+        spriteName: MONSTERS[p.symbol]?.name ?? p.sprite.name,
         spriteEmoji: p.sprite.emoji,
-        spriteIntro: p.sprite.intro,
-        region: p.type === "vowel" ? "vowel" : "consonant",
+        spriteIntro: MONSTERS[p.symbol]?.intro ?? p.sprite.intro,
+        region: regionForSubtype(p.subtype),
+        monsterSprite: monsterSpriteKey(p.sortOrder),
       },
     });
 

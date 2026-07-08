@@ -14,11 +14,11 @@ export function Layout() {
         {/* Mobile Top Header */}
         <MobileHeader />
 
-        {/* Main Content */}
+        {/* Main Content — 全屏铺满区。宽度由各页自决:
+            内容页在 App.tsx 路由表套 <PageContainer>(居中列),
+            游戏页(地图/战斗/据点)不套、直接铺满。 */}
         <main className="flex-1 overflow-y-auto pb-20 md:pb-0">
-          <div className="max-w-4xl mx-auto px-4 py-6 md:px-8 md:py-8 animate-fade-in">
-            <Outlet />
-          </div>
+          <Outlet />
         </main>
       </div>
 

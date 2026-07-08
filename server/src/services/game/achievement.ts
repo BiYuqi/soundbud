@@ -19,7 +19,7 @@ export async function checkAchievements(userId: number): Promise<{
     where: { userId, score: 100 },
   });
   const perfectCount = practiceRecords.length;
-  const totalFed = userPhonemes.reduce((sum, up) => sum + up.fedCount, 0);
+  const totalBattles = userPhonemes.reduce((sum, up) => sum + up.battleCount, 0);
 
   const vowelCollected = userPhonemes.filter((up) => up.phoneme.type === "vowel").length;
   const consonantCollected = userPhonemes.filter((up) => up.phoneme.type === "consonant").length;
@@ -62,8 +62,8 @@ export async function checkAchievements(userId: number): Promise<{
       case "perfect_5":
         conditionMet = perfectCount >= 5;
         break;
-      case "feed_20":
-        conditionMet = totalFed >= 20;
+      case "battle_20":
+        conditionMet = totalBattles >= 20;
         break;
       case "night_owl":
         conditionMet = hour >= 21 || hour < 5;
