@@ -23,6 +23,8 @@ const AchievementsPage = lazy(() => import("./routes/achievements").then((m) => 
 
 // Dev/preview — G1 像素底座自查页 + tile 索引参照
 const PixelPreviewPage = lazy(() => import("./routes/pixel-preview").then((m) => ({ default: m.PixelPreviewPage })));
+// Dev/preview — 大陆地图视觉样张(Tiny Swords 手工构图)
+const MapSamplePage = lazy(() => import("./routes/map-sample").then((m) => ({ default: m.MapSamplePage })));
 
 // Catch-all — eager (small, always needed)
 import { NotFoundPage } from "./routes/not-found";
@@ -52,6 +54,9 @@ function AppRoutes() {
 
       {/* G1 像素底座预览(dev,无需登录) */}
       <Route path="/pixel-preview" element={<Suspense fallback={<PageLoader />}><PixelPreviewPage /></Suspense>} />
+
+      {/* 地图视觉样张(dev,无需登录) */}
+      <Route path="/map-sample" element={<Suspense fallback={<PageLoader />}><MapSamplePage /></Suspense>} />
 
       {/* Protected pages — wrapped in Layout + Suspense */}
       <Route

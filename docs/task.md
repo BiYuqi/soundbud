@@ -1,81 +1,38 @@
 # PhonoKids 任务追踪
 
-> 重新立项:游戏化重构「荒野音标:发音勇者」| 最后更新: 2026-07-08
-> 主设计文档:[game-design.md](./game-design.md)
-> 技术:Fastify + Prisma + SQLite | Vite + React + TS + TailwindCSS + 像素风 CC0 素材
+> 主设计:[game-design.md](./game-design.md)(**v2 声音群岛**,2026-07-10 定稿)| 最后更新: 2026-07-10
+> 技术:Fastify + Prisma + SQLite | Vite + React 19 + TS + Tailwind v4 + Tiny Swords 像素素材
+> 流程:每个任务 = Fable 写 spec → Sonnet 施工 → 样张/截图关卡 → 用户验收。
 
----
+## 已完成底座(v1 时期产出,v2 全部复用)
 
-## 已完成底座(学习核心 + 数据/导航)
+- 学习核心:44-48 音标 seed / 音频 / 口型 / 单词(WordPhoneme 音标序列)/ 四种练习引擎 / 录音器 / 学习进度
+- 工程:auth/JWT / i18n / 像素渲染底座(`client/src/pixel/`)/ 导航外壳
+- G1 素材接入 · G2 数据层(battle→将再 remap 为 catch)· GS 导航外壳 · G3 大陆地图(视觉已被 /map-sample 方案取代)
+- **/map-sample**:Tiny Swords 手工构图样张(用户验收通过),全部岛屿的美术基准
 
-学习核心与基础设施已完成,**保留复用**:
-
-- 项目骨架、Prisma、44/48 音标种子、音频/口型/单词资源
-- 学习地图、音标详情、单词关联、四种练习引擎、学习进度、Dashboard、i18n
-- **游戏化数据层**(现有 `schema.prisma`:starEnergy / forestXP / forestLevel / UserPhoneme / DailyQuest / Achievement / StoreItem + services + API)→ 新设计**语义 remap 复用**
-- **导航骨架**(现有 `BottomTabBar` / `Sidebar`,5 项 IA + 占位页)→ 新设计**语义重定义复用**
-
-> 以下 G 系列为游戏化玩法(发音勇者)的落地任务。
-
----
-
-## G 系列:发音勇者玩法
+## S 系列:声音群岛(v2)
 
 | # | 任务 | 一句话 | 类型 | 状态 | 依赖 |
 |---|------|--------|------|------|------|
-| G1 | [g1-pixel-art-foundation](./tasks/g1-pixel-art-foundation.md) | 像素美术底座:CC0 素材接入 + tile/精灵渲染 + UI 皮肤 + 动效基建 | 前端 | ✅ | — |
-| G2 | [g2-data-remap](./tasks/g2-data-remap.md) | 数据层:发音怪 seed 重写 + 语义 remap + UserBuild + 勇者成长常量 + API | 后端 | ✅ | 现有 schema |
-| GS | [gs-shell-remap](./tasks/gs-shell-remap.md) | 外壳收尾:导航 IA 改名 + 布局全屏(PageContainer 按页自决宽度) | 前端 | ✅ | G1 |
-| G3 | [g3-continent-map](./tasks/g3-continent-map.md) | 大陆地图:区域揭雾 + 神庙节点(tile 渲染) | 前端 | ✅ | G1,G2 |
-| G4 | [g4-shrine-learning](./tasks/g4-shrine-learning.md) | 神庙学习页:听音→口型→规则→单词(详情页冒险皮肤化) | 前端 | ⬜ | G1,G3 |
-| G5 | [g5-battle-system](./tasks/g5-battle-system.md) | ★战斗系统:练习引擎→回合制战斗(HP/连击/暴击/Boss/胜负/掉落) | 前端 | ⬜ | G1,G4 |
-| G6 | [g6-victory-growth](./tasks/g6-victory-growth.md) | 攻克结算 + 角色成长(经验/升级/HP/技能 + 掉落入库) | 前后端 | ⬜ | G2,G5 |
-| G7 | g7-base-building † | 据点建造:网格摆放(蓝图/放置/移动/删除)+ 领地视觉升级 | 前后端 | ⬜ | G1,G6 |
-| G8 | g8-craft-workshop † | 建造工坊:材料→蓝图经济闭环(商店语义) | 前后端 | ⬜ | G2,G7 |
-| G9 | g9-base-home † | 据点大本营首页:勇者状态+每日任务+继续冒险+据点预览 | 前端 | ⬜ | G1,G6 |
-| G10 | g10-monster-codex † | 发音怪图鉴:已攻克怪+掌握度+战绩 | 前端 | ⬜ | G1,G6 |
-| G11 | g11-achievements † | 成就系统:成就列表+解锁通知 | 前后端 | ⬜ | G2,G6 |
-| G12 | g12-polish † | 全局打磨:动效/音效/过渡/庆祝/响应式/性能 | 前端 | ⬜ | G3-G11 |
+| S0 | [s0-conventions](./tasks/s0-conventions.md) | 施工统一约定(每个任务开工前必读) | — | ✅ | — |
+| S1 | [s1-archipelago-map](./tasks/s1-archipelago-map.md) | 群岛长卷轴地图:7 主题岛+家园岛,栖息点,云雾解锁;清理旧地图 | 前端 | ⏸️ 60%,断点见文档文末 | /map-sample |
+| S2 | [s2-data-remap](./tasks/s2-data-remap.md) | 数据层:catch API + 音块经济 + 48 怪映射 seed + 配方通路 | 后端 | ⬜ | —(勿与他人同改 types) |
+| S3 | [s3-catch-loop](./tasks/s3-catch-loop.md) | 捕声循环:栖息点遭遇 → 听辨 → 捕获 → 音块入账 | 前端 | ⬜ | S1,S2 |
+| S4 | [s4-taming-codex](./tasks/s4-taming-codex.md) | 驯服仪式(≤60s)+ 图鉴 remap | 前端 | ⬜ | S3 |
+| S5 | [s5-word-forge](./tasks/s5-word-forge.md) | 家园岛+合成台:音块拼词 → 单词实体入岛(UserBuild) | 前后端 | ⬜ | S2,S3 |
+| S6 | [s6-loop-tuning](./tasks/s6-loop-tuning.md) | 双循环联调 + FTUE + 首刀验收 | 前后端 | ⬜ | S3,S4,S5 |
+| S7+ | (二期占位) | 再遇复习场 / 我的岛首页 / 成就每日 / 音效打磨 / 2-7 号岛铺量 | — | ⬜ | S6 定稿后拆 |
 
-> † G7–G12(M2/M3)详情文档待 M1 定稿后编写,避免后期方案变动返工。G1–G6(M1)已就绪。
+> † 详情文档在轮到该任务时由 Fable 撰写,避免方案再变造成文档返工。
+> **MVP 首刀 = S1→S6**:元音草原岛(12 怪)+ 家园岛 + ~20 配方,双循环完整跑通。
 
-```
-底座        ██████████  G1✅ G2✅
-核心闭环    ███░░░░░░░  G3✅ G4 G5 G6   ← MVP 首刀
-据点建造    ░░░░░░░░░░  G7 G8
-激励+打磨   ░░░░░░░░░░  G9 G10 G11 G12
-```
+## 已作废
 
-**状态标记**:`⬜` 未开始 | `🔄` 进行中 | `✅` 已完成
+- v1 G4-G12(神庙学习/回合战斗/据点建造等,设计见 git 历史中的旧 game-design.md 与 docs/tasks/g4-g6 文档)
+- 旧「12-gamification」stash(勿 apply,待 drop)
 
----
+## 素材备忘
 
-## 依赖图
-
-```
-G1 (像素美术底座) ─┐ 基石(所有前端页依赖)
-G2 (数据层 remap) ─┤ 基石(所有数据依赖)
-                   ├─ G3 (大陆地图) ← G1,G2
-                   │    └─ G4 (神庙学习) ← G3
-                   │         └─ G5 ★战斗 ← G4
-                   │              └─ G6 (结算+成长) ← G2,G5
-                   │                   ├─ G7 (据点建造) → G8 (工坊)
-                   │                   ├─ G9 (大本营首页)
-                   │                   ├─ G10 (发音怪图鉴)
-                   │                   └─ G11 (成就)
-                   └─ G12 (打磨) ← G3–G11
-```
-
-## 里程碑交付
-
-| 里程碑 | 任务 | 交付体验 |
-|--------|------|----------|
-| **M1 可玩闭环** | G1→G2→G3→G4→G5→G6 | 探索地图 → 进神庙学音标 → 打发音怪 → 攻克升级掉材料。**核心游戏成立** |
-| **M2 据点** | G7→G8 | 材料回据点自由建造、领地扩张、经济闭环 |
-| **M3 激励+打磨** | G9→G10→G11→G12 | 大本营首页、图鉴、成就、动效音效全面打磨 |
-
-## 使用方式
-
-1. 开始任务:状态改 `🔄`,打开对应 `docs/tasks/gX-*.md` 勾选子任务
-2. 完成任务:状态改 `✅`,更新进度条
-3. 每个 G 任务开工前遵循 CLAUDE.md 流程:需求确认 → 有疑问先问 → 最小变更
+- Tiny Swords 新包+老包(老包 CC0)已在 `client/src/assets/pixel/`;Enemy Pack 是 **$15 付费包,不买**——48 怪用现有素材组合:哥布林 3 体型×4 色 + 骑士/人类单位×4-5 色 + 配件叠加
+- License:新包个人商用可、禁转售素材本身;`assets/CREDITS.md` 待补 Tiny Swords 条目(S1 内做)

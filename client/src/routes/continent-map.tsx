@@ -1,102 +1,171 @@
-import { useMemo, useState } from "react";
+// 群岛长卷轴地图(S1)—— 一片大海纵向滚动:半元音森林…元音草原 → 家园岛(最下方/入口)。
+// 视觉照 /map-sample 手法:Tiny Swords 素材 + 手写构图,禁随机撒 tile、禁 Kenney UI。
+import { useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sprite, TINY_DUNGEON, TD, DEFAULT_SCALE, PixelPanel, PixelBar } from "../pixel";
-import { RegionTabs } from "../components/game/RegionTabs";
-import { ContinentRegionMap } from "../components/game/ContinentRegionMap";
-import { regionTheme } from "../game/regions";
-import { useContinentMap } from "../hooks/useContinentMap";
 import { useT } from "../i18n/I18nContext";
+import { useContinentMap } from "../hooks/useContinentMap";
+import { IslandScene, ISLAND_KEYFRAMES } from "../components/game/IslandScene";
+import { ALL_ISLANDS, type IslandDef } from "../game/island-layouts";
+
+import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
+
+const TITLE_H = 68;
+const TITLE_GAP = 8;
+const SEA_GAP = 56;
+const TOP_PAD = 24;
+const CONTAINER_W = Math.max(...ALL_ISLANDS.map((i) => maskW(i)));
+
+function maskW(island: IslandDef): number {
+  return island.mask[0].length * 64;
+}
+
+interface IslandLayoutMeta {
+  key: string;
+  absConnectorX: number;
+  sceneTopY: number;
+  sceneBottomY: number;
+}
+
+function computeLayout(): { metas: IslandLayoutMeta[]; totalH: number } {
+  const metas: IslandLayoutMeta[] = [];
+  let cumY = TOP_PAD;
+  for (const island of ALL_ISLANDS) {
+    const w = maskW(island);
+    const h = island.mask.length * 64;
+    const offsetX = (CONTAINER_W - w) / 2;
+    const sceneTopY = cumY + TITLE_H + TITLE_GAP;
+    const sceneBottomY = sceneTopY + h;
+    metas.push({ key: island.key, absConnectorX: offsetX + island.connectorX, sceneTopY, sceneBottomY });
+    cumY = sceneBottomY + SEA_GAP;
+  }
+  return { metas, totalH: cumY };
+}
+
+interface HudProps {
+  level: number;
+  xpIntoLevel: number;
+  xpToNextLevel: number | null;
+  materials: number;
+  conqueredCount: number;
+  totalMonsters: number;
+}
+
+function Hud({ level, xpIntoLevel, xpToNextLevel, materials, conqueredCount, totalMonsters }: HudProps) {
+  const t = useT();
+  const xpMax = xpToNextLevel != null ? xpIntoLevel + xpToNextLevel : xpIntoLevel;
+  const xpPct = xpMax > 0 ? Math.min(100, Math.round((xpIntoLevel / xpMax) * 100)) : 100;
+  return (
+    <div className="flex items-center gap-3 rounded-full bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur-sm">
+      <span className="text-sm font-bold text-land-700">Lv.{level}</span>
+      <div className="h-2 w-24 overflow-hidden rounded-full bg-black/10">
+        <div className="h-full rounded-full bg-amber-400" style={{ width: `${xpPct}%` }} />
+      </div>
+      <span className="text-xs text-land-600">
+        💎{materials} 🚩{conqueredCount}/{totalMonsters} · {t("map.captured")}
+      </span>
+    </div>
+  );
+}
+
+function SeaPath({ metas }: { metas: IslandLayoutMeta[] }) {
+  const segments: string[] = [];
+  for (let i = 0; i < metas.length - 1; i++) {
+    const a = metas[i];
+    const b = metas[i + 1];
+    const midY = (a.sceneBottomY + b.sceneTopY) / 2;
+    segments.push(
+      `M ${a.absConnectorX} ${a.sceneBottomY} C ${a.absConnectorX} ${midY}, ${b.absConnectorX} ${midY}, ${b.absConnectorX} ${b.sceneTopY}`,
+    );
+  }
+  const d = segments.join(" ");
+  return (
+    <svg className="pointer-events-none absolute left-0 top-0" width={CONTAINER_W} height={metas.at(-1)?.sceneBottomY ?? 0} aria-hidden="true">
+      <path d={d} fill="none" stroke="rgba(24,52,60,0.25)" strokeWidth={9} strokeLinecap="round" strokeDasharray="0.1 18" transform="translate(0 3)" />
+      <path d={d} fill="none" stroke="#fdf3d7" strokeWidth={8} strokeLinecap="round" strokeDasharray="0.1 18" />
+    </svg>
+  );
+}
 
 export function ContinentMapPage() {
   const t = useT();
   const navigate = useNavigate();
-  const { isLoading, error, regions, hero, materials, conqueredCount, reload } = useContinentMap();
-  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const { isLoading, error, regions, hero, materials, conqueredCount, totalMonsters, reload } = useContinentMap();
+  const { metas } = useMemo(computeLayout, []);
+  const sceneRefs = useRef(new Map<string, HTMLDivElement>());
+  const hasScrolled = useRef(false);
 
-  const activeRegion = useMemo(() => {
-    if (regions.length === 0) return null;
-    return regions.find((r) => r.key === activeKey) ?? regions[0];
-  }, [regions, activeKey]);
+  const regionsByKey = useMemo(() => new Map(regions.map((r) => [r.key, r])), [regions]);
 
-  const handleEnter = (phonemeId: number) => {
-    navigate(`/learn/phoneme/${phonemeId}`);
-  };
+  // 进入页面先落在家园岛(「从家出发」),再由玩家自己往上划去探索,而不是直接跳到进度前沿。
+  useEffect(() => {
+    if (isLoading || error || hasScrolled.current || regions.length === 0) return;
+    hasScrolled.current = true;
+    const el = sceneRefs.current.get("home");
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [isLoading, error, regions]);
+
+  const handleEnter = (phonemeId: number) => navigate(`/learn/phoneme/${phonemeId}`);
 
   return (
-    <div className="min-h-full bg-land-50 p-4 md:p-6">
-      <div className="mb-4">
-        <h1 className="font-pixel text-2xl text-land-700">{t("map.title")}</h1>
-        <p className="mt-1 text-sm text-stone-400">{t("map.subtitle")}</p>
+    <div className="relative h-full w-full overflow-auto" style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}>
+      <style>{ISLAND_KEYFRAMES}</style>
+
+      <div className="sticky top-3 z-50 flex justify-center">
+        {!isLoading && !error && hero && (
+          <Hud
+            level={hero.level}
+            xpIntoLevel={hero.xpIntoLevel}
+            xpToNextLevel={hero.xpToNextLevel}
+            materials={materials}
+            conqueredCount={conqueredCount}
+            totalMonsters={totalMonsters}
+          />
+        )}
+        {error && (
+          <div className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 shadow-sm">
+            <span className="max-w-[220px] truncate text-xs text-red-600">{error}</span>
+            <button type="button" onClick={reload} className="shrink-0 rounded-full bg-red-500 px-3 py-1 text-xs font-semibold text-white hover:bg-red-600">
+              {t("error.tryAgain")}
+            </button>
+          </div>
+        )}
       </div>
 
-      {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-          <span className="mb-2 block text-4xl">⚠️</span>
-          <p className="mb-1 text-lg font-bold text-red-600">{t("error.oops")}</p>
-          <p className="mb-4 text-sm text-red-400">{error}</p>
-          <button
-            type="button"
-            onClick={reload}
-            className="rounded-xl bg-red-500 px-5 py-2 font-semibold text-white transition-colors hover:bg-red-600"
-          >
-            {t("error.tryAgain")}
-          </button>
+      {isLoading && (
+        <div className="flex h-[70vh] items-center justify-center">
+          <span className="animate-bounce text-5xl">🗺️</span>
         </div>
       )}
 
-      {!error && isLoading && (
-        <div className="flex flex-col items-center justify-center gap-3 py-20">
-          <span className="animate-bounce text-4xl">🗺️</span>
-          <p className="text-stone-400">{t("map.loading")}</p>
-        </div>
-      )}
-
-      {!error && !isLoading && hero && (
-        <>
-          <PixelPanel tone="stone" className="mb-4 flex flex-wrap items-center gap-4">
-            <Sprite sheet={TINY_DUNGEON} index={TD.heroAvatar} scale={DEFAULT_SCALE} alt="" />
-            <div className="min-w-[160px] flex-1">
-              <div className="mb-1 flex items-center justify-between text-xs text-white">
-                <span>Lv.{hero.level}</span>
-                {hero.xpToNextLevel != null && <span>{hero.xpToNextLevel} → Lv.{hero.level + 1}</span>}
-              </div>
-              <PixelBar
-                value={hero.xpIntoLevel}
-                max={hero.xpIntoLevel + (hero.xpToNextLevel ?? 0)}
-                kind="xp"
-                height={12}
+      {!isLoading && !error && regions.length > 0 && (
+        <div className="relative mx-auto flex flex-col items-center" style={{ width: CONTAINER_W, paddingTop: TOP_PAD, paddingBottom: 48, gap: SEA_GAP }}>
+          <SeaPath metas={metas} />
+          {ALL_ISLANDS.map((island) =>
+            island.key === "home" ? (
+              <IslandScene
+                key="home"
+                island={island}
+                isHome
+                conqueredCount={conqueredCount}
+                onEnter={handleEnter}
+                sceneRef={(el) => {
+                  if (el) sceneRefs.current.set("home", el);
+                }}
               />
-            </div>
-            <div className="flex items-center gap-1 text-white">
-              <span>💎</span>
-              <span className="font-pixel text-sm">{materials}</span>
-              <span className="text-xs opacity-70">{t("map.materials")}</span>
-            </div>
-            <div className="flex items-center gap-1 text-white">
-              <span>🚩</span>
-              <span className="font-pixel text-sm">{conqueredCount}</span>
-              <span className="text-xs opacity-70">{t("map.conquered")}</span>
-            </div>
-          </PixelPanel>
-
-          <RegionTabs regions={regions} activeKey={activeRegion?.key ?? ""} onSelect={setActiveKey} />
-
-          {activeRegion && !activeRegion.unlocked && (
-            <p className="font-pixel mb-2 text-sm text-stone-500">
-              {t("map.lockedPrefix")}
-              {Math.max(0, activeRegion.unlockAtConquered - conqueredCount)}
-              {t("map.lockedSuffix")}
-            </p>
+            ) : (
+              <IslandScene
+                key={island.key}
+                island={island}
+                region={regionsByKey.get(island.key)}
+                conqueredCount={conqueredCount}
+                onEnter={handleEnter}
+                sceneRef={(el) => {
+                  if (el) sceneRefs.current.set(island.key, el);
+                }}
+              />
+            ),
           )}
-
-          {activeRegion && (
-            <ContinentRegionMap
-              region={activeRegion}
-              accent={regionTheme(activeRegion.key).accent}
-              onEnter={handleEnter}
-            />
-          )}
-        </>
+        </div>
       )}
     </div>
   );

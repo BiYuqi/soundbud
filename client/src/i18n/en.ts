@@ -64,9 +64,9 @@ const en: Translations = {
   // Dashboard (reused label)
   "learn.progress": "📊 Learning Progress",
 
-  // Continent Map (G3)
-  "map.title": "Continent Map",
-  "map.subtitle": "Clear the fog, find the shrines, become a Phonics Hero!",
+  // Continent Map (G3, legacy)
+  "map.title": "Sound Isles",
+  "map.subtitle": "Listen closely — catch the sound monsters hiding in the grass!",
   "map.materials": "Materials",
   "map.conquered": "Conquered",
   "map.loading": "Drawing the continent…",
@@ -76,6 +76,17 @@ const en: Translations = {
   "map.enter": "Enter Shrine",
   "map.mastery": "Mastery",
   "map.regionLocked": "Region locked",
+
+  // Archipelago map (S1)
+  "map.isleSuffix": " Isle",
+  "map.home": "My Island",
+  "map.underConstruction": "Under Construction",
+  "map.captured": "Captured",
+  "map.notCaptured": "Not captured yet",
+  "map.captureUnlockPrefix": "Capture ",
+  "map.captureUnlockSuffix": " more to unlock",
+  "map.enterHabitat": "Enter",
+  "map.islandLocked": "This isle is not unlocked yet",
 
   // Continent regions
   "region.vowel_plains": "Vowel Plains",

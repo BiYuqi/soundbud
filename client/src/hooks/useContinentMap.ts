@@ -4,14 +4,13 @@ import { getForest } from "../api/forest";
 import { useT } from "../i18n/I18nContext";
 import type { ForestResponse, PhonemeListItem } from "../types/api";
 
-export type ShrineState = "locked" | "enterable" | "conquered";
+export type HabitatState = "locked" | "notCaptured" | "captured";
 
 export interface MapNode {
   phoneme: PhonemeListItem;
-  state: ShrineState;
+  state: HabitatState;
   mastery: number | null;
-  col: number;
-  row: number;
+  slotIndex: number;
 }
 
 export interface MapRegion {
@@ -19,58 +18,32 @@ export interface MapRegion {
   order: number;
   unlocked: boolean;
   unlockAtConquered: number;
-  cols: number;
-  rows: number;
   nodes: MapNode[];
 }
 
-const GRID_COLS = 4;
-
-/** 蛇形排布:偶数行从左到右,奇数行从右到左,形成折返路径感。 */
-function layoutNodes(phonemes: PhonemeListItem[]): { col: number; row: number }[] {
-  return phonemes.map((_, i) => {
-    const row = Math.floor(i / GRID_COLS);
-    const posInRow = i % GRID_COLS;
-    const col = row % 2 === 0 ? posInRow : GRID_COLS - 1 - posInRow;
-    return { col, row };
-  });
-}
-
-function buildRegions(
-  phonemes: PhonemeListItem[],
-  forest: ForestResponse,
-): MapRegion[] {
+function buildRegions(phonemes: PhonemeListItem[], forest: ForestResponse): MapRegion[] {
   const conquered = new Map(forest.monsters.map((m) => [m.phonemeId, m]));
 
   return forest.regions
     .slice()
     .sort((a, b) => a.order - b.order)
     .map((r) => {
-      const regionPhonemes = phonemes.filter((p) => p.region === r.key);
-      const positions = layoutNodes(regionPhonemes);
+      const regionPhonemes = phonemes.filter((p) => p.region === r.key).sort((a, b) => a.id - b.id);
       const nodes: MapNode[] = regionPhonemes.map((phoneme, i) => {
         const conqueredEntry = conquered.get(phoneme.id);
-        const state: ShrineState = conqueredEntry
-          ? "conquered"
-          : r.unlocked
-            ? "enterable"
-            : "locked";
+        const state: HabitatState = !r.unlocked ? "locked" : conqueredEntry ? "captured" : "notCaptured";
         return {
           phoneme,
           state,
           mastery: conqueredEntry?.mastery ?? null,
-          col: positions[i].col,
-          row: positions[i].row,
+          slotIndex: i,
         };
       });
-      const rows = nodes.length === 0 ? 0 : Math.max(...nodes.map((n) => n.row)) + 1;
       return {
         key: r.key,
         order: r.order,
         unlocked: r.unlocked,
         unlockAtConquered: r.unlockAtConquered,
-        cols: GRID_COLS,
-        rows,
         nodes,
       };
     });

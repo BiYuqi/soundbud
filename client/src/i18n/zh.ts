@@ -62,9 +62,9 @@ const zh = {
   // Dashboard (reused label)
   "learn.progress": "📊 学习进度",
 
-  // Continent Map (G3)
-  "map.title": "发音大陆",
-  "map.subtitle": "揭开迷雾，找到神庙，成为发音勇者！",
+  // Continent Map (G3，旧版遗留)
+  "map.title": "声音群岛",
+  "map.subtitle": "竖起耳朵，捕捉藏在草丛里的声音怪！",
   "map.materials": "材料",
   "map.conquered": "已攻克",
   "map.loading": "正在绘制大陆…",
@@ -74,6 +74,17 @@ const zh = {
   "map.enter": "进入神庙",
   "map.mastery": "掌握度",
   "map.regionLocked": "区域未解锁",
+
+  // 群岛长卷轴地图（S1）
+  "map.isleSuffix": "岛",
+  "map.home": "我的岛",
+  "map.underConstruction": "建设中",
+  "map.captured": "已捕获",
+  "map.notCaptured": "未捕获",
+  "map.captureUnlockPrefix": "捕获 ",
+  "map.captureUnlockSuffix": " 只解锁",
+  "map.enterHabitat": "进入",
+  "map.islandLocked": "这座岛还没解锁",
 
   // Continent regions
   "region.vowel_plains": "元音草原",
