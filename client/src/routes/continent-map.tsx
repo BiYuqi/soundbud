@@ -104,7 +104,7 @@ export function ContinentMapPage() {
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [isLoading, error, regions]);
 
-  const handleEnter = (phonemeId: number) => navigate(`/learn/phoneme/${phonemeId}`);
+  const handleEnter = (phonemeId: number) => navigate(`/learn/encounter/${phonemeId}`);
 
   return (
     <div className="relative h-full w-full overflow-auto" style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}>

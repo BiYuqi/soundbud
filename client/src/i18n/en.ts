@@ -88,6 +88,16 @@ const en: Translations = {
   "map.enterHabitat": "Enter",
   "map.islandLocked": "This isle is not unlocked yet",
 
+  // Encounter (S3 catch loop)
+  "encounter.back": "Back",
+  "encounter.firstBadge": "First Encounter",
+  "encounter.reencounterBadge": "Re-encounter",
+  "encounter.whoIsCalling": "Who's calling?",
+  "encounter.replay": "Replay",
+  "encounter.wrongHint": "It got away — listen again!",
+  "encounter.correctCatch": "Gotcha!",
+  "encounter.correctTwin": "You heard it! Nice ear!",
+
   // Continent regions
   "region.vowel_plains": "Vowel Plains",
   "region.diphthong_valley": "Diphthong Valley",

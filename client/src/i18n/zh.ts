@@ -86,6 +86,16 @@ const zh = {
   "map.enterHabitat": "进入",
   "map.islandLocked": "这座岛还没解锁",
 
+  // Encounter (S3 捕声循环)
+  "encounter.back": "返回",
+  "encounter.firstBadge": "初遇",
+  "encounter.reencounterBadge": "再遇",
+  "encounter.whoIsCalling": "是谁在叫？",
+  "encounter.replay": "重听",
+  "encounter.wrongHint": "它跑掉了，再听一次！",
+  "encounter.correctCatch": "抓住了！",
+  "encounter.correctTwin": "听出来了！真厉害！",
+
   // Continent regions
   "region.vowel_plains": "元音草原",
   "region.diphthong_valley": "双元音山谷",

@@ -1,0 +1,230 @@
+// S3 捕声循环:栖息点点击后的遭遇页 —— 听叫声 → 选怪 → 捕获/逃走。
+// 候选牌显示 IPA 符号(与练习引擎 options 展示方式一致),孩子靠「听音 + 认符号/外形」判定,
+// 而非死记文字——双胞胎怪(tier3)外形/符号都摆在眼前,仍需听音分辨谁在叫。
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useT } from "../i18n/I18nContext";
+import { useEncounter, type EncounterCandidate } from "../hooks/useEncounter";
+import { useAudioPlayer } from "../hooks/useAudioPlayer";
+import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
+import { MonsterSprite } from "../components/game/MonsterSprite";
+import { ALL_ISLANDS } from "../game/island-layouts";
+import { computeLandCells, TILE } from "../game/island-terrain";
+import { regionTheme } from "../game/regions";
+
+import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
+import bushUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Decorations/Bushes/Bushe1.png";
+import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
+import carvedUrl from "../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
+import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
+
+const PATCH_MASK: readonly string[] = [
+  "GGGGGGGGGGGGG",
+  "GGGGGGGGGGGGG",
+  "GGGGGGGGGGGGG",
+  "GGGGGGGGGGGGG",
+  "GGGGGGGGGGGGG",
+  "GGGGGGGGGGGGG",
+];
+
+interface CandidateButtonProps {
+  candidate: EncounterCandidate;
+  disabled: boolean;
+  shakeToken: number | null;
+  onPick: (id: number) => void;
+}
+
+function CandidateButton({ candidate, disabled, shakeToken, onPick }: CandidateButtonProps) {
+  const inner = (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={() => onPick(candidate.phonemeId)}
+      className="relative flex flex-col items-center gap-2 border-0 bg-transparent p-2 disabled:opacity-60"
+    >
+      <div
+        className="pixelated relative"
+        style={{ width: 150, height: 150, backgroundImage: `url("${bushUrl}")`, backgroundSize: "cover" }}
+      >
+        <div className="absolute inset-0 flex items-center justify-center">
+          <MonsterSprite spriteKey={candidate.monsterSprite} size={130} />
+        </div>
+      </div>
+      <div className="relative" style={{ width: 110, height: 36 }}>
+        <img src={carvedUrl} alt="" width={110} height={36} className="pixelated absolute inset-0" />
+        <span
+          className="absolute inset-x-0 text-center font-mono font-bold"
+          style={{ top: 7, fontSize: 20, color: "#6f6046" }}
+        >
+          {candidate.symbol}
+        </span>
+      </div>
+    </button>
+  );
+
+  return shakeToken != null ? <ShakeBox shakeKey={shakeToken}>{inner}</ShakeBox> : inner;
+}
+
+export function EncounterPage() {
+  const { phonemeId: phonemeIdParam } = useParams();
+  const phonemeId = Number(phonemeIdParam);
+  const navigate = useNavigate();
+  const t = useT();
+  const { isLoading, error, target, candidates, tier, audioUrl, isCollected, result, submit, resetResult, reload } =
+    useEncounter(phonemeId);
+  const audio = useAudioPlayer(audioUrl);
+  const { push, Layer } = useFloatingText();
+  const [submitting, setSubmitting] = useState(false);
+  const [wrongId, setWrongId] = useState<number | null>(null);
+  const [shakeSeq, setShakeSeq] = useState(0);
+
+  useEffect(() => {
+    if (audio.hasAudio) audio.play();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audio.hasAudio, audioUrl]);
+
+  const land = useMemo(() => computeLandCells(PATCH_MASK), []);
+  const tilemapUrl = target
+    ? (ALL_ISLANDS.find((i) => i.key === target.region)?.tilemapUrl ?? ALL_ISLANDS[0].tilemapUrl)
+    : ALL_ISLANDS[0].tilemapUrl;
+  const theme = regionTheme(target?.region ?? "");
+
+  const handlePick = useCallback(
+    async (candidatePhonemeId: number) => {
+      if (!target || submitting || result === "correct") return;
+      setSubmitting(true);
+      setWrongId(null);
+      const res = await submit(candidatePhonemeId);
+      setSubmitting(false);
+      if (!res) return;
+
+      if (res.correct) {
+        if (res.soundBlocksEarned > 0) push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+        setTimeout(() => {
+          navigate(res.firstCatch ? `/learn/phoneme/${target.id}` : "/learn");
+        }, 1200);
+      } else {
+        setWrongId(candidatePhonemeId);
+        setShakeSeq((s) => s + 1);
+        setTimeout(() => {
+          setWrongId(null);
+          resetResult();
+        }, 700);
+      }
+    },
+    [target, submitting, result, submit, navigate, push, resetResult],
+  );
+
+  return (
+    <div
+      className="relative flex h-full w-full flex-col items-center overflow-auto"
+      style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}
+    >
+      <div className="sticky top-3 z-50 flex w-full items-center justify-between px-4">
+        <button
+          type="button"
+          onClick={() => navigate("/learn")}
+          className="rounded-full bg-white/85 px-4 py-1.5 text-sm font-semibold text-land-700 shadow-sm backdrop-blur-sm"
+        >
+          ← {t("encounter.back")}
+        </button>
+        {target && (
+          <div className="flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur-sm">
+            <span style={{ fontSize: 18 }}>{theme.emoji}</span>
+            <span className="text-xs font-semibold text-land-700">
+              {isCollected ? t("encounter.reencounterBadge") : t("encounter.firstBadge")}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {isLoading && (
+        <div className="flex h-[70vh] items-center justify-center">
+          <span className="animate-bounce text-5xl">👂</span>
+        </div>
+      )}
+
+      {error && (
+        <div className="mt-20 flex flex-col items-center gap-3">
+          <span className="text-sm text-red-600">{error}</span>
+          <button
+            type="button"
+            onClick={reload}
+            className="rounded-full bg-red-500 px-4 py-1.5 text-xs font-semibold text-white hover:bg-red-600"
+          >
+            {t("error.tryAgain")}
+          </button>
+        </div>
+      )}
+
+      {!isLoading && !error && target && (
+        <div className="relative mt-6 flex flex-1 flex-col items-center justify-center gap-6 pb-16">
+          <PopIn>
+            <div className="relative" style={{ width: 300, height: 92 }}>
+              <img src={ribbonBlueUrl} alt="" width={300} height={92} className="pixelated absolute inset-0" />
+              <div className="absolute inset-x-0 flex items-center justify-center" style={{ top: 28 }}>
+                <span className="text-xl font-bold text-white" style={{ textShadow: "0 2px 0 rgba(24,52,60,0.6)" }}>
+                  {t("encounter.whoIsCalling")}
+                </span>
+              </div>
+            </div>
+          </PopIn>
+
+          <button
+            type="button"
+            onClick={() => audio.play()}
+            disabled={!audio.hasAudio}
+            className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-400 text-5xl shadow-md transition-transform hover:scale-105 disabled:opacity-50"
+            aria-label={t("encounter.replay")}
+          >
+            🔊
+          </button>
+
+          <div className="relative" style={{ width: PATCH_MASK[0].length * TILE, height: PATCH_MASK.length * TILE }}>
+            {land.map((c) => (
+              <div
+                key={`land-${c.x}-${c.y}`}
+                className="pixelated absolute"
+                style={{
+                  left: c.x * TILE,
+                  top: c.y * TILE,
+                  width: TILE,
+                  height: TILE,
+                  backgroundImage: `url("${tilemapUrl}")`,
+                  backgroundPosition: `${-(c.tile % 9) * TILE}px ${-Math.floor(c.tile / 9) * TILE}px`,
+                }}
+              />
+            ))}
+            <div className="absolute inset-0 flex items-center justify-center gap-10">
+              {candidates.map((c) => (
+                <CandidateButton
+                  key={c.phonemeId}
+                  candidate={c}
+                  disabled={submitting || result === "correct"}
+                  shakeToken={wrongId === c.phonemeId ? shakeSeq : null}
+                  onPick={handlePick}
+                />
+              ))}
+            </div>
+            <Layer />
+          </div>
+
+          {wrongId !== null && (
+            <PopIn className="rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold text-red-500 shadow-sm">
+              {t("encounter.wrongHint")}
+            </PopIn>
+          )}
+
+          {result === "correct" && (
+            <PopIn className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 shadow-sm">
+              <img src={coinUrl} alt="" width={20} height={20} className="pixelated" />
+              <span className="text-sm font-semibold text-land-700">
+                {tier === 3 ? t("encounter.correctTwin") : t("encounter.correctCatch")}
+              </span>
+            </PopIn>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -39,6 +39,7 @@ export interface PhonemeListItem {
   description: string;
   difficulty: number;
   audioUrl: string | null;
+  monsterSprite: string | null;
   mouthShapes: MouthShapeItem[];
   progress: PhonemeProgressSummary | null;
 }

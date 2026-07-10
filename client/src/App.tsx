@@ -12,6 +12,7 @@ import { RegisterPage } from "./routes/register";
 // Protected pages — lazy loaded
 const DashboardPage = lazy(() => import("./routes/dashboard").then((m) => ({ default: m.DashboardPage })));
 const ContinentMapPage = lazy(() => import("./routes/continent-map").then((m) => ({ default: m.ContinentMapPage })));
+const EncounterPage = lazy(() => import("./routes/encounter").then((m) => ({ default: m.EncounterPage })));
 const PhonemeDetailPage = lazy(() => import("./routes/phoneme-detail").then((m) => ({ default: m.PhonemeDetailPage })));
 const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ default: m.WordDetailPage })));
 const PracticePage = lazy(() => import("./routes/practice").then((m) => ({ default: m.PracticePage })));
@@ -73,6 +74,7 @@ function AppRoutes() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<PageContainer><DashboardPage /></PageContainer>} />
         <Route path="/learn" element={<ContinentMapPage />} />
+        <Route path="/learn/encounter/:phonemeId" element={<EncounterPage />} />
         <Route path="/learn/phoneme/:id" element={<PageContainer><PhonemeDetailPage /></PageContainer>} />
         <Route path="/learn/word/:id" element={<PageContainer><WordDetailPage /></PageContainer>} />
         <Route path="/practice" element={<PageContainer><PracticePage /></PageContainer>} />
