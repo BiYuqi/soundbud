@@ -92,6 +92,7 @@ export interface WordListItem {
   phonetic: string | null;
   image: string | null;
   audioUrl: string | null;
+  isMvpRecipe: boolean;
   phonemes: WordPhonemeLink[];
 }
 
@@ -117,6 +118,7 @@ export interface WordDetail {
   phonetic: string | null;
   image: string | null;
   audioUrl: string | null;
+  isMvpRecipe: boolean;
   phonemeBreakdown: PhonemeBreakdownItem[];
   minimalPairs: MinimalPair[];
 }
@@ -252,7 +254,7 @@ export interface HeroState {
   skills: HeroSkillState[];
 }
 
-/** 已攻克的发音怪 */
+/** 已捕获的发音怪 */
 export interface ConqueredMonster {
   phonemeId: number;
   symbol: string;
@@ -265,6 +267,7 @@ export interface ConqueredMonster {
   mastery: number;
   masteryLevel: number;
   battleCount: number;
+  soundBlocks: number;
 }
 
 /** 大陆区域解锁状态（区域名/图标由前端 i18n 决定，见 regions.ts 常量镜像）。 */
@@ -286,37 +289,38 @@ export interface ForestResponse {
 }
 
 // =====================
-// Battle — POST /api/battle/result
+// Catch — POST /api/catch/result · POST /api/catch/tame
 // =====================
-export interface BattleResultRequest {
+export type CatchTier = 1 | 2 | 3;
+
+export interface CatchResultRequest {
   phonemeId: number;
-  won: boolean;
-  correctCount: number;
-  totalQuestions: number;
-  maxCombo?: number;
+  tier: CatchTier;
+  correct: boolean;
+  isFirstCatch?: boolean;
 }
 
-export interface BattleResultResponse {
-  won: boolean;
-  score: number;
-  firstConquer: boolean;
-  isReplay: boolean;
+export interface CatchResultResponse {
+  correct: boolean;
+  firstCatch: boolean;
+  isReencounter: boolean;
   rewardCapped: boolean;
+  soundBlocksEarned: number;
+  soundBlocks: number;
   mastery: number;
   masteryLevel: number;
+  isCollected: boolean;
   battleCount: number;
-  materialsEarned: number;
-  xpEarned: number;
-  starEnergy: number;
-  hero: {
-    level: number;
-    leveledUp: boolean;
-    maxHp: number;
-    xp: number;
-    xpIntoLevel: number;
-    xpToNextLevel: number | null;
-  };
   newAchievements: Array<{ key: string; name: string; reward: number }>;
+}
+
+export interface CatchTameRequest {
+  phonemeId: number;
+}
+
+export interface CatchTameResponse {
+  soundBlocksEarned: number;
+  soundBlocks: number;
 }
 
 // =====================

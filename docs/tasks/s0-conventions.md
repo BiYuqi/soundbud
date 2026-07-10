@@ -30,4 +30,5 @@
 - 截图自查最多 2 轮就交报告,拍板权在用户。
 - Playwright 环境在 `/tmp/pw-test`(node shot.mjs 模式),不装进项目。
 - 临时文件放会话 scratchpad;**不动 `server/dev.db`**(用户真实数据),测试账号可新建并在报告注明。
+- **禁跑 `npx prisma db seed`**(S2 教训:seed 脚本会 `deleteMany` 清空包括 User/UserPhoneme 在内的全表,曾误清真实账号)。加字段等 schema 变更用 `npx prisma migrate dev`/`migrate deploy`(非破坏性,只 ALTER);需要给已有行补数据(如某字段批量回填)写一次性脚本 `UPDATE`/`INSERT`,跑完即删,不许整表重建。
 - 变更范围最小化:只做本任务文档列的事。拿不准 → 停下来问,别自作主张扩 scope。

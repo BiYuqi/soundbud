@@ -36,3 +36,13 @@
 
 ## 验收
 - server `tsc` 绿;migration+seed 跑通;`curl` 冒烟:catch/result 三种 tier、forest 返回音块;报告列出 48 怪映射全表(供用户过目)+ 双胞胎对清单。
+
+## 完工状态(2026-07-10)✅
+
+全部子任务交付,详见完工报告(会话内)。要点:
+- migration `20260710154519_s2_catch_layer`(仅加 `UserPhoneme.soundBlocks`,零破坏性)。
+- `services/game/{economy,catch,monsterSprites,recipes}.ts` 新增;`battle.ts`(service+route)删除,替换为 `catch.ts`:`POST /api/catch/result`(三档 tier)+ `POST /api/catch/tame`(预留)。
+- 48 怪映射表 + 10 对双胞胎(清浊辅音对 + 2 组短元音对)写入 `monsterSprites.ts`,seed 引用。
+- 20 词 MVP 配方(常量表方案,`recipes.ts` + `GET /api/words` 新增 `isMvpRecipe`);因原 WordPhoneme 多数单词只挂 1 条链接(例词性质,非完整音标序列),按 spec「不足则补字段」补齐了这 20 词的完整有序序列。
+- **重要事故记录**:`prisma db seed` 会整表清空(含 User/UserPhoneme),而 `server/dev.db` 里有真实账号数据;误跑一次后已用 `git checkout` 从上次提交恢复,改用非破坏性 migration(`migrate deploy`)+ 一次性 backfill 脚本补数据,未丢真实数据。**以后 S 系列任何后端任务都不可再跑 `prisma db seed`**,只能用 migration + 针对性 UPDATE/INSERT。
+- 施工期间发现 dev.db 有并发写入(用户在本机跑着的 dev server 上真实操作,注册了新号并产生了学习记录)——已确认未受影响,真实数据完整。

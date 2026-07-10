@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
 import prisma from "../db.js";
 import { authHook } from "../middleware/auth.js";
+import { isMvpRecipe } from "../services/game/recipes.js";
 
 export default async function wordRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("preHandler", authHook);
@@ -37,6 +38,7 @@ export default async function wordRoutes(fastify: FastifyInstance): Promise<void
         phonetic: w.phonetic,
         image: w.image,
         audioUrl: w.audio,
+        isMvpRecipe: isMvpRecipe(w.word),
         phonemes: w.phonemeLinks.map((link) => ({
           id: link.phoneme.id,
           symbol: link.phoneme.symbol,
@@ -125,6 +127,7 @@ export default async function wordRoutes(fastify: FastifyInstance): Promise<void
           phonetic: word.phonetic,
           image: word.image,
           audioUrl: word.audio,
+          isMvpRecipe: isMvpRecipe(word.word),
           phonemeBreakdown,
           minimalPairs,
         },

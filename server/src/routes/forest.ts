@@ -52,6 +52,7 @@ export default async function forestRoutes(fastify: FastifyInstance): Promise<vo
       mastery: up.mastery,
       masteryLevel: up.masteryLevel,
       battleCount: up.battleCount,
+      soundBlocks: up.soundBlocks,
     }));
 
     return reply.send({

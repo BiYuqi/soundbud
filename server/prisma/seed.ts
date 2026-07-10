@@ -1,6 +1,7 @@
 import { PrismaClient } from "../src/generated/prisma/client.js";
 import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { regionForSubtype } from "../src/services/game/regions.js";
+import { MONSTER_SPRITES } from "../src/services/game/monsterSprites.js";
 import "dotenv/config";
 
 const prisma = new PrismaClient({
@@ -1244,11 +1245,6 @@ const MONSTERS: Record<string, MonsterInfo> = {
   "/dz/": { name: "嗡奏蝉怪", intro: "d 和 z 连读，嗡嗡地震动作响" },
 };
 
-/** 像素怪物素材占位 key（G5 按 /pixel-preview 精确回填）。 */
-function monsterSpriteKey(sortOrder: number): string {
-  return `td:${96 + ((sortOrder - 1) % 36)}`;
-}
-
 async function main() {
   console.log("🌱 Seeding database...");
 
@@ -1280,6 +1276,7 @@ async function main() {
 
   // Create words cache (deduplicate by word string)
   const wordMap = new Map<string, number>();
+  const phonemeIdBySymbol = new Map<string, number>();
 
   for (const p of phonemes) {
     // Create phoneme
@@ -1296,9 +1293,10 @@ async function main() {
         spriteEmoji: p.sprite.emoji,
         spriteIntro: MONSTERS[p.symbol]?.intro ?? p.sprite.intro,
         region: regionForSubtype(p.subtype),
-        monsterSprite: monsterSpriteKey(p.sortOrder),
+        monsterSprite: MONSTER_SPRITES[p.symbol] ?? null,
       },
     });
+    phonemeIdBySymbol.set(p.symbol, phoneme.id);
 
     // Create audio record
     await prisma.phonemeAudio.create({
@@ -1347,6 +1345,56 @@ async function main() {
       });
     }
   }
+
+  // =====================================================================
+  // S2 MVP 配方补全 —— 上面每个单词大多只挂了 1 条链接（因为它是「某音标的
+  // 例词」），这里按各词 phonetic 字段补齐完整有序音标序列，供合成台判定用。
+  // position 沿用已有链接为锚点，只新增缺失的那几个音标。
+  // =====================================================================
+  const MVP_RECIPE_LINKS: Array<{ word: string; symbol: string; position: number }> = [
+    { word: "cat", symbol: "/æ/", position: 1 },
+    { word: "cat", symbol: "/t/", position: 2 },
+    { word: "bus", symbol: "/b/", position: 0 },
+    { word: "dog", symbol: "/g/", position: 2 },
+    { word: "bed", symbol: "/b/", position: 0 },
+    { word: "sit", symbol: "/t/", position: 2 },
+    { word: "read", symbol: "/d/", position: 3 },
+    { word: "bee", symbol: "/b/", position: 0 },
+    { word: "we", symbol: "/w/", position: 0 },
+    { word: "book", symbol: "/b/", position: 0 },
+    { word: "book", symbol: "/k/", position: 3 },
+    { word: "cool", symbol: "/k/", position: 0 },
+    { word: "cool", symbol: "/l/", position: 3 },
+    { word: "bird", symbol: "/b/", position: 0 },
+    { word: "bird", symbol: "/d/", position: 3 },
+    { word: "board", symbol: "/b/", position: 0 },
+    { word: "board", symbol: "/d/", position: 4 },
+    { word: "top", symbol: "/ɒ/", position: 1 },
+    { word: "top", symbol: "/p/", position: 2 },
+    { word: "put", symbol: "/ʊ/", position: 1 },
+    { word: "put", symbol: "/t/", position: 2 },
+    { word: "mud", symbol: "/ʌ/", position: 1 },
+    { word: "mud", symbol: "/d/", position: 2 },
+    { word: "card", symbol: "/ɑː/", position: 1 },
+    { word: "lab", symbol: "/l/", position: 0 },
+    { word: "lab", symbol: "/æ/", position: 1 },
+    { word: "sip", symbol: "/s/", position: 0 },
+    { word: "sip", symbol: "/ɪ/", position: 1 },
+    { word: "panda", symbol: "/p/", position: 0 },
+    { word: "panda", symbol: "/æ/", position: 1 },
+    { word: "panda", symbol: "/n/", position: 2 },
+    { word: "panda", symbol: "/d/", position: 3 },
+  ];
+
+  for (const link of MVP_RECIPE_LINKS) {
+    const wordId = wordMap.get(link.word);
+    const phonemeId = phonemeIdBySymbol.get(link.symbol);
+    if (!wordId || !phonemeId) {
+      throw new Error(`MVP recipe link 找不到 word=${link.word} symbol=${link.symbol}`);
+    }
+    await prisma.wordPhoneme.create({ data: { wordId, phonemeId, position: link.position } });
+  }
+  console.log(`  ✅ ${MVP_RECIPE_LINKS.length} MVP recipe word-phoneme links added`);
 
   // Create store items
   for (const item of storeItems) {

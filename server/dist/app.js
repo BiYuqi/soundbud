@@ -16,7 +16,7 @@ import forestRoutes from "./routes/forest.js";
 import dailyQuestRoutes from "./routes/daily-quests.js";
 import achievementRoutes from "./routes/achievements.js";
 import storeRoutes from "./routes/store.js";
-import battleRoutes from "./routes/battle.js";
+import catchRoutes from "./routes/catch.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export async function createApp() {
     const app = Fastify({
@@ -54,7 +54,7 @@ export async function createApp() {
     await app.register(dailyQuestRoutes, { prefix: "/api/daily-quests" });
     await app.register(achievementRoutes, { prefix: "/api/achievements" });
     await app.register(storeRoutes, { prefix: "/api/store" });
-    await app.register(battleRoutes, { prefix: "/api/battle" });
+    await app.register(catchRoutes, { prefix: "/api/catch" });
     return app;
 }
 //# sourceMappingURL=app.js.map

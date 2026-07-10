@@ -17,7 +17,7 @@
 |---|------|--------|------|------|------|
 | S0 | [s0-conventions](./tasks/s0-conventions.md) | 施工统一约定(每个任务开工前必读) | — | ✅ | — |
 | S1 | [s1-archipelago-map](./tasks/s1-archipelago-map.md) | 群岛长卷轴地图:7 主题岛+家园岛,栖息点,云雾解锁;清理旧地图 | 前端 | ⏸️ 60%,断点见文档文末 | /map-sample |
-| S2 | [s2-data-remap](./tasks/s2-data-remap.md) | 数据层:catch API + 音块经济 + 48 怪映射 seed + 配方通路 | 后端 | ⬜ | —(勿与他人同改 types) |
+| S2 | [s2-data-remap](./tasks/s2-data-remap.md) | 数据层:catch API + 音块经济 + 48 怪映射 seed + 配方通路 | 后端 | ✅ | —(勿与他人同改 types) |
 | S3 | [s3-catch-loop](./tasks/s3-catch-loop.md) | 捕声循环:栖息点遭遇 → 听辨 → 捕获 → 音块入账 | 前端 | ⬜ | S1,S2 |
 | S4 | [s4-taming-codex](./tasks/s4-taming-codex.md) | 驯服仪式(≤60s)+ 图鉴 remap | 前端 | ⬜ | S3 |
 | S5 | [s5-word-forge](./tasks/s5-word-forge.md) | 家园岛+合成台:音块拼词 → 单词实体入岛(UserBuild) | 前后端 | ⬜ | S2,S3 |
