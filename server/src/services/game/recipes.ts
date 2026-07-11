@@ -1,32 +1,24 @@
 // =====================================================================
-// MVP 配方（S2 定案）——元音草原岛可造的 ~20 词，全部为 seed 里已有单词，
-// 只是原本每个单词大多只挂了 1 条 WordPhoneme 链接（因为它是「某音标的例词」，
-// 不是完整音标序列）。seed.ts 里的 MVP_RECIPE_LINKS 按各词 phonetic 字段
-// 补全成完整有序序列，这里只登记「这 20 个词是 MVP 配方」，供 GET /api/words
-// 标记 isMvpRecipe（选常量表方案，零 schema 迁移）。
+// MVP 配方（S2 定案，S5 改版）——家园岛合成台可造的词。
+// S2 原定 20 词（cat/cup/bus/dog/bed/sit/read/bee/we/book/cool/bird/board/
+// top/put/mud/card/lab/sip/panda）是纯后端任务时随手定的，完全没考虑 Tiny
+// Swords 素材库（战争题材，无猫/狗/杯子/书/卡片实物贴图）能不能配出实体贴图。
+// S5 改成素材库里真实有实物贴图、且 Word 表里已有对应单词的 8 个词（原候选
+// bridge 因贴图实为地形拼接图（多块桥面拼接，非独立摆件）不可用，换成 grass，
+// 用 Bushe1.png 代表草丛）。判定逻辑不变：仍是「登记哪些词是 MVP 配方」，供
+// GET /api/words / GET /api/base 标记 isMvpRecipe，配方的完整音标序列仍是查
+// WordPhoneme（S5 backfill 补全）。
 // =====================================================================
 
 export const MVP_RECIPE_WORDS: string[] = [
-  "cat",
-  "cup",
-  "bus",
-  "dog",
-  "bed",
-  "sit",
-  "read",
-  "bee",
-  "we",
-  "book",
-  "cool",
-  "bird",
-  "board",
-  "top",
-  "put",
-  "mud",
-  "card",
-  "lab",
-  "sip",
-  "panda",
+  "tree",
+  "cloud",
+  "home",
+  "hut",
+  "wood",
+  "lamb",
+  "red",
+  "grass",
 ];
 
 export function isMvpRecipe(word: string): boolean {

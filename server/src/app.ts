@@ -18,6 +18,7 @@ import dailyQuestRoutes from "./routes/daily-quests.js";
 import achievementRoutes from "./routes/achievements.js";
 import storeRoutes from "./routes/store.js";
 import catchRoutes from "./routes/catch.js";
+import baseRoutes from "./routes/base.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -64,6 +65,7 @@ export async function createApp() {
   await app.register(achievementRoutes, { prefix: "/api/achievements" });
   await app.register(storeRoutes, { prefix: "/api/store" });
   await app.register(catchRoutes, { prefix: "/api/catch" });
+  await app.register(baseRoutes, { prefix: "/api/base" });
 
   return app;
 }

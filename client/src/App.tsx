@@ -10,7 +10,7 @@ import { LoginPage } from "./routes/login";
 import { RegisterPage } from "./routes/register";
 
 // Protected pages — lazy loaded
-const DashboardPage = lazy(() => import("./routes/dashboard").then((m) => ({ default: m.DashboardPage })));
+const BasePage = lazy(() => import("./routes/base").then((m) => ({ default: m.BasePage })));
 const ContinentMapPage = lazy(() => import("./routes/continent-map").then((m) => ({ default: m.ContinentMapPage })));
 const EncounterPage = lazy(() => import("./routes/encounter").then((m) => ({ default: m.EncounterPage })));
 const TamePage = lazy(() => import("./routes/tame").then((m) => ({ default: m.TamePage })));
@@ -81,8 +81,8 @@ function AppRoutes() {
       >
         {/* 内容页套 PageContainer(居中列)。G3 起的游戏页(大陆地图/战斗/据点)
             不套,直接在 Layout 全屏区铺满。 */}
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<PageContainer><DashboardPage /></PageContainer>} />
+        <Route path="/" element={<Navigate to="/base" replace />} />
+        <Route path="/base" element={<BasePage />} />
         <Route path="/learn" element={<ContinentMapPage />} />
         <Route path="/learn/encounter/:phonemeId" element={<EncounterPage />} />
         <Route path="/learn/tame/:phonemeId" element={<TamePage />} />

@@ -422,6 +422,87 @@ export interface EnhancedProgressResponse {
   newAchievements: Array<{ key: string; name: string; reward: number }>;
 }
 
+// =====================
+// Base — GET /api/base · POST /api/base/forge
+// PATCH/DELETE /api/base/builds/:id
+// =====================
+export interface BaseSoundBlock {
+  phonemeId: number;
+  symbol: string;
+  soundBlocks: number;
+  audioUrl: string | null;
+}
+
+export interface BaseRecipePhoneme {
+  phonemeId: number;
+  symbol: string;
+  position: number;
+  known: boolean;
+  region: string;
+}
+
+export interface BaseRecipe {
+  wordId: number;
+  word: string;
+  meaning: string;
+  audioUrl: string | null;
+  phonemes: BaseRecipePhoneme[];
+  canAttempt: boolean;
+  built: boolean;
+}
+
+export interface BaseBuildItem {
+  id: number;
+  wordId: number;
+  word: string;
+  gridX: number;
+  gridY: number;
+}
+
+export interface BaseResponse {
+  soundBlocks: BaseSoundBlock[];
+  recipes: BaseRecipe[];
+  builds: BaseBuildItem[];
+}
+
+export interface ForgeRequest {
+  wordId: number;
+  attemptedPhonemeIds: number[];
+  gridX: number;
+  gridY: number;
+}
+
+export type ForgeFailReason = "not_a_recipe" | "wrong_order" | "insufficient_blocks" | "grid_occupied";
+
+export interface ForgeSuccessResponse {
+  ok: true;
+  build: BaseBuildItem;
+  soundBlocks: BaseSoundBlock[];
+}
+
+export interface ForgeFailureResponse {
+  ok: false;
+  reason: ForgeFailReason;
+  wrongIndex?: number;
+  missingPhonemeId?: number;
+}
+
+export type ForgeResponse = ForgeSuccessResponse | ForgeFailureResponse;
+
+export interface MoveBuildRequest {
+  gridX: number;
+  gridY: number;
+}
+
+export type MoveBuildResponse =
+  | { ok: true; build: { id: number; gridX: number; gridY: number } }
+  | { ok: false; reason: "grid_occupied" };
+
+export interface RecallBuildResponse {
+  ok: true;
+  soundBlocks: BaseSoundBlock[];
+}
+
 // Error
 export interface ApiError {
   error: {

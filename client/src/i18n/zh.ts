@@ -159,23 +159,14 @@ const zh = {
   "cat.liquid": "流音",
   "cat.glide": "滑音",
 
-  // Dashboard
-  "dashboard.welcome": "你好，小学习者！👋",
+  // Dashboard(原独立页面,S5 内容并入 profile,仅保留仍被引用的 key)
   "dashboard.phonemesLearned": "今日新学",
   "dashboard.practiceCount": "练习次数",
   "dashboard.practiceScore": "练习得分",
   "dashboard.dayStreak": "连续天数",
   "dashboard.days": "天",
-  "dashboard.quickActions": "快捷入口",
-  "dashboard.startLearning": "开始学习",
-  "dashboard.continueLast": "继续上次",
-  "dashboard.todayPractice": "今日练习",
-  "dashboard.noLastPhoneme": "还没有学习记录",
   "dashboard.recentActivity": "最近活动",
   "dashboard.noRecentActivity": "还没有练习记录，快去练习吧！",
-  "dashboard.onboardingTitle": "欢迎来到 PhonoKids！🎉",
-  "dashboard.onboardingMessage": "点击下方「开始学习」探索 44 个英语音标，开启你的发音学习之旅！",
-  "dashboard.onboardingCTA": "开始学习",
 
   // Practice
   "practice.title": "练习",
@@ -306,6 +297,31 @@ const zh = {
   "profile.totalPractices": "练习次数",
   "profile.avgScore": "平均得分",
   "profile.bestStreak": "最长连续天数",
+
+  // Base / Forge (S5 家园岛 + 合成台)
+  "base.forgeButton": "合成台",
+  "base.moveHint": "点一个空格子放过去吧",
+  "base.gridOccupied": "这个格子被占了",
+  "base.islandFull": "岛已经摆满啦",
+  "base.recallConfirm": "确定要收回吗？只会退回一半音块哦",
+  "base.moveButton": "移动",
+  "base.recallButton": "收回",
+  "base.closeButton": "关闭",
+  "base.noSoundBlocksYet": "还没有音块，先去抓声音吧！",
+  "base.emptySlot": "空地",
+  "base.emptyIslandGuide": "去抓声音，回来造词！",
+  "base.builtBadge": "已拥有",
+  "forge.title": "配方册",
+  "forge.close": "关闭",
+  "forge.gotoPrefix": "去",
+  "forge.gotoSuffix": "抓这个音",
+  "forge.backToList": "返回配方册",
+  "forge.successText": "造出来啦！",
+  "forge.wrongSlotPrefix": "第",
+  "forge.wrongSlotSuffix": "格拼错啦，再试试！",
+  "forge.insufficientBlocks": "音块不够啦",
+  "forge.clear": "清空",
+  "forge.confirmButton": "合成！",
 
   // Error & Not Found
   "error.oops": "哎呀，出问题了！",

@@ -5,6 +5,9 @@ import { getProgress } from "../api/progress";
 import { getStats } from "../api/stats";
 import { updateProfile, clearLearningData } from "../api/profile";
 import type { ProgressResponse, StatsResponse } from "../types/api";
+import { TodayStats } from "../components/stats/TodayStats";
+import { WeekActivity } from "../components/stats/WeekActivity";
+import { RecentActivity } from "../components/stats/RecentActivity";
 
 const AVATARS = ["👤", "👦", "👧", "🧒", "🧑", "🎓"];
 
@@ -231,7 +234,10 @@ export function ProfilePage() {
 
       {loadState.status === "success" && (
         <>
-          {/* Progress bar */}
+          {/* Today's Stats(原 dashboard 页内容,S5 并入 profile) */}
+          <TodayStats today={loadState.stats.today} />
+
+          {/* Progress bar(原 dashboard 页"概览进度条",含元音/辅音细分,取代 profile 原先的单条总进度） */}
           <div className="bg-white rounded-2xl border border-gray-200 p-5">
             <h3 className="text-sm font-bold text-gray-700 mb-4">
               {t("profile.overallProgress")}
@@ -239,19 +245,47 @@ export function ProfilePage() {
 
             <div className="mb-4">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm text-gray-500">{t("profile.overallProgress")}</span>
+                <span className="text-sm font-medium text-gray-600">
+                  {t("profile.overallProgress")}
+                </span>
                 <span className="text-xs font-bold text-gray-500">
-                  {loadState.progress.summary.completed}/{loadState.progress.summary.total}
+                  {loadState.stats.progress.overall.completed}/{loadState.stats.progress.overall.total} ({loadState.stats.progress.overall.percent}%)
                 </span>
               </div>
-              <div className="h-4 bg-gray-100 rounded-full overflow-hidden">
+              <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary-400 rounded-full transition-all duration-500"
-                  style={{
-                    width: `${loadState.progress.summary.total > 0
-                      ? Math.round((loadState.progress.summary.completed / loadState.progress.summary.total) * 100)
-                      : 0}%`,
-                  }}
+                  style={{ width: `${loadState.stats.progress.overall.percent}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="mb-4">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-sm font-medium text-gray-600">{t("cat.vowel")}</span>
+                <span className="text-xs font-bold text-gray-500">
+                  {loadState.stats.progress.vowel.completed}/{loadState.stats.progress.vowel.total} ({loadState.stats.progress.vowel.percent}%)
+                </span>
+              </div>
+              <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-fun-pink rounded-full transition-all duration-500"
+                  style={{ width: `${loadState.stats.progress.vowel.percent}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="mb-4">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-sm font-medium text-gray-600">{t("cat.consonant")}</span>
+                <span className="text-xs font-bold text-gray-500">
+                  {loadState.stats.progress.consonant.completed}/{loadState.stats.progress.consonant.total} ({loadState.stats.progress.consonant.percent}%)
+                </span>
+              </div>
+              <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-fun-sky rounded-full transition-all duration-500"
+                  style={{ width: `${loadState.stats.progress.consonant.percent}%` }}
                 />
               </div>
             </div>
@@ -278,6 +312,9 @@ export function ProfilePage() {
             </div>
           </div>
 
+          {/* Week Activity(原 dashboard 页内容） */}
+          <WeekActivity weekActivity={loadState.stats.weekActivity} />
+
           {/* Detailed stats */}
           <div className="bg-white rounded-2xl border border-gray-200 p-5">
             <h3 className="text-sm font-bold text-gray-700 mb-4">{t("profile.stats")}</h3>
@@ -302,6 +339,9 @@ export function ProfilePage() {
               </div>
             </div>
           </div>
+
+          {/* Recent Activity(原 dashboard 页内容） */}
+          <RecentActivity records={loadState.stats.recentRecords} />
         </>
       )}
 

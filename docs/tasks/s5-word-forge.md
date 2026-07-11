@@ -26,3 +26,13 @@
 
 ## 验收
 - 造 3 个词全链路(含 1 次失败反馈)截图;实体摆放/移动/收回;刷新持久化(UserBuild 落库);typecheck+build 绿。
+
+## 完工状态(2026-07-11)✅
+
+MVP 配方词从旧的抽象 20 词(cat/cup/bus…)换成 8 个 Tiny Swords 素材库里有实物贴图的词:`tree, cloud, home, hut, wood, lamb, red, grass`(原计划的 `bridge` 因 PIL 核实是拼接图集非独立摆件,换成 `grass`)。`WordPhoneme` 完整序列已一次性 backfill(脚本跑完即删)。
+
+- 后端:`services/game/forge.ts`(判序+扣音块+UserBuild 增删改)、`routes/base.ts`(`GET /api/base`、`POST /api/base/forge`、`PATCH/DELETE /api/base/builds/:id`)。
+- 前端:`/base` 家园岛页(`routes/base.tsx` + `BaseIslandScene.tsx` + `ForgePanel.tsx` + `WordEntitySprite.tsx`,14×11 手写岛+20 格摆放网格);导航「据点」及 `"/"` 首页重定向均改指 `/base`。
+- 旧 `/dashboard` 已删,内容(今日统计/概览进度条/本周活跃/最近记录)合并进 `/profile`;`QuickActions` 随 dashboard 一并删除(nav 已提供等价入口)。
+- client `tsc --noEmit`+`npm run build`、server `tsc --noEmit` 均绿(交付后复核通过)。`dev.db` 仅新增 1 个测试账号 + 25 行 `WordPhoneme` backfill + 1 行 `UserBuild`,14 个真实账号未受影响,全程未跑 `prisma db seed`。
+- 遗留:移动/收回(退一半音块)、并发抢格(`grid_occupied`)分支已实现但未做专项验证;无自动化测试(与其他 `services/game/*` 现状一致);旧 dashboard 的"欢迎语/首次引导横幅"未迁移,若还需要新手引导,建议放到 `/base` 首屏(需另开任务讨论)。

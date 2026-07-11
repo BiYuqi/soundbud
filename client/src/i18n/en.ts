@@ -161,23 +161,14 @@ const en: Translations = {
   "cat.liquid": "Liquid",
   "cat.glide": "Glide",
 
-  // Dashboard
-  "dashboard.welcome": "Welcome, Learner! 👋",
+  // Dashboard(formerly a standalone page; S5 merged its content into profile, only still-used keys kept)
   "dashboard.phonemesLearned": "Learned Today",
   "dashboard.practiceCount": "Practices",
   "dashboard.practiceScore": "Practice Score",
   "dashboard.dayStreak": "Day Streak",
   "dashboard.days": "days",
-  "dashboard.quickActions": "Quick Actions",
-  "dashboard.startLearning": "Start Learning",
-  "dashboard.continueLast": "Continue",
-  "dashboard.todayPractice": "Practice",
-  "dashboard.noLastPhoneme": "No learning records yet",
   "dashboard.recentActivity": "Recent Activity",
   "dashboard.noRecentActivity": "No practice records yet. Let's go practice!",
-  "dashboard.onboardingTitle": "Welcome to PhonoKids! 🎉",
-  "dashboard.onboardingMessage": "Tap \"Start Learning\" below to explore all 44 English phonemes and begin your pronunciation journey!",
-  "dashboard.onboardingCTA": "Start Learning",
 
   // Practice
   "practice.title": "Practice",
@@ -308,6 +299,31 @@ const en: Translations = {
   "profile.totalPractices": "Total Practices",
   "profile.avgScore": "Average Score",
   "profile.bestStreak": "Best Streak",
+
+  // Base / Forge (S5 home island + forge table)
+  "base.forgeButton": "Forge",
+  "base.moveHint": "Tap an empty plot to move it there",
+  "base.gridOccupied": "That plot is taken",
+  "base.islandFull": "The island is full",
+  "base.recallConfirm": "Recall this? Only half the sound blocks will be refunded.",
+  "base.moveButton": "Move",
+  "base.recallButton": "Recall",
+  "base.closeButton": "Close",
+  "base.noSoundBlocksYet": "No sound blocks yet — go catch some sounds!",
+  "base.emptySlot": "Empty plot",
+  "base.emptyIslandGuide": "Go catch sounds, then come back to forge words!",
+  "base.builtBadge": "Owned",
+  "forge.title": "Recipe Book",
+  "forge.close": "Close",
+  "forge.gotoPrefix": "Go to ",
+  "forge.gotoSuffix": " to catch this sound",
+  "forge.backToList": "Back to recipes",
+  "forge.successText": "Forged!",
+  "forge.wrongSlotPrefix": "Slot ",
+  "forge.wrongSlotSuffix": " is wrong — try again!",
+  "forge.insufficientBlocks": "Not enough sound blocks",
+  "forge.clear": "Clear",
+  "forge.confirmButton": "Forge!",
 
   // Error & Not Found
   "error.oops": "Oops! Something went wrong",
