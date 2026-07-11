@@ -1,10 +1,6 @@
 const zh = {
   // Navigation
-  "nav.home": "首页",
-  "nav.learn": "学习",
-  "nav.practice": "练习",
   "nav.profile": "我的",
-  "nav.review": "复习",
   "nav.logout": "退出登录",
   "nav.forest": "我的岛",
   "nav.explore": "探险",
@@ -12,8 +8,6 @@ const zh = {
   "nav.collection": "图鉴",
 
   // Auth - shared
-  "auth.nickname": "昵称",
-  "auth.password": "密码",
   "auth.loggingIn": "登录中…",
   "auth.creatingAccount": "创建中…",
 
@@ -58,32 +52,15 @@ const zh = {
   "lang.switch": "EN",
   "lang.label": "语言",
 
-  // Dashboard (reused label)
-  "learn.progress": "📊 学习进度",
-
-  // Continent Map (G3，旧版遗留)
-  "map.title": "声音群岛",
-  "map.subtitle": "竖起耳朵，捕捉藏在草丛里的声音怪！",
-  "map.materials": "材料",
-  "map.conquered": "已攻克",
-  "map.loading": "正在绘制大陆…",
-  "map.empty": "这个区域还没有神庙",
-  "map.lockedPrefix": "🔒 还需攻克 ",
-  "map.lockedSuffix": " 个音标解锁",
-  "map.enter": "进入神庙",
-  "map.mastery": "掌握度",
-  "map.regionLocked": "区域未解锁",
-
   // 群岛长卷轴地图（S1）
+  "map.mastery": "掌握度",
   "map.isleSuffix": "岛",
   "map.home": "我的岛",
   "map.underConstruction": "建设中",
   "map.captured": "已捕获",
-  "map.notCaptured": "未捕获",
   "map.captureUnlockPrefix": "捕获 ",
   "map.captureUnlockSuffix": " 只解锁",
   "map.enterHabitat": "进入",
-  "map.islandLocked": "这座岛还没解锁",
 
   // Encounter (S3 捕声循环)
   "encounter.back": "返回",
@@ -111,7 +88,6 @@ const zh = {
 
   // Codex / 图鉴 (S4)
   "collection.subtitle": "捕获 + 驯服声音怪，点亮你的图鉴！",
-  "collection.caughtBadge": "已捕获",
   "collection.tamedBadge": "已驯服",
   "collection.twinBadge": "孪生",
   "collection.loading": "正在整理图鉴…",
@@ -145,19 +121,6 @@ const zh = {
   "cat.vowel": "元音",
   "cat.consonant": "辅音",
 
-  // Vowel subtypes
-  "cat.long": "长元音",
-  "cat.short": "短元音",
-  "cat.diphthong": "双元音",
-
-  // Consonant subtypes
-  "cat.plosive": "爆破音",
-  "cat.fricative": "摩擦音",
-  "cat.affricate": "破擦音",
-  "cat.nasal": "鼻音",
-  "cat.liquid": "流音",
-  "cat.glide": "滑音",
-
   // Dashboard(原独立页面,S5 内容并入 profile,仅保留仍被引用的 key)
   "dashboard.phonemesLearned": "今日新学",
   "dashboard.practiceCount": "练习次数",
@@ -167,7 +130,7 @@ const zh = {
   "dashboard.recentActivity": "最近活动",
   "dashboard.noRecentActivity": "还没有练习记录，快去练习吧！",
 
-  // Practice
+  // Practice(/practice 路由已从导航/App.tsx 移除(S7),代码保留待后续改造复用,故 key 仍需保留)
   "practice.title": "练习",
   "practice.subtitle": "选择一种练习方式，巩固你的发音！",
   "practice.listenMatch": "听音选择",
@@ -222,12 +185,9 @@ const zh = {
   "practice.retry": "重试",
 
   // Phoneme Detail
-  "detail.comingSoon": "音标详情即将上线",
-  "detail.title": "音标详情",
   "detail.audio": "发音",
   "detail.play": "播放",
   "detail.pause": "暂停",
-  "detail.speed": "语速",
   "detail.loop": "循环",
   "detail.noAudio": "暂无音频",
   "detail.tips": "发音要领",
@@ -236,21 +196,13 @@ const zh = {
   "detail.side": "侧面",
   "detail.noMouthShape": "暂无口型示意图",
   "detail.words": "它出现在这些词里",
-  "detail.startPractice": "开始练习",
-  "detail.prev": "上一个",
-  "detail.next": "下一个",
   "detail.backToMap": "返回学习地图",
   "detail.notFound": "音标未找到",
-  "detail.notFoundMessage": "这个音标不存在哦，我们换个看看？",
-  "detail.enlarge": "点击放大",
-  "detail.closeLightbox": "关闭",
 
   // Word Detail
   "word.back": "返回",
   "word.breakdown": "音标拆解",
-  "word.letter": "字母",
   "word.phoneme": "音标",
-  "word.playWord": "播放单词发音",
   "word.relatedWords": "相关单词",
   "word.relatedHint": "这些单词和当前单词有共同的音标，一起学习吧！",
   "word.notFound": "单词未找到",
@@ -276,7 +228,6 @@ const zh = {
   "stats.sat": "六",
 
   // Profile
-  "profile.comingSoon": "个人主页即将上线",
   "profile.myProfile": "我的学习档案",
   "profile.overallProgress": "总进度",
   "profile.guest": "小学习者",
@@ -285,15 +236,12 @@ const zh = {
   "profile.cancel": "取消",
   "profile.saved": "已保存！",
   "profile.saveFailed": "保存失败",
-  "profile.nicknameTaken": "昵称已被使用",
   "profile.chooseAvatar": "选择头像",
   "profile.clearData": "清除学习数据",
   "profile.clearDataWarning": "这将删除你所有的学习记录和进度，此操作不可撤销！",
   "profile.clearDataConfirm": "确定要清除所有数据吗？",
-  "profile.clearDataDone": "数据已清除",
   "profile.stats": "学习统计",
   "profile.totalPractices": "练习次数",
-  "profile.avgScore": "平均得分",
   "profile.bestStreak": "最长连续天数",
 
   // Base / Forge (S5 家园岛 + 合成台)

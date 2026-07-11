@@ -2,11 +2,7 @@ import type { Translations } from "./zh";
 
 const en: Translations = {
   // Navigation
-  "nav.home": "Home",
-  "nav.learn": "Learn",
-  "nav.practice": "Practice",
   "nav.profile": "Profile",
-  "nav.review": "Review",
   "nav.logout": "Logout",
   "nav.forest": "My Island",
   "nav.explore": "Adventure",
@@ -14,8 +10,6 @@ const en: Translations = {
   "nav.collection": "Codex",
 
   // Auth - shared
-  "auth.nickname": "Nickname",
-  "auth.password": "Password",
   "auth.loggingIn": "Logging in…",
   "auth.creatingAccount": "Creating account…",
 
@@ -60,32 +54,15 @@ const en: Translations = {
   "lang.switch": "中文",
   "lang.label": "Language",
 
-  // Dashboard (reused label)
-  "learn.progress": "📊 Learning Progress",
-
-  // Continent Map (G3, legacy)
-  "map.title": "Sound Isles",
-  "map.subtitle": "Listen closely — catch the sound monsters hiding in the grass!",
-  "map.materials": "Materials",
-  "map.conquered": "Conquered",
-  "map.loading": "Drawing the continent…",
-  "map.empty": "No shrines in this region yet",
-  "map.lockedPrefix": "🔒 Conquer ",
-  "map.lockedSuffix": " more to unlock",
-  "map.enter": "Enter Shrine",
-  "map.mastery": "Mastery",
-  "map.regionLocked": "Region locked",
-
   // Archipelago map (S1)
+  "map.mastery": "Mastery",
   "map.isleSuffix": " Isle",
   "map.home": "My Island",
   "map.underConstruction": "Under Construction",
   "map.captured": "Captured",
-  "map.notCaptured": "Not captured yet",
   "map.captureUnlockPrefix": "Capture ",
   "map.captureUnlockSuffix": " more to unlock",
   "map.enterHabitat": "Enter",
-  "map.islandLocked": "This isle is not unlocked yet",
 
   // Encounter (S3 catch loop)
   "encounter.back": "Back",
@@ -113,7 +90,6 @@ const en: Translations = {
 
   // Codex (S4)
   "collection.subtitle": "Catch + tame sound monsters to fill your codex!",
-  "collection.caughtBadge": "Caught",
   "collection.tamedBadge": "Tamed",
   "collection.twinBadge": "Twins",
   "collection.loading": "Sorting the codex…",
@@ -147,19 +123,6 @@ const en: Translations = {
   "cat.vowel": "Vowels",
   "cat.consonant": "Consonants",
 
-  // Vowel subtypes
-  "cat.long": "Long",
-  "cat.short": "Short",
-  "cat.diphthong": "Diphthong",
-
-  // Consonant subtypes
-  "cat.plosive": "Plosive",
-  "cat.fricative": "Fricative",
-  "cat.affricate": "Affricate",
-  "cat.nasal": "Nasal",
-  "cat.liquid": "Liquid",
-  "cat.glide": "Glide",
-
   // Dashboard(formerly a standalone page; S5 merged its content into profile, only still-used keys kept)
   "dashboard.phonemesLearned": "Learned Today",
   "dashboard.practiceCount": "Practices",
@@ -169,7 +132,7 @@ const en: Translations = {
   "dashboard.recentActivity": "Recent Activity",
   "dashboard.noRecentActivity": "No practice records yet. Let's go practice!",
 
-  // Practice
+  // Practice (/practice route removed from nav/App.tsx in S7; code kept for future rework, so keys stay)
   "practice.title": "Practice",
   "practice.subtitle": "Choose a practice mode to sharpen your skills!",
   "practice.listenMatch": "Listen & Match",
@@ -224,12 +187,9 @@ const en: Translations = {
   "practice.retry": "Retry",
 
   // Phoneme Detail
-  "detail.comingSoon": "Phoneme detail coming soon",
-  "detail.title": "Phoneme Detail",
   "detail.audio": "Audio",
   "detail.play": "Play",
   "detail.pause": "Pause",
-  "detail.speed": "Speed",
   "detail.loop": "Loop",
   "detail.noAudio": "No audio available",
   "detail.tips": "How to Make the Sound",
@@ -238,21 +198,13 @@ const en: Translations = {
   "detail.side": "Side",
   "detail.noMouthShape": "No mouth shape available",
   "detail.words": "It appears in these words",
-  "detail.startPractice": "Start Practice",
-  "detail.prev": "Previous",
-  "detail.next": "Next",
   "detail.backToMap": "Back to Map",
   "detail.notFound": "Phoneme Not Found",
-  "detail.notFoundMessage": "This phoneme doesn't exist. Let's try another!",
-  "detail.enlarge": "Click to enlarge",
-  "detail.closeLightbox": "Close",
 
   // Word Detail
   "word.back": "Back",
   "word.breakdown": "Phoneme Breakdown",
-  "word.letter": "Letter",
   "word.phoneme": "Phoneme",
-  "word.playWord": "Play word pronunciation",
   "word.relatedWords": "Related Words",
   "word.relatedHint": "These words share phonemes with the current word. Learn them together!",
   "word.notFound": "Word Not Found",
@@ -278,7 +230,6 @@ const en: Translations = {
   "stats.sat": "Sat",
 
   // Profile
-  "profile.comingSoon": "Profile page coming soon",
   "profile.myProfile": "My Learning Profile",
   "profile.overallProgress": "Overall Progress",
   "profile.guest": "Learner",
@@ -287,15 +238,12 @@ const en: Translations = {
   "profile.cancel": "Cancel",
   "profile.saved": "Saved!",
   "profile.saveFailed": "Save failed",
-  "profile.nicknameTaken": "Nickname already taken",
   "profile.chooseAvatar": "Choose Avatar",
   "profile.clearData": "Clear Learning Data",
   "profile.clearDataWarning": "This will delete all your learning records and progress. This cannot be undone!",
   "profile.clearDataConfirm": "Are you sure you want to clear all data?",
-  "profile.clearDataDone": "Data cleared",
   "profile.stats": "Learning Stats",
   "profile.totalPractices": "Total Practices",
-  "profile.avgScore": "Average Score",
   "profile.bestStreak": "Best Streak",
 
   // Base / Forge (S5 home island + forge table)

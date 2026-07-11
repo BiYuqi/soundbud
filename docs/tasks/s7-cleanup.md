@@ -11,19 +11,19 @@ S1-S6 完成后自检发现一批 v1 遗留死代码和仓库卫生问题。本�
 
 ### 7.1 删除孤儿页面
 
-全站导航(Sidebar / BottomTabBar / MobileHeader / 所有页面内链接)已无入口指向以下路由,确认后删除:
+全站导航(Sidebar / BottomTabBar / MobileHeader / 所有页面内链接)已无入口指向以下路由,确认后处理:
 
-- `client/src/routes/practice.tsx` + `App.tsx` 中 `/practice` 路由
-- `client/src/routes/achievements.tsx` + `App.tsx` 中 `/achievements` 路由
+- `client/src/routes/achievements.tsx` + `App.tsx` 中 `/achievements` 路由 —— **删除**(页面本身只是占位"即将上线",无未来复用计划)。
+- `client/src/routes/practice.tsx` + `App.tsx` 中 `/practice` 路由 —— **仅去路由,代码保留**(施工中用户明确要求:practice 四模式后续可能改造复用,不删源码)。`App.tsx` 里的 lazy import + `<Route path="/practice">` 已移除,但以下文件原样保留在仓库、不接入任何入口:`routes/practice.tsx`、`hooks/usePracticeSession.ts`、`api/practice.ts`、`audio/celebration-sound.ts`、`components/practice/*.tsx`(6 个文件)。相应地 `types/api.ts` 里的 `PracticeType`/`PracticeQuestion`/`PracticeSubmitResult` 等类型,以及 `i18n/{zh,en}.ts` 里的 `practice.*` 系列 key 也原样保留(这些类型/key 只被这批未接入代码引用,`tsc -b` 严格模式仍会检查到孤儿文件,删类型/key 会导致它们编译报错)。
 
-**删除纪律**:删每个文件前先 `grep` 它 import 的组件/hook/API 模块,凡是**只被这两个页面引用**的,一并删除(预计涉及 `components/practice/` 部分文件、`api/` 个别模块);被 `encounter.tsx` / `tame.tsx` / `review.tsx` 复用的**绝对不能动**。每删一层重新 grep 一次。
+**删除纪律(仅适用于 achievements)**:删除前先 `grep` 它 import 的组件/hook/API 模块,凡是**只被 achievements 页引用**的一并删除;被 `encounter.tsx` / `tame.tsx` / `review.tsx` 复用的**绝对不能动**。每删一层重新 grep 一次。
 
 ### 7.2 i18n 死 key 清理
 
 对 `client/src/i18n/zh.ts` 和 `en.ts` 做一轮 key 级 grep 审计,删除无引用的 key。已知嫌疑(删前逐个确认):
 
 - `map.title` `map.subtitle` `map.materials` `map.conquered` `map.enter` `map.empty` `map.loading` `map.regionLocked` `map.lockedPrefix/Suffix`
-- 7.1 删除 practice/achievements 页后失去引用的 `practice.*` / 成就相关 key
+- 7.1 删除 achievements 页后失去引用的成就相关 key(`practice.*` 因代码保留不删,见 7.1 备注)
 - `nav.home` `nav.learn` `nav.practice` `nav.review`(旧导航遗留)
 
 注意:`map.mastery` 仍被 `collection-detail.tsx` 引用,**保留**。`dashboard.*` 由 S9 profile 重构处置,本任务不动。
@@ -41,4 +41,4 @@ S1-S6 完成后自检发现一批 v1 遗留死代码和仓库卫生问题。本�
 
 - client `npm run typecheck` + `npm run build`(严格模式会抓出漏删的未用 import)通过
 - `git status` 干净(dev.db 不再出现在 modified 列表)
-- 手工走查:桌面端侧边栏能进 profile;`/practice` `/achievements` 直接输 URL 返回 404 页
+- 手工走查:桌面端侧边栏能进 profile;`/practice` `/achievements` 直接输 URL 返回 404 页(practice 源码仍在仓库,只是没有路由指向它)

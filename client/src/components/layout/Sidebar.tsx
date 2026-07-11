@@ -49,6 +49,26 @@ export function Sidebar() {
       ))}
 
       <div className="mt-auto flex flex-col items-center gap-2 pb-2">
+        {/* Profile */}
+        <NavLink
+          to="/profile"
+          title={collapsed ? t("nav.profile") : undefined}
+          className={({ isActive }) =>
+            `flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl transition-all duration-300 ${
+              collapsed ? "w-[56px]" : "w-[88px]"
+            } ${
+              isActive
+                ? "bg-primary-100 text-primary-600"
+                : "text-gray-400 hover:bg-gray-100"
+            }`
+          }
+        >
+          <span className="text-2xl">👤</span>
+          {!collapsed && (
+            <span className="text-xs font-semibold leading-tight">{t("nav.profile")}</span>
+          )}
+        </NavLink>
+
         {/* Collapse toggle */}
         <button
           type="button"

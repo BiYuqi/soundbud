@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local SQLite dev database
+server/dev.db
+server/dev.db-journal

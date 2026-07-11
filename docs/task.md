@@ -22,7 +22,7 @@
 
 | # | 任务 | 一句话 | 类型 | 状态 | 依赖 |
 |---|------|--------|------|------|------|
-| S7 | [s7-cleanup](./tasks/s7-cleanup.md) | 死代码清理(孤儿页/死 i18n key)+ dev.db 出 git + 桌面 profile 入口 | 前端+仓库 | ⬜ | —(勿与 S8 同改 i18n) |
+| S7 | [s7-cleanup](./tasks/s7-cleanup.md) | 死代码清理(孤儿页/死 i18n key)+ dev.db 出 git + 桌面 profile 入口 | 前端+仓库 | ✅ | —(勿与 S8 同改 i18n) |
 | S8 | [s8-map-revamp](./tasks/s8-map-revamp.md) | 探险页改版:删地图我的岛/顺序反转/左侧索引/HUD 右上角/岛名教材化(r→摩擦)/修栖息点点不动 | 前后端 | ⬜ | —(勿与 S7 同改 i18n) |
 | S9 | [s9-style-unify](./tasks/s9-style-unify.md) | 训练场/图鉴/详情/菜单四件套风格统一 + profile 精简换 v2 数据 | 前端 | ⬜ | S8 |
 

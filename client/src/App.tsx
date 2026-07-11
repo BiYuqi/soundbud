@@ -18,11 +18,9 @@ const CollectionDetailPage = lazy(() =>
   import("./routes/collection-detail").then((m) => ({ default: m.CollectionDetailPage })),
 );
 const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ default: m.WordDetailPage })));
-const PracticePage = lazy(() => import("./routes/practice").then((m) => ({ default: m.PracticePage })));
 const ReviewPage = lazy(() => import("./routes/review").then((m) => ({ default: m.ReviewPage })));
 const ProfilePage = lazy(() => import("./routes/profile").then((m) => ({ default: m.ProfilePage })));
 const CollectionPage = lazy(() => import("./routes/collection").then((m) => ({ default: m.CollectionPage })));
-const AchievementsPage = lazy(() => import("./routes/achievements").then((m) => ({ default: m.AchievementsPage })));
 
 // Dev/preview — G1 像素底座自查页 + tile 索引参照
 const PixelPreviewPage = lazy(() => import("./routes/pixel-preview").then((m) => ({ default: m.PixelPreviewPage })));
@@ -87,12 +85,10 @@ function AppRoutes() {
         <Route path="/learn/tame/:phonemeId" element={<TamePage />} />
         <Route path="/learn/phoneme/:id" element={<PhonemeDetailRedirect />} />
         <Route path="/learn/word/:id" element={<PageContainer><WordDetailPage /></PageContainer>} />
-        <Route path="/practice" element={<PageContainer><PracticePage /></PageContainer>} />
         <Route path="/review" element={<PageContainer><ReviewPage /></PageContainer>} />
         <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
         <Route path="/collection" element={<PageContainer><CollectionPage /></PageContainer>} />
         <Route path="/collection/:phonemeId" element={<PageContainer><CollectionDetailPage /></PageContainer>} />
-        <Route path="/achievements" element={<PageContainer><AchievementsPage /></PageContainer>} />
       </Route>
 
       {/* Catch-all */}
