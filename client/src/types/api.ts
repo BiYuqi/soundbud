@@ -269,6 +269,7 @@ export interface ConqueredMonster {
   masteryLevel: number;
   battleCount: number;
   soundBlocks: number;
+  tamed: boolean;
 }
 
 /** 大陆区域解锁状态（区域名/图标由前端 i18n 决定，见 regions.ts 常量镜像）。 */
@@ -322,6 +323,7 @@ export interface CatchTameRequest {
 export interface CatchTameResponse {
   soundBlocksEarned: number;
   soundBlocks: number;
+  tamed: true;
 }
 
 // =====================

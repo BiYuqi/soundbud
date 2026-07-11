@@ -116,7 +116,7 @@ export function EncounterPage() {
       if (res.correct) {
         if (res.soundBlocksEarned > 0) push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
         setTimeout(() => {
-          navigate(res.firstCatch ? `/learn/phoneme/${target.id}` : "/learn");
+          navigate(res.firstCatch ? `/learn/tame/${target.id}` : "/learn");
         }, 1200);
       } else {
         setWrongId(candidatePhonemeId);
@@ -145,9 +145,12 @@ export function EncounterPage() {
           ← {t("encounter.back")}
         </button>
         {target && (
-          <div className="flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur-sm">
+          <div className="flex items-center gap-1.5">
             <span style={{ fontSize: 18 }}>{theme.emoji}</span>
-            <span className="text-xs font-semibold text-land-700">
+            <span
+              className="text-xs font-semibold text-white"
+              style={{ textShadow: "0 1px 2px rgba(0,0,0,0.5)" }}
+            >
               {isCollected ? t("encounter.reencounterBadge") : t("encounter.firstBadge")}
             </span>
           </div>

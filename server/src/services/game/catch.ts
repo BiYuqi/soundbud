@@ -159,10 +159,12 @@ export async function settleCatch(userId: number, input: CatchInput): Promise<Ca
 export interface TameResult {
   soundBlocksEarned: number;
   soundBlocks: number;
+  tamed: true;
 }
 
 /**
- * 驯服仪式完成结算（预留，由 S4 调用）。要求该音标已被捕获，否则返回 null（路由 → 400）。
+ * 驯服仪式完成结算（S4 调用）。要求该音标已被捕获，否则返回 null（路由 → 400）。
+ * 幂等：已驯服过的音标再次完成仪式（图鉴自愿复看）不重复发放音块奖励，只保持 tamed=true。
  */
 export async function settleTame(userId: number, phonemeId: number): Promise<TameResult | null> {
   const up = await prisma.userPhoneme.findUnique({
@@ -170,13 +172,17 @@ export async function settleTame(userId: number, phonemeId: number): Promise<Tam
   });
   if (!up || !up.isCollected) return null;
 
+  const alreadyTamed = up.tamed;
+  const blocksEarned = alreadyTamed ? 0 : CATCH_REWARDS.TAME_COMPLETE_BLOCKS;
+
   const updated = await prisma.userPhoneme.update({
     where: { userId_phonemeId: { userId, phonemeId } },
-    data: { soundBlocks: { increment: CATCH_REWARDS.TAME_COMPLETE_BLOCKS } },
+    data: { soundBlocks: { increment: blocksEarned }, tamed: true },
   });
 
   return {
-    soundBlocksEarned: CATCH_REWARDS.TAME_COMPLETE_BLOCKS,
+    soundBlocksEarned: blocksEarned,
     soundBlocks: updated.soundBlocks,
+    tamed: true,
   };
 }
