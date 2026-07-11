@@ -8,6 +8,7 @@ import { useEncounter, type EncounterCandidate } from "../hooks/useEncounter";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
 import { MonsterSprite } from "../components/game/MonsterSprite";
+import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { ALL_ISLANDS } from "../game/island-layouts";
 import { computeLandCells, TILE } from "../game/island-terrain";
 import { regionTheme } from "../game/regions";
@@ -17,6 +18,12 @@ import bushUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Decorations
 import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
 import carvedUrl from "../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
 import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
+
+// Bushe1.png 是 1024×128 的 8 帧动画表(每帧 128×128),须按帧动画渲染,
+// 不能当整张静态图用 cover 铺(会把 8 帧横条硬塞进方块,画面错位)。
+const BUSH_FRAME = 128;
+const BUSH_SCALE = 1.4;
+const BUSH_DISPLAY = BUSH_FRAME * BUSH_SCALE;
 
 const PATCH_MASK: readonly string[] = [
   "GGGGGGGGGGGGG",
@@ -42,12 +49,20 @@ function CandidateButton({ candidate, disabled, shakeToken, onPick }: CandidateB
       onClick={() => onPick(candidate.phonemeId)}
       className="relative flex flex-col items-center gap-2 border-0 bg-transparent p-2 disabled:opacity-60"
     >
-      <div
-        className="pixelated relative"
-        style={{ width: 150, height: 150, backgroundImage: `url("${bushUrl}")`, backgroundSize: "cover" }}
-      >
-        <div className="absolute inset-0 flex items-center justify-center">
-          <MonsterSprite spriteKey={candidate.monsterSprite} size={130} />
+      <div className="relative shrink-0 overflow-hidden" style={{ width: BUSH_DISPLAY, height: BUSH_DISPLAY }}>
+        <div
+          className="pixelated absolute left-0 top-0"
+          style={{
+            width: BUSH_FRAME,
+            height: BUSH_FRAME,
+            backgroundImage: `url("${bushUrl}")`,
+            animation: "ts-slide-1024 1.6s steps(8) infinite",
+            transform: `scale(${BUSH_SCALE})`,
+            transformOrigin: "top left",
+          }}
+        />
+        <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "translateY(-30px)" }}>
+          <MonsterSprite spriteKey={candidate.monsterSprite} size={BUSH_DISPLAY * 0.72} />
         </div>
       </div>
       <div className="relative" style={{ width: 110, height: 36 }}>
@@ -120,6 +135,7 @@ export function EncounterPage() {
       className="relative flex h-full w-full flex-col items-center overflow-auto"
       style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}
     >
+      <style>{ISLAND_KEYFRAMES}</style>
       <div className="sticky top-3 z-50 flex w-full items-center justify-between px-4">
         <button
           type="button"
