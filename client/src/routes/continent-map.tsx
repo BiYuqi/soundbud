@@ -6,6 +6,7 @@ import { useT } from "../i18n/I18nContext";
 import { useContinentMap } from "../hooks/useContinentMap";
 import { IslandScene, ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { ALL_ISLANDS, type IslandDef } from "../game/island-layouts";
+import { useFtue } from "../context/FtueContext";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 
@@ -89,12 +90,21 @@ function SeaPath({ metas }: { metas: IslandLayoutMeta[] }) {
 export function ContinentMapPage() {
   const t = useT();
   const navigate = useNavigate();
+  const ftue = useFtue();
   const { isLoading, error, regions, hero, materials, conqueredCount, totalMonsters, reload } = useContinentMap();
   const { metas } = useMemo(computeLayout, []);
   const sceneRefs = useRef(new Map<string, HTMLDivElement>());
   const hasScrolled = useRef(false);
 
   const regionsByKey = useMemo(() => new Map(regions.map((r) => [r.key, r])), [regions]);
+
+  // FTUE step1:引导到 vowel_plains 里 order 最靠前(phoneme.id 最小)的一个未捕获栖息点。
+  const ftueHighlightId = useMemo(() => {
+    if (ftue.status !== "active" || ftue.step !== 1) return null;
+    const vowelPlains = regionsByKey.get("vowel_plains");
+    const node = vowelPlains?.nodes.find((n) => n.state === "notCaptured");
+    return node?.phoneme.id ?? null;
+  }, [ftue.status, ftue.step, regionsByKey]);
 
   // 进入页面先落在家园岛(「从家出发」),再由玩家自己往上划去探索,而不是直接跳到进度前沿。
   useEffect(() => {
@@ -104,7 +114,12 @@ export function ContinentMapPage() {
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [isLoading, error, regions]);
 
-  const handleEnter = (phonemeId: number) => navigate(`/learn/encounter/${phonemeId}`);
+  const handleEnter = (phonemeId: number) => {
+    if (ftue.status === "active" && ftue.step === 1 && phonemeId === ftueHighlightId) {
+      ftue.advance();
+    }
+    navigate(`/learn/encounter/${phonemeId}`);
+  };
 
   return (
     <div className="relative h-full w-full overflow-auto" style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}>
@@ -159,6 +174,7 @@ export function ContinentMapPage() {
                 region={regionsByKey.get(island.key)}
                 conqueredCount={conqueredCount}
                 onEnter={handleEnter}
+                ftueHighlightPhonemeId={island.key === "vowel_plains" ? ftueHighlightId : null}
                 sceneRef={(el) => {
                   if (el) sceneRefs.current.set(island.key, el);
                 }}
@@ -166,6 +182,17 @@ export function ContinentMapPage() {
             ),
           )}
         </div>
+      )}
+
+      {ftue.status === "active" && ftue.step === 1 && (
+        <button
+          type="button"
+          onClick={() => ftue.skip()}
+          className="fixed bottom-24 right-4 z-[1200] rounded-full bg-white/90 px-4 py-2 text-xs font-bold
+                     text-gray-500 shadow-md hover:bg-white md:bottom-6 cursor-pointer"
+        >
+          {t("ftue.skip")}
+        </button>
       )}
     </div>
   );

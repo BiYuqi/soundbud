@@ -15,6 +15,7 @@ import { MouthShapeViewer } from "../components/phoneme/MouthShapeViewer";
 import { PronunciationTips } from "../components/phoneme/PronunciationTips";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { useFloatingText, PopIn } from "../pixel/motion";
+import { useFtue } from "../context/FtueContext";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
@@ -28,6 +29,7 @@ export function TamePage() {
   const id = Number(idParam);
   const navigate = useNavigate();
   const t = useT();
+  const ftue = useFtue();
   const { push, Layer } = useFloatingText();
 
   const [detail, setDetail] = useState<PhonemeDetail | null>(null);
@@ -108,13 +110,22 @@ export function TamePage() {
       const res = await submitTame({ phonemeId: id });
       setDone(true);
       if (res.soundBlocksEarned > 0) push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
-      setTimeout(() => navigate(`/collection/${id}`), 1400);
+      // FTUE step3 激活时:驯服完成后覆盖跳转到 /base(而不是图鉴详情),并推进到 step4(合成台)。
+      const inFtueTame = ftue.status === "active" && ftue.step === 3;
+      setTimeout(() => {
+        if (inFtueTame) {
+          ftue.advance();
+          navigate("/base");
+        } else {
+          navigate(`/collection/${id}`);
+        }
+      }, 1400);
     } catch {
       setError(t("tame.notTameable"));
     } finally {
       setCompleting(false);
     }
-  }, [completing, done, id, navigate, push, t]);
+  }, [completing, done, id, navigate, push, t, ftue]);
 
   if (isLoading) {
     return (
@@ -164,6 +175,12 @@ export function TamePage() {
           ))}
         </div>
       </div>
+
+      {ftue.status === "active" && ftue.step === 3 && (
+        <div className="mt-2 rounded-full bg-amber-100 px-4 py-1.5 text-xs font-bold text-amber-700 shadow-sm">
+          {t("ftue.tameBanner")}
+        </div>
+      )}
 
       <div className="relative mt-4 flex flex-1 flex-col items-center gap-5 pb-16">
         <PopIn key={step}>

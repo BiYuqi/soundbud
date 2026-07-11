@@ -6,11 +6,10 @@ const zh = {
   "nav.profile": "我的",
   "nav.review": "复习",
   "nav.logout": "退出登录",
-  "nav.forest": "据点",
+  "nav.forest": "我的岛",
   "nav.explore": "探险",
   "nav.challenge": "训练场",
   "nav.collection": "图鉴",
-  "nav.store": "工坊",
 
   // Auth - shared
   "auth.nickname": "昵称",
@@ -257,13 +256,12 @@ const zh = {
   "word.notFound": "单词未找到",
   "word.notFoundMessage": "这个单词不存在哦，我们换个看看？",
 
-  // Review
-  "review.title": "复习中心",
-  "review.subtitle": "回顾错题，巩固薄弱环节！",
-  "review.empty": "没有错题，太棒了！",
-  "review.emptyHint": "继续练习，保持好成绩",
-  "review.errorCount": "错误次数",
-  "review.lastError": "最近出错",
+  // Review → 再遇训练场 (S6)
+  "review.title": "再遇训练场",
+  "review.subtitle": "对着已经抓到的声音怪，再练一次耳朵吧！",
+  "review.empty": "还没抓到任何声音怪",
+  "review.emptyHint": "先去探索群岛，抓一只回来吧！",
+  "review.emptyCta": "去探索",
 
   // Stats
   "stats.weekActivity": "本周学习",
@@ -311,6 +309,7 @@ const zh = {
   "base.emptySlot": "空地",
   "base.emptyIslandGuide": "去抓声音，回来造词！",
   "base.builtBadge": "已拥有",
+  "base.continueAdventure": "继续冒险",
   "forge.title": "配方册",
   "forge.close": "关闭",
   "forge.gotoPrefix": "去",
@@ -322,6 +321,16 @@ const zh = {
   "forge.insufficientBlocks": "音块不够啦",
   "forge.clear": "清空",
   "forge.confirmButton": "合成！",
+
+  // FTUE 新手引导 (S6)
+  "ftue.welcomeTitle": "欢迎来到声音群岛！",
+  "ftue.welcomeBody": "去抓声音怪，造出你的第一个单词吧！",
+  "ftue.welcomeCta": "去探索吧！",
+  "ftue.skip": "跳过引导",
+  "ftue.tryHereHint": "去这里试试看！",
+  "ftue.tameBanner": "跟着做完这三步吧！",
+  "ftue.forgeHint": "把抓到的声音拼成一个词！",
+  "ftue.celebrationText": "太棒了！去探索吧，再抓一只声音怪造第二个词！",
 
   // Error & Not Found
   "error.oops": "哎呀，出问题了！",

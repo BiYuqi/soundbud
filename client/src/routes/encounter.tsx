@@ -6,6 +6,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useT } from "../i18n/I18nContext";
 import { useEncounter, type EncounterCandidate } from "../hooks/useEncounter";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
+import { useFtue } from "../context/FtueContext";
 import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
 import { MonsterSprite } from "../components/game/MonsterSprite";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
@@ -87,6 +88,7 @@ export function EncounterPage() {
   const t = useT();
   const { isLoading, error, target, candidates, tier, audioUrl, isCollected, result, submit, resetResult, reload } =
     useEncounter(phonemeId);
+  const ftue = useFtue();
   const audio = useAudioPlayer(audioUrl);
   const { push, Layer } = useFloatingText();
   const [submitting, setSubmitting] = useState(false);
@@ -115,6 +117,7 @@ export function EncounterPage() {
 
       if (res.correct) {
         if (res.soundBlocksEarned > 0) push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+        if (res.firstCatch && ftue.status === "active" && ftue.step === 2) ftue.advance();
         setTimeout(() => {
           navigate(res.firstCatch ? `/learn/tame/${target.id}` : "/learn");
         }, 1200);
@@ -127,7 +130,7 @@ export function EncounterPage() {
         }, 700);
       }
     },
-    [target, submitting, result, submit, navigate, push, resetResult],
+    [target, submitting, result, submit, navigate, push, resetResult, ftue],
   );
 
   return (

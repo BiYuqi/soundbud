@@ -61,10 +61,12 @@ interface HabitatMarkerProps {
   y: number;
   ipa: string;
   captured: boolean;
+  highlighted?: boolean;
   onClick: () => void;
 }
 
-function HabitatMarker({ x, y, ipa, captured, onClick }: HabitatMarkerProps) {
+function HabitatMarker({ x, y, ipa, captured, highlighted, onClick }: HabitatMarkerProps) {
+  const t = useT();
   const bushUrl = captured ? bushCapturedUrl : bushUncapturedUrl;
   const labelUrl = captured ? ribbonBlueUrl : carvedUrl;
   const labelW = 92;
@@ -77,6 +79,21 @@ function HabitatMarker({ x, y, ipa, captured, onClick }: HabitatMarkerProps) {
       style={{ left: x - 64, top: y - 128, width: 128, height: 128 + labelH + 12, zIndex: Math.round(y) }}
       aria-label={captured ? ipa : "?"}
     >
+      {/* S6 FTUE step1 —— 高亮引导节点:脉冲光环 + 气泡文案,不新增图片素材。 */}
+      {highlighted && (
+        <>
+          <span
+            className="pointer-events-none absolute rounded-full border-4 border-amber-300 animate-ping"
+            style={{ left: 4, top: 4, width: 120, height: 120 }}
+          />
+          <div
+            className="pointer-events-none absolute whitespace-nowrap rounded-full bg-amber-400 px-3 py-1 text-[11px] font-bold text-white shadow-md"
+            style={{ left: 64, top: -30, transform: "translateX(-50%)" }}
+          >
+            {t("ftue.tryHereHint")}
+          </div>
+        </>
+      )}
       <div
         className="pixelated absolute"
         style={{
@@ -176,10 +193,20 @@ export interface IslandSceneProps {
   isHome?: boolean;
   conqueredCount: number;
   onEnter: (phonemeId: number) => void;
+  /** S6 FTUE step1 —— 需要高亮引导的栖息点 phonemeId,非引导中传 null/undefined。 */
+  ftueHighlightPhonemeId?: number | null;
   sceneRef?: (el: HTMLDivElement | null) => void;
 }
 
-export function IslandScene({ island, region, isHome, conqueredCount, onEnter, sceneRef }: IslandSceneProps) {
+export function IslandScene({
+  island,
+  region,
+  isHome,
+  conqueredCount,
+  onEnter,
+  ftueHighlightPhonemeId,
+  sceneRef,
+}: IslandSceneProps) {
   const t = useT();
   const size = maskSize(island.mask);
   const land = computeLandCells(island.mask);
@@ -268,6 +295,7 @@ export function IslandScene({ island, region, isHome, conqueredCount, onEnter, s
                 y={slot.y}
                 ipa={node.phoneme.symbol}
                 captured={node.state === "captured"}
+                highlighted={node.phoneme.id === ftueHighlightPhonemeId}
                 onClick={() => onEnter(node.phoneme.id)}
               />
             );

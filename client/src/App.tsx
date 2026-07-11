@@ -22,7 +22,6 @@ const PracticePage = lazy(() => import("./routes/practice").then((m) => ({ defau
 const ReviewPage = lazy(() => import("./routes/review").then((m) => ({ default: m.ReviewPage })));
 const ProfilePage = lazy(() => import("./routes/profile").then((m) => ({ default: m.ProfilePage })));
 const CollectionPage = lazy(() => import("./routes/collection").then((m) => ({ default: m.CollectionPage })));
-const StorePage = lazy(() => import("./routes/store").then((m) => ({ default: m.StorePage })));
 const AchievementsPage = lazy(() => import("./routes/achievements").then((m) => ({ default: m.AchievementsPage })));
 
 // Dev/preview — G1 像素底座自查页 + tile 索引参照
@@ -93,7 +92,6 @@ function AppRoutes() {
         <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
         <Route path="/collection" element={<PageContainer><CollectionPage /></PageContainer>} />
         <Route path="/collection/:phonemeId" element={<PageContainer><CollectionDetailPage /></PageContainer>} />
-        <Route path="/store" element={<PageContainer><StorePage /></PageContainer>} />
         <Route path="/achievements" element={<PageContainer><AchievementsPage /></PageContainer>} />
       </Route>
 

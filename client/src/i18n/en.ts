@@ -8,11 +8,10 @@ const en: Translations = {
   "nav.profile": "Profile",
   "nav.review": "Review",
   "nav.logout": "Logout",
-  "nav.forest": "Base",
+  "nav.forest": "My Island",
   "nav.explore": "Adventure",
   "nav.challenge": "Training",
   "nav.collection": "Codex",
-  "nav.store": "Workshop",
 
   // Auth - shared
   "auth.nickname": "Nickname",
@@ -259,13 +258,12 @@ const en: Translations = {
   "word.notFound": "Word Not Found",
   "word.notFoundMessage": "This word doesn't exist. Let's try another!",
 
-  // Review
-  "review.title": "Review Center",
-  "review.subtitle": "Review mistakes and strengthen weak spots!",
-  "review.empty": "No mistakes — awesome!",
-  "review.emptyHint": "Keep practicing to maintain your streak",
-  "review.errorCount": "Errors",
-  "review.lastError": "Last error",
+  // Review → Training Ground (S6)
+  "review.title": "Training Ground",
+  "review.subtitle": "Practice your ear on sounds you've already caught!",
+  "review.empty": "No sound monsters caught yet",
+  "review.emptyHint": "Go explore the isles and catch one first!",
+  "review.emptyCta": "Explore",
 
   // Stats
   "stats.weekActivity": "This Week",
@@ -313,6 +311,7 @@ const en: Translations = {
   "base.emptySlot": "Empty plot",
   "base.emptyIslandGuide": "Go catch sounds, then come back to forge words!",
   "base.builtBadge": "Owned",
+  "base.continueAdventure": "Continue Adventure",
   "forge.title": "Recipe Book",
   "forge.close": "Close",
   "forge.gotoPrefix": "Go to ",
@@ -324,6 +323,16 @@ const en: Translations = {
   "forge.insufficientBlocks": "Not enough sound blocks",
   "forge.clear": "Clear",
   "forge.confirmButton": "Forge!",
+
+  // FTUE onboarding (S6)
+  "ftue.welcomeTitle": "Welcome to Sound Isles!",
+  "ftue.welcomeBody": "Catch sound monsters and forge your first word!",
+  "ftue.welcomeCta": "Let's Explore!",
+  "ftue.skip": "Skip Tutorial",
+  "ftue.tryHereHint": "Try this one!",
+  "ftue.tameBanner": "Follow these three steps!",
+  "ftue.forgeHint": "Turn your sounds into a word!",
+  "ftue.celebrationText": "Awesome! Go catch another sound monster and forge your second word!",
 
   // Error & Not Found
   "error.oops": "Oops! Something went wrong",

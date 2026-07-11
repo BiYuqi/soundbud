@@ -1,44 +1,3 @@
-// 森林等级阶段表 — 根据 forestXP 判断
-export interface ForestStage {
-  level: number;
-  requiredXP: number;
-  name: string;
-  visual: string;
-}
-
-export const FOREST_STAGES: ForestStage[] = [
-  { level: 1, requiredXP: 0, name: "音标草地", visual: "🌱 空地+小树苗+1精灵" },
-  { level: 3, requiredXP: 150, name: "发音小树林", visual: "🌿 更多树+小溪+3精灵" },
-  { level: 5, requiredXP: 400, name: "元音森林", visual: "🌳 茂密树木+花朵+可解锁元音精灵" },
-  { level: 8, requiredXP: 900, name: "辅音山谷", visual: "⛰️ 山脉+洞穴+可解锁辅音精灵" },
-  { level: 12, requiredXP: 1800, name: "声音瀑布", visual: "🌊 瀑布+彩虹+隐藏精灵" },
-  { level: 16, requiredXP: 3500, name: "音标城堡", visual: "🏰 城堡+花园+全部精灵" },
-  { level: 20, requiredXP: 6000, name: "音标王国", visual: "👑 王国全景+传说精灵" },
-];
-
-/** 根据 forestXP 计算当前森林等级 */
-export function computeForestLevel(forestXP: number): number {
-  let level = 1;
-  for (const stage of FOREST_STAGES) {
-    if (forestXP >= stage.requiredXP) {
-      level = stage.level;
-    }
-  }
-  return level;
-}
-
-/** 获取当前森林阶段信息 */
-export function getForestStage(forestLevel: number): ForestStage {
-  // 找到不超过当前等级的最近阶段
-  let stage = FOREST_STAGES[0];
-  for (const s of FOREST_STAGES) {
-    if (forestLevel >= s.level) {
-      stage = s;
-    }
-  }
-  return stage;
-}
-
 // =====================
 // 星星能量规则
 // =====================
@@ -53,14 +12,6 @@ export const ENERGY_REWARDS = {
   ACHIEVEMENT_MIN: 30,     // 解锁成就（最低）
   ACHIEVEMENT_MID: 50,     // 解锁成就（中等）
   ACHIEVEMENT_MAX: 200,    // 解锁成就（传说）
-} as const;
-
-export const ENERGY_COSTS = {
-  FEED_SPRITE: 10,         // 喂精灵
-  CHEST_SMALL: 20,         // 小宝箱
-  CHEST_MEDIUM: 50,        // 中宝箱
-  CHEST_LARGE: 100,        // 大宝箱
-  GAME_TICKET: 30,         // 游戏券
 } as const;
 
 // 每日限制

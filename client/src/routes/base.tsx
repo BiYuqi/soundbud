@@ -1,6 +1,7 @@
 // 家园岛页(S5)—— 音块背包条 + 家园岛场景(城堡地标 + 20 格摆放网格)+ 合成台面板。
 // 全屏路由,不套 PageContainer,和 /learn(ContinentMapPage)一样。
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useT } from "../i18n/I18nContext";
 import { getBase, moveBuild as moveBuildApi, recallBuild as recallBuildApi } from "../api/base";
 import type { BaseResponse, BaseBuildItem } from "../types/api";
@@ -9,6 +10,8 @@ import { ForgePanel } from "../components/game/ForgePanel";
 import { WORD_SPRITE_KEYFRAMES } from "../components/game/WordEntitySprite";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { computeGridSlots } from "../game/base-island";
+import { useFtue } from "../context/FtueContext";
+import { FtueCelebration } from "../components/ftue/FtueCelebration";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 
@@ -19,6 +22,7 @@ type LoadState =
 
 export function BasePage() {
   const t = useT();
+  const ftue = useFtue();
   const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
   const [moveBuildId, setMoveBuildId] = useState<number | null>(null);
   const [forgeTarget, setForgeTarget] = useState<{ gridX: number; gridY: number } | null>(null);
@@ -157,9 +161,12 @@ export function BasePage() {
             setForgeTarget(null);
             flashNewBuild(build.id);
             fetchData();
+            if (ftue.status === "active" && ftue.step === 4) ftue.advance();
           }}
         />
       )}
+
+      <FtueCelebration />
 
       {activeEntity && (
         <EntityActionSheet
@@ -207,6 +214,9 @@ function BaseContent({
   onForgeButtonClick,
 }: BaseContentProps) {
   const t = useT();
+  const navigate = useNavigate();
+  const ftue = useFtue();
+  const forgeHighlighted = ftue.status === "active" && ftue.step === 4;
   return (
     <>
       <div className="sticky top-3 z-40 mx-auto flex w-full max-w-3xl flex-col gap-2 px-3">
@@ -214,12 +224,30 @@ function BaseContent({
           <SoundBlockBar soundBlocks={data.soundBlocks} />
           <button
             type="button"
-            onClick={onForgeButtonClick}
-            className="shrink-0 rounded-full bg-primary-500 px-4 py-2 text-sm font-bold text-white shadow-md
-                       hover:bg-primary-600 active:scale-95 transition-all cursor-pointer"
+            onClick={() => navigate("/learn")}
+            className="shrink-0 rounded-full bg-primary-50 px-4 py-2 text-sm font-bold text-primary-600 shadow-sm
+                       hover:bg-primary-100 active:scale-95 transition-all cursor-pointer"
           >
-            🔨 {t("base.forgeButton")}
+            🗺️ {t("base.continueAdventure")}
           </button>
+          <div className="relative shrink-0">
+            {forgeHighlighted && (
+              <>
+                <span className="pointer-events-none absolute -inset-1.5 rounded-full border-4 border-amber-300 animate-ping" />
+                <div className="pointer-events-none absolute left-1/2 top-full mt-2 w-max max-w-[160px] -translate-x-1/2 rounded-full bg-amber-400 px-3 py-1 text-[11px] font-bold text-white shadow-md">
+                  {t("ftue.forgeHint")}
+                </div>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={onForgeButtonClick}
+              className="shrink-0 rounded-full bg-primary-500 px-4 py-2 text-sm font-bold text-white shadow-md
+                         hover:bg-primary-600 active:scale-95 transition-all cursor-pointer"
+            >
+              🔨 {t("base.forgeButton")}
+            </button>
+          </div>
         </div>
         {moveBuildId !== null && (
           <div className="self-center rounded-full bg-amber-100 px-4 py-1 text-xs font-semibold text-amber-700 shadow-sm">

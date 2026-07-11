@@ -5,9 +5,9 @@ export function BottomTabBar() {
   const t = useT();
 
   const tabItems = [
-    { to: "/base", icon: "🏰", label: t("nav.forest") },
+    { to: "/base", icon: "🏠", label: t("nav.forest") },
     { to: "/learn", icon: "🗺️", label: t("nav.explore") },
-    { to: "/practice", icon: "⚔️", label: t("nav.challenge") },
+    { to: "/review", icon: "👂", label: t("nav.challenge") },
     { to: "/collection", icon: "📖", label: t("nav.collection") },
   ];
 
