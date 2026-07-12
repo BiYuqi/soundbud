@@ -1,7 +1,8 @@
 // 家园岛(S5 合成台)专用大岛布局 —— 手法照抄 island-layouts.ts:手写 ASCII mask
-// ('G'=陆地,'.'=海)+ 手写坐标装饰,禁止随机撒 tile。比 island-layouts.ts 里的
-// HOME_ISLAND(卷轴预览缩略版,放不下摆放网格)大得多,专供 /base 页使用,
-// 不加入 ALL_ISLANDS(卷轴地图 /learn 那份保持不变)。
+// ('G'=陆地,'.'=海)+ 手写坐标装饰,禁止随机撒 tile。专供 /base 页使用(摆放网格等
+// 合成台功能),与卷轴地图 /learn 完全独立,不加入 ALL_ISLANDS。
+// (S1 阶段 island-layouts.ts 里曾有一个装饰性的缩略 HOME_ISLAND,S8 已删除;
+// 本文件与其无关,不受影响。)
 import blueCastleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/Castle.png";
 import rock2Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Decorations/Rocks/Rock2.png";
 import bush3Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Decorations/Bushes/Bushe3.png";

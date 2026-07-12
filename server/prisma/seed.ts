@@ -981,7 +981,7 @@ const phonemes: PhonemeSeed[] = [
   {
     symbol: "/r/",
     type: "consonant",
-    subtype: "liquid",
+    subtype: "fricative",
     description: "浊辅音 [r] — 舌尖向硬腭卷起，气流通过，声带振动",
     difficulty: 3,
     sortOrder: 42,

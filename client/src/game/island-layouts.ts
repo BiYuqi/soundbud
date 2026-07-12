@@ -1,14 +1,13 @@
-// 群岛长卷轴 —— 8 座岛的手写构图数据(S1)。照 /map-sample 已验收的手法:
-// ASCII 掩码('G'=陆地,'.'=海)+ 手写坐标装饰,禁止随机撒 tile。
-// 各区栖息点数按 server/prisma/seed.ts 实查:元音12/双元音8/爆破6/摩擦9/塞擦4/鼻音3/半元音6。
+// 群岛长卷轴 —— 7 座岛的手写构图数据(S1,S8 remap 教学顺序 + 删除装饰性家园岛)。
+// 照 /map-sample 已验收的手法:ASCII 掩码('G'=陆地,'.'=海)+ 手写坐标装饰,禁止随机撒 tile。
+// 各区栖息点数按 server/prisma/seed.ts 实查(S8 音标 remap 后):
+// 单元音草原12/双元音山谷8/爆破音火山6/摩擦音沙漠10/破擦音峡谷6/鼻音沼泽3/半元音·舌侧音森林3。
 import tilemap1Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color1.png";
 import tilemap2Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color2.png";
 import tilemap3Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color3.png";
 import tilemap4Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color4.png";
 import tilemap5Url from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color5.png";
 
-import blueCastleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/Castle.png";
-import blueHouseUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/House1.png";
 import blueTowerUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/Tower.png";
 import purpleTowerUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Purple Buildings/Tower.png";
 import purpleBarracksUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Purple Buildings/Barracks.png";
@@ -55,8 +54,12 @@ export interface BuildingDef {
   y: number;
 }
 export interface HabitatSlot {
+  /** 灌木锚点(底边中心)。 */
   x: number;
   y: number;
+  /** 音标标签锚点(标签中心),与灌木完全独立,互不牵动。 */
+  labelX: number;
+  labelY: number;
 }
 export interface IslandDef {
   key: string;
@@ -69,33 +72,7 @@ export interface IslandDef {
   connectorX: number;
 }
 
-// ── 家园岛(卷轴最下方,城堡+房子+羊,S1 阶段点击无跳转) ──
-const HOME_MASK: readonly string[] = [
-  "........",
-  "..GGGG..",
-  ".GGGGGG.",
-  ".GGGGGG.",
-  "..GGGG..",
-  "........",
-];
-export const HOME_ISLAND: IslandDef = {
-  key: "home",
-  mask: HOME_MASK,
-  tilemapUrl: tilemap2Url,
-  building: { url: blueCastleUrl, w: 320, h: 256, x: 256, y: 300 },
-  sheetDecos: [
-    { url: sheepUrl, fw: 128, fh: 128, frames: 12, x: 150, y: 340, dur: 1.5 },
-    { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 400, y: 360, dur: 2.0 },
-  ],
-  staticDecos: [
-    { url: rock2Url, w: 64, h: 64, x: 90, y: 330 },
-    { url: blueHouseUrl, w: 128, h: 192, x: 430, y: 340 },
-  ],
-  habitatSlots: [],
-  connectorX: 256,
-};
-
-// ── 元音草原岛(12 栖息点,长条椭圆) ──
+// ── 单元音草原岛(12 栖息点,长条椭圆) ──
 const VOWEL_MASK: readonly string[] = [
   "..............",
   "...GGGGGGGG...",
@@ -120,19 +97,22 @@ export const VOWEL_PLAINS_ISLAND: IslandDef = {
     { url: rock1Url, w: 64, h: 64, x: 850, y: 420 },
     { url: goldStoneUrl, w: 128, h: 128, x: 70, y: 350 },
   ],
+  // S8 收尾:12 点脚本化重排,两两成对——数组下标按 seed.ts 的长短音顺序排列
+  // (/iː//ɪ/、/e//æ/、/ʌ//ɑː/、/ɒ//ɔː/、/ʊ//uː/、/ɜː//ə/),每对就近摆放方便对比读音;
+  // 全部点位收在陆地范围内(不再溢出海面),像素级校验无 bush-bush/bush-label 重叠、不压城堡。
   habitatSlots: [
-    { x: 150, y: 230 },
-    { x: 280, y: 190 },
-    { x: 420, y: 170 },
-    { x: 560, y: 190 },
-    { x: 700, y: 230 },
-    { x: 800, y: 300 },
-    { x: 150, y: 340 },
-    { x: 260, y: 420 },
-    { x: 400, y: 450 },
-    { x: 540, y: 450 },
-    { x: 680, y: 420 },
-    { x: 790, y: 360 },
+    { x: 608, y: 248, labelX: 608, labelY: 230 }, // /iː/
+    { x: 709, y: 175, labelX: 709, labelY: 196 }, // /ɪ/
+    { x: 440, y: 104, labelX: 440, labelY: 105 }, // /e/
+    { x: 579, y: 104, labelX: 579, labelY: 115 }, // /æ/
+    { x: 315, y: 237, labelX: 315, labelY: 228 }, // /ʌ/
+    { x: 185, y: 208, labelX: 185, labelY: 209 }, // /ɑː/
+    { x: 656, y: 468, labelX: 656, labelY: 290 }, // /ɒ/
+    { x: 767, y: 339, labelX: 650, labelY: 340 }, // /ɔː/
+    { x: 265, y: 484, labelX: 265, labelY: 315 }, // /ʊ/
+    { x: 187, y: 347, labelX: 257, labelY: 368 }, // /uː/
+    { x: 527, y: 468, labelX: 527, labelY: 319 }, // /ɜː/
+    { x: 397, y: 468, labelX: 397, labelY: 319 }, // /ə/
   ],
   connectorX: 448,
 };
@@ -159,20 +139,21 @@ export const DIPHTHONG_VALLEY_ISLAND: IslandDef = {
     { url: bush3Url, fw: 128, fh: 128, frames: 8, x: 384, y: 500, dur: 1.5 },
   ],
   staticDecos: [{ url: rock3Url, w: 64, h: 64, x: 660, y: 400 }],
+  // S8 收尾:8 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠,离紫塔贴图无重叠)。
   habitatSlots: [
-    { x: 384, y: 130 },
-    { x: 560, y: 170 },
-    { x: 650, y: 288 },
-    { x: 560, y: 410 },
-    { x: 384, y: 460 },
-    { x: 220, y: 410 },
-    { x: 220, y: 220 },
-    { x: 260, y: 150 },
+    { x: 430, y: 186, labelX: 430, labelY: 207 },
+    { x: 289, y: 221, labelX: 289, labelY: 242 },
+    { x: 562, y: 255, labelX: 562, labelY: 276 },
+    { x: 646, y: 423, labelX: 646, labelY: 444 },
+    { x: 144, y: 436, labelX: 144, labelY: 457 },
+    { x: 518, y: 524, labelX: 518, labelY: 545 },
+    { x: 258, y: 567, labelX: 258, labelY: 418 },
+    { x: 386, y: 578, labelX: 386, labelY: 429 },
   ],
   connectorX: 384,
 };
 
-// ── 爆破火山岛(6 栖息点,圆形火山口) ──
+// ── 爆破音火山岛(6 栖息点,圆形火山口) ──
 const VOLCANO_MASK: readonly string[] = [
   ".........",
   "..GGGGG..",
@@ -194,24 +175,27 @@ export const PLOSIVE_VOLCANO_ISLAND: IslandDef = {
     { url: rock1Url, w: 64, h: 64, x: 80, y: 380 },
     { url: goldStoneUrl, w: 128, h: 128, x: 460, y: 470 },
   ],
+  // S8 收尾:6 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠)。
   habitatSlots: [
-    { x: 150, y: 220 },
-    { x: 430, y: 220 },
-    { x: 480, y: 320 },
-    { x: 350, y: 470 },
-    { x: 200, y: 470 },
-    { x: 100, y: 320 },
+    { x: 126, y: 249, labelX: 126, labelY: 270 },
+    { x: 450, y: 250, labelX: 450, labelY: 271 },
+    { x: 105, y: 418, labelX: 105, labelY: 439 },
+    { x: 502, y: 422, labelX: 502, labelY: 443 },
+    { x: 234, y: 497, labelX: 234, labelY: 348 },
+    { x: 371, y: 518, labelX: 371, labelY: 369 },
   ],
   connectorX: 288,
 };
 
-// ── 摩擦沙漠岛(9 栖息点,长条沙丘) ──
+// ── 摩擦音沙漠岛(10 栖息点,长条沙丘;S8 音标 remap 后 /r/ 并入该区,9→10,
+//    底部加一条沙丘带腾出第 10 个点位) ──
 const DESERT_MASK: readonly string[] = [
   "...............",
   "..GGGGGGGGGGG..",
   ".GGGGGGGGGGGGG.",
   ".GGGGGGGGGGGGG.",
   "..GGGGGGGGGGG..",
+  "...GGGGGGGGG...",
   "...............",
 ];
 export const FRICATIVE_DESERT_ISLAND: IslandDef = {
@@ -227,21 +211,25 @@ export const FRICATIVE_DESERT_ISLAND: IslandDef = {
     { url: goldStoneUrl, w: 128, h: 128, x: 50, y: 250 },
     { url: rock2Url, w: 64, h: 64, x: 910, y: 260 },
   ],
+  // S8 收尾:10 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠)。
   habitatSlots: [
-    { x: 90, y: 180 },
-    { x: 230, y: 150 },
-    { x: 370, y: 170 },
-    { x: 620, y: 150 },
-    { x: 760, y: 170 },
-    { x: 900, y: 190 },
-    { x: 150, y: 300 },
-    { x: 650, y: 300 },
-    { x: 820, y: 300 },
+    { x: 220, y: 184, labelX: 220, labelY: 205 },
+    { x: 741, y: 186, labelX: 741, labelY: 207 },
+    { x: 612, y: 187, labelX: 612, labelY: 208 },
+    { x: 348, y: 191, labelX: 348, labelY: 212 },
+    { x: 91, y: 262, labelX: 91, labelY: 283 },
+    { x: 869, y: 263, labelX: 869, labelY: 284 },
+    { x: 232, y: 388, labelX: 232, labelY: 239 },
+    { x: 612, y: 388, labelX: 612, labelY: 239 },
+    { x: 740, y: 388, labelX: 740, labelY: 239 },
+    { x: 360, y: 391, labelX: 360, labelY: 242 },
   ],
   connectorX: 480,
 };
 
-// ── 塞擦峡谷岛(4 栖息点,双瓣孤峰 + 窄桥相连) ──
+// ── 破擦音峡谷岛(6 栖息点,双瓣孤峰 + 窄桥相连;S8 施工期间发现 habitatSlots 只有 4 个但
+//    该区实际 6 个塞擦音音标(seed.ts affricate 6 个),2 只怪物长期无栖息点;S8 验收后补齐,
+//    左瓣 3 个 + 右瓣 3 个,新增两点沿用原有掩码,未改 mask) ──
 const CANYON_MASK: readonly string[] = [
   ".............",
   "..GGG...GGG..",
@@ -264,11 +252,14 @@ export const AFFRICATE_CANYON_ISLAND: IslandDef = {
     { url: rock1Url, w: 64, h: 64, x: 416, y: 210 },
     { url: rock3Url, w: 64, h: 64, x: 700, y: 350 },
   ],
+  // S8 收尾:6 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠,离黑塔贴图无重叠)。
   habitatSlots: [
-    { x: 110, y: 180 },
-    { x: 190, y: 300 },
-    { x: 650, y: 180 },
-    { x: 730, y: 300 },
+    { x: 601, y: 187, labelX: 601, labelY: 208 },
+    { x: 472, y: 248, labelX: 472, labelY: 269 },
+    { x: 711, y: 321, labelX: 711, labelY: 342 },
+    { x: 583, y: 387, labelX: 583, labelY: 238 },
+    { x: 279, y: 185, labelX: 279, labelY: 206 },
+    { x: 262, y: 386, labelX: 262, labelY: 237 },
   ],
   connectorX: 416,
 };
@@ -290,15 +281,16 @@ export const NASAL_SWAMP_ISLAND: IslandDef = {
   building: { url: purpleBarracksUrl, w: 192, h: 256, x: 150, y: 260 },
   sheetDecos: [{ url: bush3Url, fw: 128, fh: 128, frames: 8, x: 460, y: 350, dur: 1.5 }],
   staticDecos: [{ url: rock2Url, w: 64, h: 64, x: 480, y: 200 }],
+  // S8 收尾:3 点脚本化重排(像素级校验无重叠)。
   habitatSlots: [
-    { x: 430, y: 220 },
-    { x: 300, y: 390 },
-    { x: 160, y: 390 },
+    { x: 345, y: 188, labelX: 345, labelY: 209 },
+    { x: 455, y: 325, labelX: 455, labelY: 346 },
+    { x: 323, y: 389, labelX: 323, labelY: 240 },
   ],
   connectorX: 288,
 };
 
-// ── 半元音森林岛(6 栖息点,竖直双瓣沙漏) ──
+// ── 半元音·舌侧音森林岛(3 栖息点,竖直双瓣沙漏;S8 音标 remap 后 /r/ 移出该区,6→3) ──
 const FOREST_MASK: readonly string[] = [
   ".........",
   "..GGGGG..",
@@ -322,27 +314,24 @@ export const APPROXIMANT_FOREST_ISLAND: IslandDef = {
     { url: bush4Url, fw: 128, fh: 128, frames: 8, x: 90, y: 600, dur: 1.4 },
   ],
   staticDecos: [{ url: rock1Url, w: 64, h: 64, x: 80, y: 250 }],
+  // S8 收尾:3 点脚本化重排(像素级校验无重叠)。
   habitatSlots: [
-    { x: 140, y: 180 },
-    { x: 440, y: 180 },
-    { x: 150, y: 520 },
-    { x: 288, y: 600 },
-    { x: 420, y: 520 },
-    { x: 288, y: 470 },
+    { x: 454, y: 257, labelX: 454, labelY: 278 },
+    { x: 210, y: 636, labelX: 210, labelY: 487 },
+    { x: 372, y: 642, labelX: 372, labelY: 493 },
   ],
   connectorX: 288,
 };
 
-/** 卷轴渲染顺序(页面自上而下):半元音森林 → … → 元音草原 → 家园岛(最下方/入口)。 */
+/** 卷轴渲染顺序(页面自上而下,S8 改为教学顺序):单元音草原(顶)→ … → 半元音·舌侧音森林(底)。 */
 export const ALL_ISLANDS: readonly IslandDef[] = [
-  APPROXIMANT_FOREST_ISLAND,
-  NASAL_SWAMP_ISLAND,
-  AFFRICATE_CANYON_ISLAND,
-  FRICATIVE_DESERT_ISLAND,
-  PLOSIVE_VOLCANO_ISLAND,
-  DIPHTHONG_VALLEY_ISLAND,
   VOWEL_PLAINS_ISLAND,
-  HOME_ISLAND,
+  DIPHTHONG_VALLEY_ISLAND,
+  PLOSIVE_VOLCANO_ISLAND,
+  FRICATIVE_DESERT_ISLAND,
+  AFFRICATE_CANYON_ISLAND,
+  NASAL_SWAMP_ISLAND,
+  APPROXIMANT_FOREST_ISLAND,
 ];
 
 export {
@@ -359,5 +348,4 @@ export {
   goldStoneUrl,
   waterRock1Url,
   waterRock2Url,
-  blueHouseUrl,
 };

@@ -57,12 +57,11 @@ const en: Translations = {
   // Archipelago map (S1)
   "map.mastery": "Mastery",
   "map.isleSuffix": " Isle",
-  "map.home": "My Island",
-  "map.underConstruction": "Under Construction",
   "map.captured": "Captured",
   "map.captureUnlockPrefix": "Capture ",
   "map.captureUnlockSuffix": " more to unlock",
   "map.enterHabitat": "Enter",
+  "map.continueCta": "Continue",
 
   // Encounter (S3 catch loop)
   "encounter.back": "Back",

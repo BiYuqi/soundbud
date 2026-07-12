@@ -66,3 +66,30 @@ export function maskSize(mask: readonly string[]): { cols: number; rows: number;
   const rows = mask.length;
   return { cols, rows, w: cols * TILE, h: rows * TILE };
 }
+
+export interface LandBounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+}
+
+/**
+ * 陆地实际像素包围盒(复用 computeLandCells,不重新遍历掩码)。
+ * `maskSize().h` 是整个掩码网格高度,包含掩码里画的纯海域留白行,不能代表陆地视觉下边界
+ * (S8 修复根因:栖息点 flip 判断误用 maskSize().h 导致贴边标签画出陆地范围、掉进海里)。
+ */
+export function landBounds(mask: readonly string[]): LandBounds {
+  const cells = computeLandCells(mask);
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const c of cells) {
+    minX = Math.min(minX, c.x * TILE);
+    minY = Math.min(minY, c.y * TILE);
+    maxX = Math.max(maxX, c.x * TILE + TILE);
+    maxY = Math.max(maxY, c.y * TILE + TILE);
+  }
+  return { minX, minY, maxX, maxY };
+}

@@ -55,12 +55,11 @@ const zh = {
   // 群岛长卷轴地图（S1）
   "map.mastery": "掌握度",
   "map.isleSuffix": "岛",
-  "map.home": "我的岛",
-  "map.underConstruction": "建设中",
   "map.captured": "已捕获",
   "map.captureUnlockPrefix": "捕获 ",
   "map.captureUnlockSuffix": " 只解锁",
   "map.enterHabitat": "进入",
+  "map.continueCta": "继续",
 
   // Encounter (S3 捕声循环)
   "encounter.back": "返回",
@@ -104,13 +103,13 @@ const zh = {
   "collection.notTamedLabel": "尚未驯服",
 
   // Continent regions
-  "region.vowel_plains": "元音草原",
+  "region.vowel_plains": "单元音草原",
   "region.diphthong_valley": "双元音山谷",
-  "region.plosive_volcano": "爆破火山",
-  "region.fricative_desert": "摩擦沙漠",
-  "region.affricate_canyon": "塞擦峡谷",
+  "region.plosive_volcano": "爆破音火山",
+  "region.fricative_desert": "摩擦音沙漠",
+  "region.affricate_canyon": "破擦音峡谷",
   "region.nasal_swamp": "鼻音沼泽",
-  "region.approximant_forest": "半元音森林",
+  "region.approximant_forest": "半元音·舌侧音森林",
 
   // Phoneme status
   "status.completed": "已掌握",
