@@ -1,25 +1,7 @@
 # 素材来源与许可 (Asset Credits)
 
-本项目美术素材分两个家族:**Kenney**(16px,地牢内景/UI 基础件)与 **Pixel Frog Tiny Swords**(64px,群岛地图/建筑/装饰,S1 起启用)。混用时不同页面各自锁定一套,不交叉拼接。
-
-## Kenney(16px,CC0)
-
-统一像素家族:**Kenney**(https://kenney.nl) · 16px 基准 · 自上而下像素 RPG 风格。CC0 1.0,可用于个人、教育及商业项目,无需署名(署名为自愿)。
-
-| 素材包 | 用途 | 许可 | 本地路径 |
-|--------|------|------|----------|
-| [Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) | 地牢内景地块 / 角色 / 道具(旧页面) | CC0 1.0 | `client/src/assets/pixel/tinydungeon/` |
-| [UI Pack: RPG](https://kenney.nl/assets/ui-pack-rpg-expansion) | 面板 / 按钮 / 血条(旧页面) | CC0 1.0 | `client/src/assets/pixel/ui/` |
-
-### Tiny Dungeon
-- `tilemap.png` — 打包精灵表(192×176,12列×11行,16px 无间距),索引 `= row*12 + col`。
-- `Tilesheet.txt` / `License.txt` — 原始说明与许可。
-
-### UI Pack RPG
-- `uipack.png` + `uipack.xml` — 精灵表与坐标表。
-- `bar*_horizontalRight.png` — 血条/进度条单图(备用)。
-
-> ~~后续如需户外/据点素材(G7),补 Kenney Tiny Town~~ —— 2026-07-10 已改用 Tiny Swords(见下),Tiny Town 素材已移除。
+本项目美术素材**唯一来源:Pixel Frog Tiny Swords**(64px,群岛地图/建筑/装饰/UI)。
+> 历史备注:v1 曾用 Kenney 16px 家族(Tiny Dungeon / UI Pack RPG,CC0),2026-07-13 已连同引用代码全部删除,仓库内不再有 Kenney 素材。
 
 ## Tiny Swords(64px,Pixel Frog)
 

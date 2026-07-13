@@ -26,7 +26,7 @@ S1-S6 完成后自检发现一批 v1 遗留死代码和仓库卫生问题。本�
 - 7.1 删除 achievements 页后失去引用的成就相关 key(`practice.*` 因代码保留不删,见 7.1 备注)
 - `nav.home` `nav.learn` `nav.practice` `nav.review`(旧导航遗留)
 
-注意:`map.mastery` 仍被 `collection-detail.tsx` 引用,**保留**。`dashboard.*` 由 S9 profile 重构处置,本任务不动。
+注意:`map.mastery` 仍被 `collection-detail.tsx` 引用,**保留**。`dashboard.*` 留待 profile 重构(task.md 二期占位)处置,本任务不动。
 
 ### 7.3 仓库卫生
 

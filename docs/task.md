@@ -1,6 +1,6 @@
 # PhonoKids 任务追踪
 
-> 主设计:[game-design.md](./game-design.md)(v2 声音群岛)| 最后更新: 2026-07-11
+> 主设计:[game-design.md](./game-design.md)(v2 声音群岛 + §11 趣味补丁)| 最后更新: 2026-07-13
 > 技术:Fastify + Prisma + SQLite | Vite + React 19 + TS + Tailwind v4 + Tiny Swords 像素素材
 > 流程:每个任务 = Fable 写 spec → Sonnet 施工 → 截图关卡 → 用户验收。开工前必读 [s0-conventions.md](./tasks/s0-conventions.md)。
 
@@ -24,20 +24,30 @@
 |---|------|--------|------|------|------|
 | S7 | [s7-cleanup](./tasks/s7-cleanup.md) | 死代码清理(孤儿页/死 i18n key)+ dev.db 出 git + 桌面 profile 入口 | 前端+仓库 | ✅ | —(勿与 S8 同改 i18n) |
 | S8 | [s8-map-revamp](./tasks/s8-map-revamp.md) | 探险页改版:删地图我的岛/顺序反转/左侧索引/HUD 右上角/岛名教材化(r→摩擦)/修栖息点点不动 | 前后端 | ✅ | —(勿与 S7 同改 i18n) |
-| S9 | [s9-style-unify](./tasks/s9-style-unify.md) | 训练场/图鉴/详情/菜单四件套风格统一 + profile 精简换 v2 数据 | 前端 | ⬜ | S8 |
+### 趣味化批次(2026-07-13 立项,来自孩子实测「包了个皮,没意思」;设计统筹见 [game-design.md §11](./game-design.md))
 
-> 建议顺序:S7 → S8 → S9(S7/S8 可并行,但 i18n 文件会冲突,串行最省心)。
+| # | 任务 | 一句话 | 类型 | 状态 | 依赖 |
+|---|------|--------|------|------|------|
+| S10 | [s10-sfx](./tasks/s10-sfx.md) | 全站芯片音效系统(WebAudio 合成,零素材)+ 静音开关 + 现有页面接线 | 前端 | ⬜ | — |
+| S11 | [s11-encounter-countdown](./tasks/s11-encounter-countdown.md) | 遭遇倒计时(3/5/8s 可配,双胞胎+2s):超时=怪逃走,快答音块+1;捎带「再遇」等文案儿童化 | 前端+后端小改 | ⬜ | S10 |
+| S12 | [s12-tame-speech](./tasks/s12-tame-speech.md) | 驯服页布局重做 + 真录音跟读评测(腾讯SOE/讯飞双 adapter 填 key 即用,DeepSeek 评语,无 key 降级) | 前后端 | ⬜ | S10;key 用户注册 |
+| S13 | [s13-island-alive](./tasks/s13-island-alive.md) | 我的岛活化:繁荣度视觉成长 + 实体游走互动 + 每日小客人订单 | 前后端 | ⬜ | S10 |
+| S14 | [s14-pirate-bay](./tasks/s14-pirate-bay.md) | 训练场改造成「海盗湾」听辨 Boss 战(健身环模式)+ 单词军团助阵 | 前后端 | ⬜ | S10、S11 |
 
-### 二期占位(S9 后再拆)
+> 建议顺序:**S10 → S11 → S14(孩子最想要的爽感三连)→ S13 → S12**。全部动 i18n,一律串行。S12 的云账号 key 可提前注册,不阻塞其他任务。
 
-- 再遇复习场玩法化 / 成就每日 / 音效打磨 / 2-7 号岛怪物美术铺量 / getProgress·getStats 旧 API 去留
+### 二期占位(趣味批次后再拆)
+
+- BGM 背景音乐 / Boss 花样(技能/多 Boss)/ 跟读最高星入库 / 贝壳装饰商店 / 成就每日 / 2-7 号岛怪物美术铺量 / getProgress·getStats 旧 API 去留 / profile 页精简换 v2 数据(现 profile 仍显示 v1 学习体系数据)
 
 ## 已作废
 
 - v1「荒野音标」全部(G1-G12 + GS,任务文档已删,设计与实现记录见 git 历史)
+- 全站风格统一任务(羊皮纸/日志质感方向,2026-07-13 用户裁定作废,任务文档已删;文案儿童化并入 S11,训练场空状态并入 S14,profile 精简移入二期占位)
+- Kenney 素材家族(tinydungeon/uipack)及其代码(`pixel/sheets|tiles|Sprite|TileGrid`、`PixelPanel 系`、`/pixel-preview` 页、`.pixel-border`)已于 2026-07-13 全部删除
 
 ## 素材备忘
 
-- Tiny Swords 新包+老包(老包 CC0)在 `client/src/assets/pixel/`;Enemy Pack 是 **$15 付费包,不买**——48 怪用现有素材组合
+- Tiny Swords 新包+老包(老包 CC0)在 `client/src/assets/pixel/`,**全仓库唯一素材源**;Enemy Pack 是 **$15 付费包,不买**——48 怪用现有素材组合
 - License:新包个人商用可、禁转售素材本身;`assets/CREDITS.md` 已有条目
-- `/map-sample` = 已验收美术基准页,保留勿删;`/pixel-preview` 同为工具页
+- `/map-sample` = 已验收美术基准页,保留勿删

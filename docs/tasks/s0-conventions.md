@@ -10,8 +10,8 @@
 
 ## 素材铁律
 
-- 唯一素材源:`client/src/assets/pixel/Tiny Swords/`(老包,CC0)与 `client/src/assets/pixel/Tiny Swords (Free Pack)/`(新包,可商用禁转售)。
-- **禁用**:Kenney 包(`tinydungeon/`、`ui/`,仅旧页面遗留在用)、`PixelPanel/PixelButton/PixelBar`、`.pixel-border`、emoji 当图标、canvas 手绘。
+- 唯一素材源:`client/src/assets/pixel/Tiny Swords/`(老包,CC0)与 `client/src/assets/pixel/Tiny Swords (Free Pack)/`(新包,可商用禁转售)。除此之外仓库里没有第二套美术素材(v1 的 Kenney 包及其组件 `PixelPanel 系`/`.pixel-border`/`/pixel-preview` 页已于 2026-07-13 全部删除,**不要再引入**)。
+- **禁用**:emoji 当图标、canvas 手绘边框。
 - 新用任何 sheet 前:python3+PIL 裁图 → Read 亲眼核对 tile/帧索引,**禁止凭猜**。素材要点:地形 `Tilemap_color1..5.png` 576×384=9×6 九宫格(64px,5 个绿色系变体);Water Foam 192×192×16 帧;建筑/单位/树多为横向多帧,先查尺寸取所需帧。
 - 手工构图:布局全部手写数组/坐标,**禁随机撒 tile**(v1 翻车根因)。
 - `/map-sample` 页与 `client/src/routes/map-sample.tsx` = 用户验收过的美术基准,构图手法/import 方式照它抄,该页保留勿改。

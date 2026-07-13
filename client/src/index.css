@@ -173,15 +173,6 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* 像素描边阴影 (给像素 UI 面板/按钮用,替代 canvas 手绘边框) */
-.pixel-border {
-  box-shadow:
-    0 -4px 0 0 var(--pb, #292d38),
-    0 4px 0 0 var(--pb, #292d38),
-    -4px 0 0 0 var(--pb, #292d38),
-    4px 0 0 0 var(--pb, #292d38);
-}
-
 /* ── Safe areas for mobile browsers ── */
 
 .safe-area-top {
