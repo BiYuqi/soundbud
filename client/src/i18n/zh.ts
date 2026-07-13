@@ -99,6 +99,16 @@ const zh = {
   "tame.completeHint": "图鉴条目已点亮",
   "tame.loading": "正在唤醒它…",
   "tame.notTameable": "这只怪还没捕获，先去捕声吧！",
+  "tame.micDenied": "没有麦克风权限，没关系，我们换个方式练习！",
+  "tame.recording": "录音中…",
+  "tame.stopRecording": "停止录音",
+  "tame.yourRecording": "你的录音",
+  "tame.originalAudio": "原音",
+  "tame.vs": "VS",
+  "tame.retry": "再试一次",
+  "tame.skipRating": "就这样吧",
+  "tame.evaluating": "正在打分…",
+  "tame.finish": "完成",
 
   // Codex / 图鉴 (S4)
   "collection.subtitle": "捕获 + 驯服声音怪，点亮你的图鉴！",

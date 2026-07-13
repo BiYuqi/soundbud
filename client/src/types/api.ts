@@ -505,6 +505,18 @@ export interface RecallBuildResponse {
   soundBlocks: BaseSoundBlock[];
 }
 
+// =====================
+// Speech — POST /api/speech/evaluate (S12)
+// =====================
+export interface SpeechEvaluateResponse {
+  available: boolean;
+  overall?: number;
+  phonemeScore?: number;
+  stars?: 0 | 1 | 2 | 3;
+  comment?: string;
+  word?: string;
+}
+
 // Error
 export interface ApiError {
   error: {

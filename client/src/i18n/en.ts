@@ -101,6 +101,16 @@ const en: Translations = {
   "tame.completeHint": "Codex entry unlocked",
   "tame.loading": "Waking it up…",
   "tame.notTameable": "This one hasn't been caught yet — go catch it first!",
+  "tame.micDenied": "No mic access — no worries, let's practice a different way!",
+  "tame.recording": "Recording…",
+  "tame.stopRecording": "Stop Recording",
+  "tame.yourRecording": "Your Recording",
+  "tame.originalAudio": "Original",
+  "tame.vs": "VS",
+  "tame.retry": "Try Again",
+  "tame.skipRating": "Good Enough",
+  "tame.evaluating": "Scoring…",
+  "tame.finish": "Done",
 
   // Codex (S4)
   "collection.subtitle": "Catch + tame sound monsters to fill your codex!",
