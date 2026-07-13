@@ -83,7 +83,8 @@ export interface UseEncounterState {
   mastery: number;
   result: EncounterResult;
   lastResponse: CatchResultResponse | null;
-  submit: (candidatePhonemeId: number) => Promise<CatchResultResponse | null>;
+  /** candidatePhonemeId=null 表示强制判错(S11 倒计时超时,没有实际候选被点)。 */
+  submit: (candidatePhonemeId: number | null, fastAnswer?: boolean) => Promise<CatchResultResponse | null>;
   resetResult: () => void;
   reload: () => void;
 }
@@ -158,15 +159,16 @@ export function useEncounter(phonemeId: number): UseEncounterState {
   }, [phonemeId, reloadKey]);
 
   const submit = useCallback(
-    async (candidatePhonemeId: number): Promise<CatchResultResponse | null> => {
+    async (candidatePhonemeId: number | null, fastAnswer?: boolean): Promise<CatchResultResponse | null> => {
       if (!target) return null;
-      const correct = candidatePhonemeId === target.id;
+      const correct = candidatePhonemeId !== null && candidatePhonemeId === target.id;
       try {
         const res = await submitCatchResult({
           phonemeId: target.id,
           tier,
           correct,
           isFirstCatch: !isCollected,
+          fastAnswer,
         });
         setLastResponse(res);
         setResult(correct ? "correct" : "wrong");

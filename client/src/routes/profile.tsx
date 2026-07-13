@@ -9,6 +9,7 @@ import { TodayStats } from "../components/stats/TodayStats";
 import { WeekActivity } from "../components/stats/WeekActivity";
 import { RecentActivity } from "../components/stats/RecentActivity";
 import { useSfxMuted } from "../hooks/useSfxMuted";
+import { useCountdownSpeed } from "../hooks/useCountdownSpeed";
 
 const AVATARS = ["👤", "👦", "👧", "🧒", "🧑", "🎓"];
 
@@ -22,6 +23,7 @@ export function ProfilePage() {
   const { user, setUser } = useAuth();
   const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
   const [sfxMuted, setSfxMuted] = useSfxMuted();
+  const [countdownSpeed, setCountdownSpeed] = useCountdownSpeed();
 
   // Edit state
   const [editingNickname, setEditingNickname] = useState(false);
@@ -362,6 +364,27 @@ export function ProfilePage() {
           <span className="text-lg">{sfxMuted ? "🔇" : "🔊"}</span>
           {t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
         </button>
+      </div>
+
+      {/* ── Countdown Speed Settings (S11) ────────────────── */}
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 flex items-center justify-between">
+        <div>
+          <h3 className="text-sm font-bold text-gray-700">{t("countdownSpeed.settingLabel")}</h3>
+          <p className="text-xs text-gray-400 mt-0.5">{t("countdownSpeed.settingHint")}</p>
+        </div>
+        <div className="flex gap-1.5">
+          {(["fast", "normal", "slow"] as const).map((speed) => (
+            <button
+              key={speed}
+              type="button"
+              onClick={() => setCountdownSpeed(speed)}
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap
+                ${countdownSpeed === speed ? "bg-primary-50 text-primary-600" : "bg-gray-100 text-gray-400"}`}
+            >
+              {t(`countdownSpeed.${speed}`)}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* ── Clear Data ─────────────────────────────────── */}

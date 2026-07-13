@@ -13,14 +13,16 @@ export default async function catchRoutes(fastify: FastifyInstance): Promise<voi
       tier?: CatchTier;
       correct?: boolean;
       isFirstCatch?: boolean;
+      fastAnswer?: boolean; // S11: 倒计时剩余 >50% 时答对
     };
   }>("/result", async (request, reply) => {
-    const { phonemeId, tier, correct, isFirstCatch } = request.body;
+    const { phonemeId, tier, correct, isFirstCatch, fastAnswer } = request.body;
 
     if (
       typeof phonemeId !== "number" ||
       typeof correct !== "boolean" ||
-      (tier !== 1 && tier !== 2 && tier !== 3)
+      (tier !== 1 && tier !== 2 && tier !== 3) ||
+      (fastAnswer !== undefined && typeof fastAnswer !== "boolean")
     ) {
       return reply.status(400).send({
         error: {
@@ -35,6 +37,7 @@ export default async function catchRoutes(fastify: FastifyInstance): Promise<voi
       tier,
       correct,
       isFirstCatch,
+      fastAnswer,
     });
 
     if (!result) {

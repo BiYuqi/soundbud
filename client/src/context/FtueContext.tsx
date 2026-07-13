@@ -7,7 +7,8 @@ import { getForest } from "../api/forest";
 import { getBase } from "../api/base";
 
 const STORAGE_KEY = "phonokids_ftue_v1";
-// step 0=欢迎 1=引导到栖息点 2=首捕 3=驯服 4=合成台 5=结束庆祝
+// step 0=欢迎 1=引导到栖息点 2=首捕 3=驯服 4=合成台(点开面板即算完成,不要求真的合成成功——
+// 新号此时材料常不够,强制要求会卡死,见 base.tsx handleForgeButtonClick) 5=结束庆祝
 const MAX_STEP = 5;
 
 type FtueStatus = "idle" | "active" | "done";

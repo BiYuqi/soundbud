@@ -300,6 +300,8 @@ export interface CatchResultRequest {
   tier: CatchTier;
   correct: boolean;
   isFirstCatch?: boolean;
+  /** S11: 剩余倒计时 >50% 时答对,服务端叠加快答加成(受再遇每日上限同一约束)。 */
+  fastAnswer?: boolean;
 }
 
 export interface CatchResultResponse {

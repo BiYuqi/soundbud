@@ -60,6 +60,13 @@ const en: Translations = {
   "sfx.settingLabel": "Sound Effects",
   "sfx.settingHint": "Turn off to silence all interaction sound effects",
 
+  // Countdown speed (S11)
+  "countdownSpeed.settingLabel": "Countdown Speed",
+  "countdownSpeed.settingHint": "Answer faster for more sound blocks!",
+  "countdownSpeed.fast": "⚡Fast 3s",
+  "countdownSpeed.normal": "🙂Normal 5s",
+  "countdownSpeed.slow": "🐢Slow 8s",
+
   // Archipelago map (S1)
   "map.mastery": "Mastery",
   "map.isleSuffix": " Isle",
@@ -71,13 +78,15 @@ const en: Translations = {
 
   // Encounter (S3 catch loop)
   "encounter.back": "Back",
-  "encounter.firstBadge": "First Encounter",
-  "encounter.reencounterBadge": "Re-encounter",
+  "encounter.firstBadge": "First time meeting!",
+  "encounter.reencounterBadge": "We meet again!",
   "encounter.whoIsCalling": "Who's calling?",
   "encounter.replay": "Replay",
   "encounter.wrongHint": "It got away — listen again!",
   "encounter.correctCatch": "Gotcha!",
   "encounter.correctTwin": "You heard it! Nice ear!",
+  "encounter.timeoutEscaped": "Too slow — it got away!",
+  "encounter.fastAnswerBadge": "⚡Quick +1",
 
   // Taming ceremony (S4)
   "tame.step1Title": "Its Call",
@@ -105,7 +114,7 @@ const en: Translations = {
   "collection.detailCry": "Call",
   "collection.detailMouth": "Mouth Shape",
   "collection.blocksLabel": "Sound Blocks",
-  "collection.reencounter": "Re-encounter",
+  "collection.reencounter": "🔊 Catch again for sound blocks!",
   "collection.goTame": "Go Tame",
   "collection.tamedLabel": "Tamed",
   "collection.notTamedLabel": "Not tamed yet",

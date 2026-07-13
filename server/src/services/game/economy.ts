@@ -8,6 +8,10 @@ export const CATCH_REWARDS = {
   FIRST_CATCH_BLOCKS: 3, // 首次捕获成功
   REENCOUNTER_BLOCKS: { 1: 1, 2: 1, 3: 2 } as Record<1 | 2 | 3, number>, // 再遇成功（按 tier）
   TAME_COMPLETE_BLOCKS: 2, // 驯服仪式完成（S4 调用）
+  // S11: 遭遇倒计时剩余 >50% 时答对的「快答」加成，叠加在首捕/再遇奖励之上；
+  // 再遇路径上该加成与基础奖励共用同一次 REENCOUNTER_REWARD_MAX_PER_DAY 预算判定
+  // （budget 超限则基础与快答加成一起归零，不单独发放）。
+  FAST_ANSWER_BONUS: 1,
 } as const;
 
 /** 再遇奖励每日防刷（复用 DailyActivity.practiceCount 计数）。 */

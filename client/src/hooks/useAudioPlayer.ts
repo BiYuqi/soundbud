@@ -16,7 +16,9 @@ export interface AudioPlayerControls {
 
 export const SPEEDS = [1.0, 0.75];
 
-export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
+// S11: 可选 onEnded —— 每次自然播放完毕(包括重播)都会触发一次,不区分首播/重播,
+// 由调用方自行用 ref 边缘检测「第一次播完」这类语义(遭遇页倒计时启动即如此用)。
+export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): AudioPlayerControls {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -30,6 +32,8 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
   loopRef.current = loop;
   const speedRef = useRef(speed);
   speedRef.current = speed;
+  const onEndedRef = useRef(onEnded);
+  onEndedRef.current = onEnded;
 
   // Create audio element and load
   useEffect(() => {
@@ -113,6 +117,7 @@ export function useAudioPlayer(audioUrl: string | null): AudioPlayerControls {
     const handleEnded = () => {
       setIsPlaying(false);
       audio.removeEventListener("ended", handleEnded);
+      onEndedRef.current?.();
 
       if (loopRef.current) {
         loopTimerRef.current = setTimeout(() => {

@@ -104,7 +104,10 @@ export function BasePage() {
       return;
     }
     setForgeTarget({ gridX: firstEmpty.gridX, gridY: firstEmpty.gridY });
-  }, [loadState, showActionMessage, t]);
+    // 合成台这步只是提示,不强制真的合成成功——新号此时往往连一个配方的材料都凑不齐
+    // (最少需要 2 个音标),点开面板看一眼就算完成引导,避免卡死在 step 4。
+    if (ftue.status === "active" && ftue.step === 4) ftue.advance();
+  }, [loadState, showActionMessage, t, ftue]);
 
   return (
     <div
@@ -161,7 +164,6 @@ export function BasePage() {
             setForgeTarget(null);
             flashNewBuild(build.id);
             fetchData();
-            if (ftue.status === "active" && ftue.step === 4) ftue.advance();
           }}
         />
       )}

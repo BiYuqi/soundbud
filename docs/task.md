@@ -29,7 +29,7 @@
 | # | 任务 | 一句话 | 类型 | 状态 | 依赖 |
 |---|------|--------|------|------|------|
 | S10 | [s10-sfx](./tasks/s10-sfx.md) | 全站芯片音效系统(WebAudio 合成,零素材)+ 静音开关 + 现有页面接线 | 前端 | ✅ | — |
-| S11 | [s11-encounter-countdown](./tasks/s11-encounter-countdown.md) | 遭遇倒计时(3/5/8s 可配,双胞胎+2s):超时=怪逃走,快答音块+1;捎带「再遇」等文案儿童化 | 前端+后端小改 | ⬜ | S10 |
+| S11 | [s11-encounter-countdown](./tasks/s11-encounter-countdown.md) | 遭遇倒计时(3/5/8s 可配,双胞胎+2s):超时=怪逃走,快答音块+1;捎带「再遇」等文案儿童化 | 前端+后端小改 | ✅ | S10 |
 | S12 | [s12-tame-speech](./tasks/s12-tame-speech.md) | 驯服页布局重做 + 真录音跟读评测(腾讯SOE/讯飞双 adapter 填 key 即用,DeepSeek 评语,无 key 降级) | 前后端 | ⬜ | S10;key 用户注册 |
 | S13 | [s13-island-alive](./tasks/s13-island-alive.md) | 我的岛活化:繁荣度视觉成长 + 实体游走互动 + 每日小客人订单 | 前后端 | ⬜ | S10 |
 | S14 | [s14-pirate-bay](./tasks/s14-pirate-bay.md) | 训练场改造成「海盗湾」听辨 Boss 战(健身环模式)+ 单词军团助阵 | 前后端 | ⬜ | S10、S11 |

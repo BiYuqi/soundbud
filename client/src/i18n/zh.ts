@@ -58,6 +58,13 @@ const zh = {
   "sfx.settingLabel": "音效",
   "sfx.settingHint": "关闭后所有互动音效不再播放",
 
+  // 倒计时速度（S11）
+  "countdownSpeed.settingLabel": "倒计时速度",
+  "countdownSpeed.settingHint": "答对越快，音块越多！",
+  "countdownSpeed.fast": "⚡快 3s",
+  "countdownSpeed.normal": "🙂标准 5s",
+  "countdownSpeed.slow": "🐢慢 8s",
+
   // 群岛长卷轴地图（S1）
   "map.mastery": "掌握度",
   "map.isleSuffix": "岛",
@@ -69,13 +76,15 @@ const zh = {
 
   // Encounter (S3 捕声循环)
   "encounter.back": "返回",
-  "encounter.firstBadge": "初遇",
-  "encounter.reencounterBadge": "再遇",
+  "encounter.firstBadge": "第一次见！",
+  "encounter.reencounterBadge": "又见面啦",
   "encounter.whoIsCalling": "是谁在叫？",
   "encounter.replay": "重听",
   "encounter.wrongHint": "它跑掉了，再听一次！",
   "encounter.correctCatch": "抓住了！",
   "encounter.correctTwin": "听出来了！真厉害！",
+  "encounter.timeoutEscaped": "太慢啦，它跑了！",
+  "encounter.fastAnswerBadge": "⚡快手 +1",
 
   // Taming ceremony (S4 驯服仪式)
   "tame.step1Title": "它的叫声",
@@ -103,7 +112,7 @@ const zh = {
   "collection.detailCry": "叫声",
   "collection.detailMouth": "口型",
   "collection.blocksLabel": "音块",
-  "collection.reencounter": "再遇",
+  "collection.reencounter": "🔊 再抓一次，赚音块！",
   "collection.goTame": "去驯服",
   "collection.tamedLabel": "已驯服",
   "collection.notTamedLabel": "尚未驯服",

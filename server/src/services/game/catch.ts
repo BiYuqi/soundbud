@@ -52,6 +52,8 @@ export interface CatchInput {
   correct: boolean;
   /** 前端判定态，仅供展示参考；是否首捕以服务端 UserPhoneme.isCollected 为准。 */
   isFirstCatch?: boolean;
+  /** S11: 倒计时剩余 >50% 时答对；仅在 correct=true 时生效，叠加 FAST_ANSWER_BONUS。 */
+  fastAnswer?: boolean;
 }
 
 export interface CatchResult {
@@ -104,11 +106,13 @@ export async function settleCatch(userId: number, input: CatchInput): Promise<Ca
   if (firstCatch) {
     blocksEarned = CATCH_REWARDS.FIRST_CATCH_BLOCKS;
     newMastery = MASTERY_INITIAL;
+    if (input.fastAnswer) blocksEarned += CATCH_REWARDS.FAST_ANSWER_BONUS;
   } else if (isReencounter) {
     const allowed = await consumeReencounterBudget(userId, input.phonemeId);
     if (allowed) {
       blocksEarned = CATCH_REWARDS.REENCOUNTER_BLOCKS[input.tier];
       newMastery = Math.min(MASTERY_MAX, newMastery + MASTERY_PER_TIER[input.tier]);
+      if (input.fastAnswer) blocksEarned += CATCH_REWARDS.FAST_ANSWER_BONUS;
     } else {
       rewardCapped = true;
     }

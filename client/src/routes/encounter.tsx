@@ -1,8 +1,9 @@
 // S3 捕声循环:栖息点点击后的遭遇页 —— 听叫声 → 选怪 → 捕获/逃走。
 // 候选牌显示 IPA 符号(与练习引擎 options 展示方式一致),孩子靠「听音 + 认符号/外形」判定,
 // 而非死记文字——双胞胎怪(tier3)外形/符号都摆在眼前,仍需听音分辨谁在叫。
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import { useT } from "../i18n/I18nContext";
 import { useEncounter, type EncounterCandidate } from "../hooks/useEncounter";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
@@ -10,10 +11,12 @@ import { useFtue } from "../context/FtueContext";
 import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
 import { sfx } from "../audio/sfx";
 import { MonsterSprite } from "../components/game/MonsterSprite";
+import { CountdownRing } from "../components/game/CountdownRing";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { ALL_ISLANDS } from "../game/island-layouts";
 import { computeLandCells, TILE } from "../game/island-terrain";
 import { regionTheme } from "../game/regions";
+import { computeCountdownSeconds } from "../game/config";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 import bushUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Decorations/Bushes/Bushe1.png";
@@ -90,7 +93,29 @@ export function EncounterPage() {
   const { isLoading, error, target, candidates, tier, audioUrl, isCollected, result, submit, resetResult, reload } =
     useEncounter(phonemeId);
   const ftue = useFtue();
-  const audio = useAudioPlayer(audioUrl);
+
+  // S11: FTUE 进行中不启用倒计时(countdownSeconds=null → 不渲染环、不启动计时器)。
+  const countdownSeconds = useMemo(
+    () => (ftue.status === "active" ? null : computeCountdownSeconds(tier)),
+    [ftue.status, tier],
+  );
+  const [countdownRunning, setCountdownRunning] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  // 叫声「第一次播完」边缘检测:onEnded 每次播放结束都触发,只在首次触发时排 0.3s 后启动倒计时。
+  const hasStartedCountdownRef = useRef(false);
+  const countdownStartedAtRef = useRef<number | null>(null);
+  const countdownDelayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleAudioEnded = useCallback(() => {
+    if (hasStartedCountdownRef.current || countdownSeconds === null) return;
+    hasStartedCountdownRef.current = true;
+    countdownDelayTimerRef.current = setTimeout(() => {
+      countdownStartedAtRef.current = performance.now();
+      setCountdownRunning(true);
+    }, 300);
+  }, [countdownSeconds]);
+
+  const audio = useAudioPlayer(audioUrl, handleAudioEnded);
   const { push, Layer } = useFloatingText();
   const [submitting, setSubmitting] = useState(false);
   const [wrongId, setWrongId] = useState<number | null>(null);
@@ -101,18 +126,37 @@ export function EncounterPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [audio.hasAudio, audioUrl]);
 
+  useEffect(() => {
+    return () => {
+      if (countdownDelayTimerRef.current) clearTimeout(countdownDelayTimerRef.current);
+    };
+  }, []);
+
   const land = useMemo(() => computeLandCells(PATCH_MASK), []);
   const tilemapUrl = target
     ? (ALL_ISLANDS.find((i) => i.key === target.region)?.tilemapUrl ?? ALL_ISLANDS[0].tilemapUrl)
     : ALL_ISLANDS[0].tilemapUrl;
   const theme = regionTheme(target?.region ?? "");
 
+  // S11: 超时 = 怪逃走 = 失败,与答错同一后端判定路径(correct=false),但多了 1.2s 后回 /learn。
+  const handleTimeout = useCallback(() => {
+    setTimedOut(true);
+    sfx.timeout();
+    submit(null);
+    setTimeout(() => navigate("/learn"), 1200);
+  }, [submit, navigate]);
+
   const handlePick = useCallback(
     async (candidatePhonemeId: number) => {
-      if (!target || submitting || result === "correct") return;
+      if (!target || submitting || result === "correct" || timedOut) return;
       setSubmitting(true);
       setWrongId(null);
-      const res = await submit(candidatePhonemeId);
+      // S11: 剩余倒计时 >50% 时答对 = 快答,独立于 CountdownRing 内部渲染态计算。
+      const fastAnswer =
+        countdownStartedAtRef.current !== null &&
+        countdownSeconds !== null &&
+        (performance.now() - countdownStartedAtRef.current) / 1000 < countdownSeconds / 2;
+      const res = await submit(candidatePhonemeId, fastAnswer);
       setSubmitting(false);
       if (!res) return;
 
@@ -122,6 +166,9 @@ export function EncounterPage() {
         if (res.soundBlocksEarned > 0) {
           sfx.coin();
           push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+        }
+        if (fastAnswer && !res.rewardCapped) {
+          setTimeout(() => push(t("encounter.fastAnswerBadge"), { color: "#22c55e" }), 150);
         }
         if (res.firstCatch && ftue.status === "active" && ftue.step === 2) ftue.advance();
         setTimeout(() => {
@@ -137,7 +184,19 @@ export function EncounterPage() {
         }, 700);
       }
     },
-    [target, submitting, result, submit, navigate, push, resetResult, ftue],
+    [target, submitting, result, timedOut, countdownSeconds, submit, navigate, push, resetResult, ftue, t],
+  );
+
+  const soundButton = (
+    <button
+      type="button"
+      onClick={() => audio.play()}
+      disabled={!audio.hasAudio}
+      className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-400 text-5xl shadow-md transition-transform hover:scale-105 disabled:opacity-50"
+      aria-label={t("encounter.replay")}
+    >
+      🔊
+    </button>
   );
 
   return (
@@ -199,17 +258,25 @@ export function EncounterPage() {
             </div>
           </PopIn>
 
-          <button
-            type="button"
-            onClick={() => audio.play()}
-            disabled={!audio.hasAudio}
-            className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-400 text-5xl shadow-md transition-transform hover:scale-105 disabled:opacity-50"
-            aria-label={t("encounter.replay")}
-          >
-            🔊
-          </button>
+          {countdownSeconds !== null ? (
+            <CountdownRing
+              seconds={countdownSeconds}
+              running={countdownRunning && result !== "correct" && !timedOut}
+              onTimeout={handleTimeout}
+              resetKey={target.id}
+            >
+              {soundButton}
+            </CountdownRing>
+          ) : (
+            soundButton
+          )}
 
-          <div className="relative" style={{ width: PATCH_MASK[0].length * TILE, height: PATCH_MASK.length * TILE }}>
+          <motion.div
+            className="relative"
+            style={{ width: PATCH_MASK[0].length * TILE, height: PATCH_MASK.length * TILE }}
+            animate={timedOut ? { scale: 0.35, opacity: 0.15, y: 24 } : { scale: 1, opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeIn" }}
+          >
             {land.map((c) => (
               <div
                 key={`land-${c.x}-${c.y}`}
@@ -229,18 +296,24 @@ export function EncounterPage() {
                 <CandidateButton
                   key={c.phonemeId}
                   candidate={c}
-                  disabled={submitting || result === "correct"}
+                  disabled={submitting || result === "correct" || timedOut}
                   shakeToken={wrongId === c.phonemeId ? shakeSeq : null}
                   onPick={handlePick}
                 />
               ))}
             </div>
             <Layer />
-          </div>
+          </motion.div>
 
           {wrongId !== null && (
             <PopIn className="rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold text-red-500 shadow-sm">
               {t("encounter.wrongHint")}
+            </PopIn>
+          )}
+
+          {timedOut && (
+            <PopIn className="rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold text-red-500 shadow-sm">
+              {t("encounter.timeoutEscaped")}
             </PopIn>
           )}
 
