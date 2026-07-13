@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { PopIn } from "../../pixel/motion";
 import { useT } from "../../i18n/I18nContext";
 import { useFtue } from "../../context/FtueContext";
+import { sfx } from "../../audio/sfx";
 
 const AUTO_DISMISS_MS = 2000;
 
@@ -13,6 +14,7 @@ export function FtueCelebration() {
 
   useEffect(() => {
     if (!active) return;
+    sfx.celebration();
     const timer = setTimeout(() => ftue.skip(), AUTO_DISMISS_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps

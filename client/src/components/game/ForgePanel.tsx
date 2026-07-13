@@ -6,6 +6,7 @@ import { regionTheme } from "../../game/regions";
 import { WordEntitySprite } from "./WordEntitySprite";
 import { PopIn, ShakeBox } from "../../pixel/motion";
 import { forge as forgeApi } from "../../api/base";
+import { sfx } from "../../audio/sfx";
 import type { BaseRecipe, BaseSoundBlock, BaseBuildItem } from "../../types/api";
 
 export interface ForgePanelProps {
@@ -81,6 +82,7 @@ export function ForgePanel({ recipes, soundBlocks, gridX, gridY, onClose, onForg
       }
     }
     if (wrongIndex !== -1) {
+      sfx.forgeFail();
       setError({ wrongIndex });
       setErrorTick((n) => n + 1);
       setTimeout(() => {
@@ -94,12 +96,14 @@ export function ForgePanel({ recipes, soundBlocks, gridX, gridY, onClose, onForg
     try {
       const result = await forgeApi({ wordId: selected.wordId, attemptedPhonemeIds: filled, gridX, gridY });
       if (result.ok) {
+        sfx.forgeSuccess();
         setSuccess(true);
         if (selected.audioUrl) new Audio(selected.audioUrl).play().catch(() => {});
         setTimeout(() => onForgeSuccess(result.build, result.soundBlocks), 650);
         return;
       }
       if (result.reason === "wrong_order") {
+        sfx.forgeFail();
         setError({ wrongIndex: result.wrongIndex ?? 0 });
         setErrorTick((n) => n + 1);
         setTimeout(() => {
@@ -109,13 +113,16 @@ export function ForgePanel({ recipes, soundBlocks, gridX, gridY, onClose, onForg
         return;
       }
       if (result.reason === "insufficient_blocks") {
+        sfx.forgeFail();
         setError({ insufficient: true });
         setTimeout(onClose, 1400);
         return;
       }
+      sfx.forgeFail();
       setError({ generic: true });
       setTimeout(onClose, 1400);
     } catch {
+      sfx.forgeFail();
       setError({ generic: true });
       setTimeout(onClose, 1400);
     } finally {

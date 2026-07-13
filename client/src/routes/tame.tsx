@@ -16,6 +16,7 @@ import { PronunciationTips } from "../components/phoneme/PronunciationTips";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { useFloatingText, PopIn } from "../pixel/motion";
 import { useFtue } from "../context/FtueContext";
+import { sfx } from "../audio/sfx";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
@@ -100,6 +101,7 @@ export function TamePage() {
   }, [step]);
 
   const handleNext = useCallback(() => {
+    sfx.click();
     setStep((s) => (s < 3 ? ((s + 1) as Step) : s));
   }, []);
 
@@ -109,7 +111,11 @@ export function TamePage() {
     try {
       const res = await submitTame({ phonemeId: id });
       setDone(true);
-      if (res.soundBlocksEarned > 0) push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+      sfx.tameDone();
+      if (res.soundBlocksEarned > 0) {
+        sfx.coin();
+        push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+      }
       // FTUE step3 激活时:驯服完成后覆盖跳转到 /base(而不是图鉴详情),并推进到 step4(合成台)。
       const inFtueTame = ftue.status === "active" && ftue.step === 3;
       setTimeout(() => {

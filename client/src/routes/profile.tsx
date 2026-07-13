@@ -8,6 +8,7 @@ import type { ProgressResponse, StatsResponse } from "../types/api";
 import { TodayStats } from "../components/stats/TodayStats";
 import { WeekActivity } from "../components/stats/WeekActivity";
 import { RecentActivity } from "../components/stats/RecentActivity";
+import { useSfxMuted } from "../hooks/useSfxMuted";
 
 const AVATARS = ["👤", "👦", "👧", "🧒", "🧑", "🎓"];
 
@@ -20,6 +21,7 @@ export function ProfilePage() {
   const t = useT();
   const { user, setUser } = useAuth();
   const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
+  const [sfxMuted, setSfxMuted] = useSfxMuted();
 
   // Edit state
   const [editingNickname, setEditingNickname] = useState(false);
@@ -344,6 +346,23 @@ export function ProfilePage() {
           <RecentActivity records={loadState.stats.recentRecords} />
         </>
       )}
+
+      {/* ── Sound Settings ───────────────────────────────── */}
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 flex items-center justify-between">
+        <div>
+          <h3 className="text-sm font-bold text-gray-700">{t("sfx.settingLabel")}</h3>
+          <p className="text-xs text-gray-400 mt-0.5">{t("sfx.settingHint")}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setSfxMuted(!sfxMuted)}
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer
+            ${sfxMuted ? "bg-gray-100 text-gray-400" : "bg-primary-50 text-primary-600"}`}
+        >
+          <span className="text-lg">{sfxMuted ? "🔇" : "🔊"}</span>
+          {t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
+        </button>
+      </div>
 
       {/* ── Clear Data ─────────────────────────────────── */}
       <div className="bg-white rounded-2xl border border-red-200 p-5">

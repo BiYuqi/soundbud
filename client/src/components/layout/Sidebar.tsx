@@ -2,12 +2,14 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useT, useLang } from "../../i18n/I18nContext";
 import { useAuth } from "../../context/AuthContext";
+import { useSfxMuted } from "../../hooks/useSfxMuted";
 
 export function Sidebar() {
   const t = useT();
   const { lang, setLang } = useLang();
   const { logout } = useAuth();
   const navigate = useNavigate();
+  const [sfxMuted, setSfxMuted] = useSfxMuted();
   const [showLogout, setShowLogout] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
@@ -90,6 +92,21 @@ export function Sidebar() {
           {!collapsed && (
             <span className="text-xs font-semibold leading-tight min-w-[2.5rem] text-center">
               {t("lang.switch")}
+            </span>
+          )}
+        </button>
+
+        {/* SFX mute toggle */}
+        <button
+          type="button"
+          onClick={() => setSfxMuted(!sfxMuted)}
+          className={`flex flex-col items-center gap-0.5 py-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-all duration-300 ${collapsed ? "w-[56px]" : "w-[88px]"}`}
+          title={t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
+        >
+          <span className="text-xl">{sfxMuted ? "🔇" : "🔊"}</span>
+          {!collapsed && (
+            <span className="text-xs font-semibold leading-tight">
+              {t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
             </span>
           )}
         </button>

@@ -7,7 +7,7 @@ import { SpellQuestion } from "../components/practice/SpellQuestion";
 import { MinimalQuestion } from "../components/practice/MinimalQuestion";
 import { ResultsScreen } from "../components/practice/ResultsScreen";
 import { ConfettiBurst } from "../components/practice/ConfettiBurst";
-import { playCelebrationSound } from "../audio/celebration-sound";
+import { sfx } from "../audio/sfx";
 import type { PracticeType, PracticeQuestion } from "../types/api";
 
 const QUESTION_COUNT = 10;
@@ -101,7 +101,7 @@ export function PracticePage() {
     if (isFeedback && lastAnswerCorrect && currentIndex > prevCorrectRef.current) {
       prevCorrectRef.current = currentIndex;
       setConfettiTrigger((c) => c + 1);
-      playCelebrationSound();
+      sfx.celebration();
     }
   }, [isFeedback, lastAnswerCorrect, currentIndex]);
 

@@ -8,6 +8,7 @@ import { useEncounter, type EncounterCandidate } from "../hooks/useEncounter";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { useFtue } from "../context/FtueContext";
 import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
+import { sfx } from "../audio/sfx";
 import { MonsterSprite } from "../components/game/MonsterSprite";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { ALL_ISLANDS } from "../game/island-layouts";
@@ -116,12 +117,18 @@ export function EncounterPage() {
       if (!res) return;
 
       if (res.correct) {
-        if (res.soundBlocksEarned > 0) push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+        sfx.correct();
+        if (res.firstCatch) sfx.catchSuccess();
+        if (res.soundBlocksEarned > 0) {
+          sfx.coin();
+          push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
+        }
         if (res.firstCatch && ftue.status === "active" && ftue.step === 2) ftue.advance();
         setTimeout(() => {
           navigate(res.firstCatch ? `/learn/tame/${target.id}` : "/learn");
         }, 1200);
       } else {
+        sfx.wrong();
         setWrongId(candidatePhonemeId);
         setShakeSeq((s) => s + 1);
         setTimeout(() => {

@@ -52,6 +52,12 @@ const zh = {
   "lang.switch": "EN",
   "lang.label": "语言",
 
+  // 音效开关（S10）
+  "sfx.mute": "静音",
+  "sfx.unmute": "有声",
+  "sfx.settingLabel": "音效",
+  "sfx.settingHint": "关闭后所有互动音效不再播放",
+
   // 群岛长卷轴地图（S1）
   "map.mastery": "掌握度",
   "map.isleSuffix": "岛",

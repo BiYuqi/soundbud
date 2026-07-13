@@ -54,6 +54,12 @@ const en: Translations = {
   "lang.switch": "中文",
   "lang.label": "Language",
 
+  // Sound effects toggle (S10)
+  "sfx.mute": "Mute",
+  "sfx.unmute": "Sound",
+  "sfx.settingLabel": "Sound Effects",
+  "sfx.settingHint": "Turn off to silence all interaction sound effects",
+
   // Archipelago map (S1)
   "map.mastery": "Mastery",
   "map.isleSuffix": " Isle",
