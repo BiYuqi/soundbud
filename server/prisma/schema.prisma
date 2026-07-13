@@ -32,6 +32,7 @@ model User {
   dailyQuests    DailyQuest[]
   achievements   Achievement[]
   builds         UserBuild[]
+  orders         UserOrder[]
 }
 
 // =====================
@@ -185,6 +186,22 @@ model UserBuild {
   user         User     @relation(fields: [userId], references: [id])
 
   @@unique([userId, gridX, gridY])
+}
+
+// =====================
+// UserOrder — 小客人每日订单(S13.3;每人每天一单,过期作废不堆积)
+// =====================
+model UserOrder {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  wordId    Int
+  day       String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, day])
 }
 
 // =====================

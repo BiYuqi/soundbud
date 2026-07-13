@@ -6,6 +6,7 @@ import type {
   MoveBuildRequest,
   MoveBuildResponse,
   RecallBuildResponse,
+  DeliverOrderResponse,
 } from "../types/api";
 
 export function getBase(): Promise<BaseResponse> {
@@ -22,4 +23,8 @@ export function moveBuild(buildId: number, data: MoveBuildRequest): Promise<Move
 
 export function recallBuild(buildId: number): Promise<RecallBuildResponse> {
   return api.delete(`/base/builds/${buildId}`);
+}
+
+export function deliverOrder(): Promise<DeliverOrderResponse> {
+  return api.post("/base/order/deliver");
 }

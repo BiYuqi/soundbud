@@ -15,8 +15,13 @@ function clearAuthAndRedirect() {
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
+  // Content-Type: application/json 只在真的有 body 时才带上——Fastify 的默认 JSON
+  // body parser 遇到"声明了 json 但 body 为空"(比如 DELETE 收回/无 body 的 POST)会
+  // 直接 500(FST_ERR_CTP_EMPTY_JSON_BODY 之外的一个 500 分支),这是 api.delete()
+  // 从 S5 起就带的老 bug——curl 测试从不带这个 header 所以一直没暴露,S13 测试
+  // 「收回」时经真实浏览器 fetch 才实锤(DELETE /base/builds/:id 500)。
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    ...(options.body ? { "Content-Type": "application/json" } : {}),
     ...(options.headers as Record<string, string> || {}),
   };
   if (token) {

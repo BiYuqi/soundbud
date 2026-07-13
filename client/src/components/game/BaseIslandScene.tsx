@@ -1,23 +1,36 @@
 // 家园岛场景(S5)—— 地形(手写掩码 autotile,照 IslandScene.tsx 手法)+ 城堡地标 +
 // 摆放网格(20 格,空地/已放置实体两态)+ 空岛引导牌。
+// S13.1:繁荣度装饰按 builds 数量分档累加显现,城堡地标随档位换帧,升档飘字+音效。
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { computeLandCells, coastCells, maskSize, TILE } from "../../game/island-terrain";
 import {
   BASE_ISLAND_MASK,
   BASE_TILEMAP_URL,
-  BASE_BUILDING,
   BASE_STATIC_DECOS,
   GRID_CELL,
   computeGridSlots,
+  prosperityTier,
+  BASE_BUILDING_TIERS,
+  TIER1_DECOS,
+  TIER2_DECOS,
+  TIER3_DECOS,
+  BASE_ORDER_GUEST_ANCHOR,
+  type TierDeco,
 } from "../../game/base-island";
 import { WordEntitySprite, wordSpriteDisplaySize } from "./WordEntitySprite";
-import { PopIn } from "../../pixel/motion";
+import { OrderGuest } from "./OrderGuest";
+import { PopIn, useFloatingText } from "../../pixel/motion";
 import { useT } from "../../i18n/I18nContext";
-import type { BaseBuildItem } from "../../types/api";
+import { sfx } from "../../audio/sfx";
+import type { BaseBuildItem, BaseOrderItem } from "../../types/api";
 
 import waterFoamUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Foam.png";
 import shadowUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Shadow.png";
 import carvedUrl from "../../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
+
+const BASE_BUILDING_ANCHOR = { x: 190, y: 300 };
+const TIER_DECOS: TierDeco[][] = [[], TIER1_DECOS, TIER2_DECOS, TIER3_DECOS];
 
 export interface BaseIslandSceneProps {
   builds: BaseBuildItem[];
@@ -25,6 +38,8 @@ export interface BaseIslandSceneProps {
   justForgedBuildId: number | null;
   onEmptySlotClick: (gridX: number, gridY: number) => void;
   onEntityClick: (build: BaseBuildItem) => void;
+  order: BaseOrderItem | null;
+  onGuestClick: () => void;
 }
 
 export function BaseIslandScene({
@@ -33,6 +48,8 @@ export function BaseIslandScene({
   justForgedBuildId,
   onEmptySlotClick,
   onEntityClick,
+  order,
+  onGuestClick,
 }: BaseIslandSceneProps) {
   const t = useT();
   const size = maskSize(BASE_ISLAND_MASK);
@@ -45,6 +62,26 @@ export function BaseIslandScene({
   const gridMaxX = Math.max(...slots.map((s) => s.left + GRID_CELL));
   const gridMinY = Math.min(...slots.map((s) => s.top));
   const gridCenterX = (gridMinX + gridMaxX) / 2;
+
+  const tier = prosperityTier(builds.length);
+  const building = BASE_BUILDING_TIERS[tier];
+  const decos = [...BASE_STATIC_DECOS, ...TIER_DECOS.slice(0, tier + 1).flat()];
+
+  const { push: pushFloatingText, Layer: FloatingTextLayer } = useFloatingText();
+  const prevTierRef = useRef(tier);
+  const firstTierRunRef = useRef(true);
+  useEffect(() => {
+    if (firstTierRunRef.current) {
+      firstTierRunRef.current = false;
+      prevTierRef.current = tier;
+      return;
+    }
+    if (tier > prevTierRef.current) {
+      sfx.celebration();
+      pushFloatingText(t("base.tierUpFlash"), { color: "#f2c14e" });
+    }
+    prevTierRef.current = tier;
+  }, [tier, t, pushFloatingText]);
 
   return (
     <div className="relative shrink-0" style={{ width: size.w, height: size.h }}>
@@ -84,10 +121,15 @@ export function BaseIslandScene({
         width={128}
         height={128}
         className="pixelated absolute"
-        style={{ left: BASE_BUILDING.x - 64, top: BASE_BUILDING.y - 76, opacity: 0.35, zIndex: BASE_BUILDING.y - 2 }}
+        style={{
+          left: BASE_BUILDING_ANCHOR.x - 64,
+          top: BASE_BUILDING_ANCHOR.y - 76,
+          opacity: 0.35,
+          zIndex: BASE_BUILDING_ANCHOR.y - 2,
+        }}
       />
-      {BASE_STATIC_DECOS.map((d, i) => {
-        const crop = "frameW" in d ? d : null;
+      {decos.map((d, i) => {
+        const crop = "frameW" in d && d.frameW ? d : null;
         return crop ? (
           <div
             key={`deco-${i}`}
@@ -100,6 +142,7 @@ export function BaseIslandScene({
               zIndex: Math.round(d.y),
               backgroundImage: `url("${d.url}")`,
               backgroundPosition: "0 0",
+              animation: d.animatedFrames ? `deco-fire-slide 1.1s steps(${d.animatedFrames}) infinite` : undefined,
             }}
           />
         ) : (
@@ -114,18 +157,24 @@ export function BaseIslandScene({
           />
         );
       })}
+      {/* 篝火(唯一动画装饰)固定 7 帧×128px=896px 位移,和 IslandScene 的 ts-slide-* 同名规则一致但作用域独立。 */}
+      <style>{`@keyframes deco-fire-slide { to { background-position: -896px 0; } }`}</style>
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         className="absolute"
         style={{
-          left: BASE_BUILDING.x - BASE_BUILDING.w / 2,
-          top: BASE_BUILDING.y - BASE_BUILDING.h,
-          zIndex: BASE_BUILDING.y,
+          left: BASE_BUILDING_ANCHOR.x - building.w / 2,
+          top: BASE_BUILDING_ANCHOR.y - building.h,
+          zIndex: BASE_BUILDING_ANCHOR.y,
         }}
       >
-        <img src={BASE_BUILDING.url} alt="" width={BASE_BUILDING.w} height={BASE_BUILDING.h} className="pixelated" />
+        <img src={building.url} alt="" width={building.w} height={building.h} className="pixelated" />
       </motion.div>
+
+      <div className="absolute pointer-events-none" style={{ left: BASE_BUILDING_ANCHOR.x - 100, top: 4, width: 200, height: 60, zIndex: 2001 }}>
+        <FloatingTextLayer />
+      </div>
 
       {slots.map((slot) => {
         const build = buildByPos.get(`${slot.gridX},${slot.gridY}`);
@@ -152,18 +201,13 @@ export function BaseIslandScene({
         const { w, h } = wordSpriteDisplaySize(build.word);
         const isMoving = build.id === moveModeBuildId;
         const isNew = build.id === justForgedBuildId;
-        const button = (
-          <button
-            type="button"
-            onClick={() => onEntityClick(build)}
-            className={`relative block w-full h-full cursor-pointer border-0 bg-transparent p-0 transition-transform hover:scale-105 ${
-              isMoving ? "opacity-50" : ""
-            }`}
-            aria-label={build.word}
-          >
-            <WordEntitySprite word={build.word} />
-            {isMoving && <span className="absolute inset-0 rounded-full ring-2 ring-amber-400" style={{ zIndex: 1 }} />}
-          </button>
+        const entity = (
+          <div className={`relative w-full h-full transition-transform hover:scale-105 ${isMoving ? "opacity-50" : ""}`}>
+            <WordEntitySprite word={build.word} entityId={build.id} onClick={() => onEntityClick(build)} />
+            {isMoving && (
+              <span className="absolute inset-0 rounded-full ring-2 ring-amber-400" style={{ zIndex: 1 }} />
+            )}
+          </div>
         );
 
         return (
@@ -172,10 +216,18 @@ export function BaseIslandScene({
             className="absolute"
             style={{ left: slot.anchorX - w / 2, top: slot.anchorY - h, width: w, height: h, zIndex: Math.round(slot.anchorY) }}
           >
-            {isNew ? <PopIn className="w-full h-full">{button}</PopIn> : button}
+            {isNew ? <PopIn className="w-full h-full">{entity}</PopIn> : entity}
           </div>
         );
       })}
+
+      <AnimatePresence>
+        {order && order.status === "pending" && (
+          <motion.div key="order-guest" exit={{ opacity: 0, scale: 0.6, y: 10 }} transition={{ duration: 0.5 }}>
+            <OrderGuest order={order} anchor={BASE_ORDER_GUEST_ANCHOR} onClick={onGuestClick} />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {builds.length === 0 && (

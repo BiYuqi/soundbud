@@ -26,6 +26,11 @@ export const MASTERY_PER_TIER: Record<1 | 2 | 3, number> = { 1: 5, 2: 10, 3: 15 
 /** 达到「已完成」学习状态（LearningProgress.status）的掌握度门槛。 */
 export const MASTERY_COMPLETED_THRESHOLD = 80;
 
+/** S13.3 小客人订单交付奖励:该词每个不同音标各发放的音块数。每天最多 1 单天然防刷。 */
+export const ORDER_REWARDS = {
+  PER_PHONEME_BLOCKS: 2,
+} as const;
+
 // =====================================================================
 // S6 已核对，数值维持不变。理由：
 // 1) CATCH_REWARDS 三项数字与 game-design.md §6 原文（首捕×3/再遇×1~2/驯服×2）逐字一致。

@@ -4,15 +4,24 @@
 // =====================================================================
 import type { FastifyInstance } from "fastify";
 import { authHook } from "../middleware/auth.js";
-import { forgeGame } from "../services/game/index.js";
+import { forgeGame, orderGame } from "../services/game/index.js";
 
 export default async function baseRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("preHandler", authHook);
 
-  // GET /api/base — 家园岛页数据（音块背包 + 配方册 + 已摆放实体）
+  // GET /api/base — 家园岛页数据（音块背包 + 配方册 + 已摆放实体 + 当日小客人订单）
   fastify.get("/", async (request, reply) => {
-    const data = await forgeGame.getBaseData(request.userId);
-    return reply.send(data);
+    const [data, order] = await Promise.all([
+      forgeGame.getBaseData(request.userId),
+      orderGame.getOrCreateTodayOrder(request.userId),
+    ]);
+    return reply.send({ ...data, order });
+  });
+
+  // POST /api/base/order/deliver — 交付当日小客人订单（发货的是复制品，实体不离岛）
+  fastify.post("/order/deliver", async (request, reply) => {
+    const result = await orderGame.deliverOrder(request.userId);
+    return reply.send(result);
   });
 
   // POST /api/base/forge — 合成一次尝试（前端已即时判一次，这里是后端复核 + 扣款）

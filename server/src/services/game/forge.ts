@@ -276,7 +276,11 @@ export async function recallBuild(userId: number, buildId: number): Promise<Reca
       for (const link of word.phonemeLinks) counts.set(link.phonemeId, (counts.get(link.phonemeId) ?? 0) + 1);
 
       for (const [pid, count] of counts) {
-        const refund = Math.floor(count / 2);
+        // 现有 8 个 MVP 配方无同词内重复音标(count 恒为 1),Math.floor(count/2) 恒为 0——
+        // "退一半"这个设计意图在 count=1 时无法用整数表达,原写法等于永远退 0(真实 bug,
+        // 用户实测反馈"收回音块没回来"实锤)。改成至少保底退 1,若未来配方出现同音标
+        // 重复(count>=2)则仍按"一半"发放,不破坏那种场景下的原意图。
+        const refund = Math.max(1, Math.floor(count / 2));
         if (refund > 0) {
           await tx.userPhoneme.update({
             where: { userId_phonemeId: { userId, phonemeId: pid } },

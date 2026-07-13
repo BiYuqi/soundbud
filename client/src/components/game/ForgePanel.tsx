@@ -16,13 +16,17 @@ export interface ForgePanelProps {
   gridY: number;
   onClose: () => void;
   onForgeSuccess: (build: BaseBuildItem, soundBlocks: BaseSoundBlock[]) => void;
+  /** S13.3:小客人订单卡「去合成」直通——预选该配方,跳过配方册直接进拼合视图。 */
+  initialWordId?: number;
 }
 
 type AttemptError = { wrongIndex: number } | { insufficient: true } | { generic: true } | null;
 
-export function ForgePanel({ recipes, soundBlocks, gridX, gridY, onClose, onForgeSuccess }: ForgePanelProps) {
+export function ForgePanel({ recipes, soundBlocks, gridX, gridY, onClose, onForgeSuccess, initialWordId }: ForgePanelProps) {
   const t = useT();
-  const [selected, setSelected] = useState<BaseRecipe | null>(null);
+  const [selected, setSelected] = useState<BaseRecipe | null>(
+    () => recipes.find((r) => r.wordId === initialWordId) ?? null,
+  );
   const [filled, setFilled] = useState<number[]>([]);
   const [error, setError] = useState<AttemptError>(null);
   const [errorTick, setErrorTick] = useState(0);

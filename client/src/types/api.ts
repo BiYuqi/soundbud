@@ -461,11 +461,27 @@ export interface BaseBuildItem {
   gridY: number;
 }
 
+export interface BaseOrderItem {
+  id: number;
+  wordId: number;
+  word: string;
+  meaning: string;
+  status: "pending" | "delivered";
+  rewardBlocks: number;
+}
+
 export interface BaseResponse {
   soundBlocks: BaseSoundBlock[];
   recipes: BaseRecipe[];
   builds: BaseBuildItem[];
+  order: BaseOrderItem | null;
 }
+
+export type DeliverOrderFailReason = "no_order" | "already_delivered" | "not_built";
+
+export type DeliverOrderResponse =
+  | { ok: true; rewardBlocks: number; soundBlocks: BaseSoundBlock[] }
+  | { ok: false; reason: DeliverOrderFailReason };
 
 export interface ForgeRequest {
   wordId: number;
