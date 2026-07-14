@@ -1,13 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useT } from "../i18n/I18nContext";
 import { useAuth } from "../context/AuthContext";
-import { getProgress } from "../api/progress";
-import { getStats } from "../api/stats";
-import { updateProfile, clearLearningData } from "../api/profile";
-import type { ProgressResponse, StatsResponse } from "../types/api";
-import { TodayStats } from "../components/stats/TodayStats";
-import { WeekActivity } from "../components/stats/WeekActivity";
-import { RecentActivity } from "../components/stats/RecentActivity";
+import { getProfileSummary, updateProfile, clearLearningData } from "../api/profile";
+import type { ProfileSummaryResponse } from "../types/api";
 import { useSfxMuted } from "../hooks/useSfxMuted";
 import { useCountdownSpeed } from "../hooks/useCountdownSpeed";
 
@@ -16,7 +11,7 @@ const AVATARS = ["👤", "👦", "👧", "🧒", "🧑", "🎓"];
 type LoadState =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "success"; progress: ProgressResponse; stats: StatsResponse };
+  | { status: "success"; summary: ProfileSummaryResponse };
 
 export function ProfilePage() {
   const t = useT();
@@ -41,8 +36,8 @@ export function ProfilePage() {
   const fetchData = useCallback(async () => {
     setLoadState({ status: "loading" });
     try {
-      const [progress, stats] = await Promise.all([getProgress(), getStats()]);
-      setLoadState({ status: "success", progress, stats });
+      const summary = await getProfileSummary();
+      setLoadState({ status: "success", summary });
     } catch (err) {
       const message = err instanceof Error ? err.message : t("error.loadFailed");
       setLoadState({ status: "error", message });
@@ -105,16 +100,16 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <h1 className="text-3xl font-bold text-primary-600">{t("nav.profile")}</h1>
 
       {/* ── User Info ────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-6 text-center">
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 text-center">
         {/* Avatar */}
         <button
           type="button"
           onClick={() => setShowAvatarPicker(!showAvatarPicker)}
-          className="text-6xl hover:scale-110 transition-transform cursor-pointer"
+          className="text-5xl hover:scale-110 transition-transform cursor-pointer"
           aria-label={t("profile.chooseAvatar")}
         >
           {user?.avatar ?? "👤"}
@@ -137,9 +132,7 @@ export function ProfilePage() {
         )}
 
         {/* Username (read-only) */}
-        <div className="mt-3">
-          <p className="text-xs text-gray-400 mb-1">@{user?.username}</p>
-        </div>
+        <p className="text-xs text-gray-400 mt-2 mb-0.5">@{user?.username}</p>
 
         {/* Nickname */}
         {editingNickname ? (
@@ -206,20 +199,14 @@ export function ProfilePage() {
             {saveMessage.text}
           </p>
         )}
-
-        <p className="text-sm text-gray-400 mt-1">{t("profile.myProfile")}</p>
       </div>
 
-      {/* ── Progress & Stats ──────────────────────────── */}
+      {/* ── Summary stats (v2 声音群岛真实数据, S16) ────── */}
       {loadState.status === "loading" && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 animate-pulse space-y-4">
-          <div className="h-4 w-32 bg-gray-200 rounded-lg" />
-          <div className="h-3 bg-gray-100 rounded-full" />
-          <div className="grid grid-cols-3 gap-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-16 bg-gray-100 rounded-xl" />
-            ))}
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="h-20 bg-white rounded-2xl border border-gray-200 animate-pulse" />
+          ))}
         </div>
       )}
 
@@ -237,166 +224,84 @@ export function ProfilePage() {
       )}
 
       {loadState.status === "success" && (
-        <>
-          {/* Today's Stats(原 dashboard 页内容,S5 并入 profile) */}
-          <TodayStats today={loadState.stats.today} />
-
-          {/* Progress bar(原 dashboard 页"概览进度条",含元音/辅音细分,取代 profile 原先的单条总进度） */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-5">
-            <h3 className="text-sm font-bold text-gray-700 mb-4">
-              {t("profile.overallProgress")}
-            </h3>
-
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm font-medium text-gray-600">
-                  {t("profile.overallProgress")}
-                </span>
-                <span className="text-xs font-bold text-gray-500">
-                  {loadState.stats.progress.overall.completed}/{loadState.stats.progress.overall.total} ({loadState.stats.progress.overall.percent}%)
-                </span>
-              </div>
-              <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-primary-400 rounded-full transition-all duration-500"
-                  style={{ width: `${loadState.stats.progress.overall.percent}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm font-medium text-gray-600">{t("cat.vowel")}</span>
-                <span className="text-xs font-bold text-gray-500">
-                  {loadState.stats.progress.vowel.completed}/{loadState.stats.progress.vowel.total} ({loadState.stats.progress.vowel.percent}%)
-                </span>
-              </div>
-              <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-fun-pink rounded-full transition-all duration-500"
-                  style={{ width: `${loadState.stats.progress.vowel.percent}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm font-medium text-gray-600">{t("cat.consonant")}</span>
-                <span className="text-xs font-bold text-gray-500">
-                  {loadState.stats.progress.consonant.completed}/{loadState.stats.progress.consonant.total} ({loadState.stats.progress.consonant.percent}%)
-                </span>
-              </div>
-              <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-fun-sky rounded-full transition-all duration-500"
-                  style={{ width: `${loadState.stats.progress.consonant.percent}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-gray-100">
-              <div className="text-center">
-                <p className="text-2xl font-bold text-green-600">
-                  {loadState.progress.summary.completed}
-                </p>
-                <p className="text-xs text-gray-400">{t("status.completed")}</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-amber-500">
-                  {loadState.progress.summary.learning}
-                </p>
-                <p className="text-xs text-gray-400">{t("status.learning")}</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-gray-300">
-                  {loadState.progress.summary.notStarted}
-                </p>
-                <p className="text-xs text-gray-400">{t("status.not_started")}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Week Activity(原 dashboard 页内容） */}
-          <WeekActivity weekActivity={loadState.stats.weekActivity} />
-
-          {/* Detailed stats */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-5">
-            <h3 className="text-sm font-bold text-gray-700 mb-4">{t("profile.stats")}</h3>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="text-center p-3 bg-amber-50 rounded-xl">
-                <p className="text-2xl font-bold text-amber-600">
-                  {loadState.stats.today.practiceCount}
-                </p>
-                <p className="text-xs text-amber-500">{t("profile.totalPractices")}</p>
-              </div>
-              <div className="text-center p-3 bg-green-50 rounded-xl">
-                <p className="text-2xl font-bold text-green-600">
-                  {loadState.stats.today.streak}
-                </p>
-                <p className="text-xs text-green-500">{t("profile.bestStreak")}</p>
-              </div>
-              <div className="text-center p-3 bg-primary-50 rounded-xl">
-                <p className="text-2xl font-bold text-primary-600">
-                  {loadState.progress.summary.completed}
-                </p>
-                <p className="text-xs text-primary-500">{t("status.completed")}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Recent Activity(原 dashboard 页内容） */}
-          <RecentActivity records={loadState.stats.recentRecords} />
-        </>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <StatCard
+            icon="🔷"
+            value={loadState.summary.soundBlocks}
+            label={t("profile.soundBlocks")}
+          />
+          <StatCard
+            icon="📖"
+            value={`${loadState.summary.codex.collected}/${loadState.summary.codex.total}`}
+            label={t("profile.codexProgress")}
+          />
+          <StatCard
+            icon="🏰"
+            value={loadState.summary.base.builds}
+            label={t("profile.baseBuilds")}
+          />
+          <StatCard
+            icon="⚔️"
+            value={loadState.summary.battle.victories}
+            label={t("profile.battleVictories")}
+          />
+          <StatCard
+            icon="🏆"
+            value={`${loadState.summary.achievements.unlocked}/${loadState.summary.achievements.total}`}
+            label={t("profile.achievementsUnlocked")}
+          />
+        </div>
       )}
 
-      {/* ── Sound Settings ───────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-bold text-gray-700">{t("sfx.settingLabel")}</h3>
-          <p className="text-xs text-gray-400 mt-0.5">{t("sfx.settingHint")}</p>
+      {/* ── Settings (压缩样式，S16) ───────────────────── */}
+      <div className="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
+        <div className="p-3.5 flex items-center justify-between">
+          <div>
+            <h3 className="text-sm font-bold text-gray-700">{t("sfx.settingLabel")}</h3>
+            <p className="text-xs text-gray-400">{t("sfx.settingHint")}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSfxMuted(!sfxMuted)}
+            className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer shrink-0
+              ${sfxMuted ? "bg-gray-100 text-gray-400" : "bg-primary-50 text-primary-600"}`}
+          >
+            <span className="text-base">{sfxMuted ? "🔇" : "🔊"}</span>
+            {t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setSfxMuted(!sfxMuted)}
-          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer
-            ${sfxMuted ? "bg-gray-100 text-gray-400" : "bg-primary-50 text-primary-600"}`}
-        >
-          <span className="text-lg">{sfxMuted ? "🔇" : "🔊"}</span>
-          {t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
-        </button>
-      </div>
 
-      {/* ── Countdown Speed Settings (S11) ────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-bold text-gray-700">{t("countdownSpeed.settingLabel")}</h3>
-          <p className="text-xs text-gray-400 mt-0.5">{t("countdownSpeed.settingHint")}</p>
-        </div>
-        <div className="flex gap-1.5">
-          {(["fast", "normal", "slow"] as const).map((speed) => (
-            <button
-              key={speed}
-              type="button"
-              onClick={() => setCountdownSpeed(speed)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap
-                ${countdownSpeed === speed ? "bg-primary-50 text-primary-600" : "bg-gray-100 text-gray-400"}`}
-            >
-              {t(`countdownSpeed.${speed}`)}
-            </button>
-          ))}
+        <div className="p-3.5 flex items-center justify-between">
+          <div>
+            <h3 className="text-sm font-bold text-gray-700">{t("countdownSpeed.settingLabel")}</h3>
+            <p className="text-xs text-gray-400">{t("countdownSpeed.settingHint")}</p>
+          </div>
+          <div className="flex gap-1 shrink-0">
+            {(["fast", "normal", "slow"] as const).map((speed) => (
+              <button
+                key={speed}
+                type="button"
+                onClick={() => setCountdownSpeed(speed)}
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap
+                  ${countdownSpeed === speed ? "bg-primary-50 text-primary-600" : "bg-gray-100 text-gray-400"}`}
+              >
+                {t(`countdownSpeed.${speed}`)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* ── Clear Data ─────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-red-200 p-5">
-        <h3 className="text-sm font-bold text-red-500 mb-2">{t("profile.clearData")}</h3>
-        <p className="text-xs text-gray-400 mb-3">{t("profile.clearDataWarning")}</p>
+      <div className="bg-white rounded-2xl border border-red-200 p-3.5">
+        <h3 className="text-sm font-bold text-red-500 mb-1.5">{t("profile.clearData")}</h3>
+        <p className="text-xs text-gray-400 mb-2.5">{t("profile.clearDataWarning")}</p>
 
         {!showClearConfirm ? (
           <button
             type="button"
             onClick={() => setShowClearConfirm(true)}
-            className="px-4 py-2 rounded-xl bg-red-50 text-red-500 text-sm font-bold
+            className="px-4 py-1.5 rounded-xl bg-red-50 text-red-500 text-sm font-bold
                        hover:bg-red-100 transition-colors cursor-pointer"
           >
             {t("profile.clearData")}
@@ -410,7 +315,7 @@ export function ProfilePage() {
               type="button"
               onClick={handleClearData}
               disabled={clearing}
-              className="px-4 py-2 rounded-xl bg-red-500 text-white text-sm font-bold
+              className="px-4 py-1.5 rounded-xl bg-red-500 text-white text-sm font-bold
                          hover:bg-red-600 disabled:opacity-50 cursor-pointer"
             >
               {clearing ? "…" : t("logout.confirm")}
@@ -419,7 +324,7 @@ export function ProfilePage() {
               type="button"
               onClick={() => setShowClearConfirm(false)}
               disabled={clearing}
-              className="px-4 py-2 rounded-xl border border-gray-200 text-gray-500 text-sm font-bold
+              className="px-4 py-1.5 rounded-xl border border-gray-200 text-gray-500 text-sm font-bold
                          hover:bg-gray-50 disabled:opacity-50 cursor-pointer"
             >
               {t("logout.cancel")}
@@ -427,6 +332,16 @@ export function ProfilePage() {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function StatCard({ icon, value, label }: { icon: string; value: string | number; label: string }) {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-3 text-center">
+      <p className="text-xl leading-none mb-1">{icon}</p>
+      <p className="text-lg font-bold text-gray-800 leading-tight">{value}</p>
+      <p className="text-[11px] text-gray-400 leading-tight">{label}</p>
     </div>
   );
 }

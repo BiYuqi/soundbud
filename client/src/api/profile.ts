@@ -1,11 +1,15 @@
 import { api } from "./client";
-import type { UserResponse } from "../types/api";
+import type { ProfileSummaryResponse, UserResponse } from "../types/api";
 
 export function updateProfile(data: {
   nickname?: string;
   avatar?: string;
 }): Promise<{ user: UserResponse }> {
   return api.put("/profile", data);
+}
+
+export function getProfileSummary(): Promise<ProfileSummaryResponse> {
+  return api.get("/profile/summary");
 }
 
 export function clearLearningData(): Promise<{ ok: boolean }> {

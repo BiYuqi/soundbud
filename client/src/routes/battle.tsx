@@ -279,14 +279,20 @@ export default function BattlePage() {
     [currentQuestion, monsterSprites],
   );
 
+  // capped=true 的音标不能被静默丢弃——不然孩子会看到"打对了但战利品里凭空少一行",
+  // 不知道是今日该音标的再遇额度已经用完(见 catch.ts settleCatch 的 rewardCapped)。
   const rewardSummary = useMemo(() => {
-    const map = new Map<number, { phonemeId: number; symbol: string; blocks: number }>();
+    const map = new Map<number, { phonemeId: number; symbol: string; blocks: number; capped: boolean }>();
     for (const r of sessionRewards) {
-      if (r.blocksEarned <= 0) continue;
+      if (r.blocksEarned <= 0 && !(r.correct && r.rewardCapped)) continue;
       const symbol = today?.phonemePool.find((p) => p.phonemeId === r.phonemeId)?.symbol ?? "?";
       const existing = map.get(r.phonemeId);
-      if (existing) existing.blocks += r.blocksEarned;
-      else map.set(r.phonemeId, { phonemeId: r.phonemeId, symbol, blocks: r.blocksEarned });
+      if (existing) {
+        existing.blocks += r.blocksEarned;
+        if (r.rewardCapped) existing.capped = true;
+      } else {
+        map.set(r.phonemeId, { phonemeId: r.phonemeId, symbol, blocks: r.blocksEarned, capped: r.correct && r.rewardCapped });
+      }
     }
     return [...map.values()];
   }, [sessionRewards, today]);
@@ -767,9 +773,13 @@ export default function BattlePage() {
                     {rewardSummary.map((r) => (
                       <li key={r.phonemeId} className="flex items-center justify-between text-sm">
                         <span className="font-mono font-bold text-land-700">{r.symbol}</span>
-                        <span className="flex items-center gap-1 font-semibold text-amber-600">
-                          <img src={coinUrl} alt="" width={16} height={16} className="pixelated" />+{r.blocks}
-                        </span>
+                        {r.blocks > 0 ? (
+                          <span className="flex items-center gap-1 font-semibold text-amber-600">
+                            <img src={coinUrl} alt="" width={16} height={16} className="pixelated" />+{r.blocks}
+                          </span>
+                        ) : (
+                          <span className="text-xs font-semibold text-gray-400">{t("encounter.rewardCapped")}</span>
+                        )}
                       </li>
                     ))}
                   </ul>

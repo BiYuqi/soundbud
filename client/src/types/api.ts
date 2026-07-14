@@ -145,6 +145,15 @@ export interface ProgressResponse {
   summary: ProgressSummary;
 }
 
+// Profile summary — v2 一屏聚合数据（S16）
+export interface ProfileSummaryResponse {
+  soundBlocks: number;
+  codex: { collected: number; total: number };
+  base: { builds: number };
+  battle: { victories: number };
+  achievements: { unlocked: number; total: number };
+}
+
 // Practice — /practice 路由已从导航/App.tsx 移除(S7),代码保留待后续改造复用,故类型仍需保留
 export type PracticeType = "listen" | "match" | "spell" | "minimal";
 

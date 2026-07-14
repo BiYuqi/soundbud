@@ -279,8 +279,6 @@ const en: Translations = {
   "stats.sat": "Sat",
 
   // Profile
-  "profile.myProfile": "My Learning Profile",
-  "profile.overallProgress": "Overall Progress",
   "profile.guest": "Learner",
   "profile.editNickname": "Edit Nickname",
   "profile.save": "Save",
@@ -291,9 +289,11 @@ const en: Translations = {
   "profile.clearData": "Clear Learning Data",
   "profile.clearDataWarning": "This will delete all your learning records and progress. This cannot be undone!",
   "profile.clearDataConfirm": "Are you sure you want to clear all data?",
-  "profile.stats": "Learning Stats",
-  "profile.totalPractices": "Total Practices",
-  "profile.bestStreak": "Best Streak",
+  "profile.soundBlocks": "Sound Blocks",
+  "profile.codexProgress": "Codex Collected",
+  "profile.baseBuilds": "Home Island Builds",
+  "profile.battleVictories": "Pirate Bay Wins",
+  "profile.achievementsUnlocked": "Achievements",
 
   // Base / Forge (S5 home island + forge table)
   "base.forgeButton": "Forge",

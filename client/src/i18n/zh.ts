@@ -277,8 +277,6 @@ const zh = {
   "stats.sat": "六",
 
   // Profile
-  "profile.myProfile": "我的学习档案",
-  "profile.overallProgress": "总进度",
   "profile.guest": "小学习者",
   "profile.editNickname": "编辑昵称",
   "profile.save": "保存",
@@ -289,9 +287,11 @@ const zh = {
   "profile.clearData": "清除学习数据",
   "profile.clearDataWarning": "这将删除你所有的学习记录和进度，此操作不可撤销！",
   "profile.clearDataConfirm": "确定要清除所有数据吗？",
-  "profile.stats": "学习统计",
-  "profile.totalPractices": "练习次数",
-  "profile.bestStreak": "最长连续天数",
+  "profile.soundBlocks": "音块",
+  "profile.codexProgress": "图鉴收集",
+  "profile.baseBuilds": "家园岛建造",
+  "profile.battleVictories": "海盗湾胜场",
+  "profile.achievementsUnlocked": "已解锁成就",
 
   // Base / Forge (S5 家园岛 + 合成台)
   "base.forgeButton": "合成台",
