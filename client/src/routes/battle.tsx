@@ -259,6 +259,12 @@ export default function BattlePage() {
   const { push, Layer } = useFloatingText();
 
   const legion = today?.legion ?? [];
+  // 服务端算好了但之前一直没接的字段——Boss 是"每日"的,今天已经把血打空后,damageDealt 会
+  // 卡在 bossMaxHp 直到明天日期变了才刷新回满血,今天再进来 bossHp 永远是 0(实测复现:用户
+  // 反馈"血条消失了",查库定位到这只 320 血的 Boss 当天 damageDealt 已经等于 320)。按用户
+  // 拍板:今天已获胜后仍可继续玩(练习拿音块/掌握度奖励不受影响,settleCatch 那条线本就不看
+  // Boss 血量),只是不能再用一条空血条冒充"还在打"——下方用徽章替换掉数字血条。
+  const alreadyWonToday = today?.wonToday ?? false;
   const currentQuestion = queue[roundIndex] ?? null;
 
   const candidates = useMemo(
@@ -285,11 +291,21 @@ export default function BattlePage() {
     return [...map.values()];
   }, [sessionRewards, today]);
 
+  // React StrictMode 在 dev 下会把挂载 effect 双调一次(见下方 useEffect),两次 loadBattle()
+  // 并发跑,谁的网络请求后到就用谁的结果覆盖 state——如果先发的那次反而后 resolve,会在用户已经
+  // 开始答题后突然用一份新随机出的 queue 静默覆盖 queue/roundIndex/hearts/combo,连带把当前正在播的
+  // 那首音频换成另一首,听感上就是"平白无故声音断了"且控制台无报错(实测用 Playwright 抓包复现:
+  // 挂载 3s 内 /api/battle/today 打了两次)。用 loadTokenRef 只认最后一次调用的结果,和
+  // useAudioPlayer.ts 里 playTokenRef 是同一手法。
+  const loadTokenRef = useRef(0);
+
   const loadBattle = useCallback(async () => {
+    const token = ++loadTokenRef.current;
     setLoadState({ status: "loading" });
     setStarted(false);
     try {
       const [todayRes, phonemesRes] = await Promise.all([getBattleToday(), getPhonemes()]);
+      if (loadTokenRef.current !== token) return;
       const spriteMap: Record<number, string | null> = {};
       for (const p of phonemesRes.phonemes) spriteMap[p.id] = p.monsterSprite;
       setMonsterSprites(spriteMap);
@@ -303,6 +319,7 @@ export default function BattlePage() {
       }
 
       const builtQueue = await buildQuestionQueue(todayRes.phonemePool);
+      if (loadTokenRef.current !== token) return;
       setQueue(builtQueue);
       setRoundIndex(0);
       setHearts(BATTLE_CONFIG.HEARTS_MAX);
@@ -316,6 +333,7 @@ export default function BattlePage() {
         setLoadState({ status: "error", message: t("error.loadFailed") });
       }
     } catch (err) {
+      if (loadTokenRef.current !== token) return;
       const message = err instanceof Error ? err.message : t("error.loadFailed");
       setLoadState({ status: "error", message });
     }
@@ -355,10 +373,23 @@ export default function BattlePage() {
 
   const audio = useAudioPlayer(currentQuestion?.audioUrl ?? null, handleAudioEnded);
 
+  // 根因(Playwright 长会话+诊断日志实锤定位,不是猜的):这里原来依赖 currentQuestion?.audioUrl
+  // (URL 字符串本身)。素材池只有 15~48 个音频文件,15 回合的一局里两个相邻回合的题目"恰好用
+  // 同一个音标的音频"是常事(尤其 minimal 配对复用同一个音标)——这种情况下 audioUrl 字符串值
+  // 没变,这条 effect 的依赖比较不出差异,根本不会重新执行,新回合既不会重播、也不会挂新的
+  // ended 监听器,handleAudioEnded 从此再也不会为这个回合触发,倒计时永远起不来——用户反馈的
+  // "播完了但卡住、点重听也没用",查到的正是这个:window.__audioDebug 显示的"ended:true"其实是
+  // 上一回合遗留的、从未被替换的 audio 元素,只是它的 src 恰好和这一回合又需要的 URL 一样,看着
+  // 像是"这一回合播完了"。第一版改成依赖 questionId 结果同样会卡(见下),换成 roundIndex——
+  // 出题按 mastery 加权,同一个音标权重高时会在同一局队列里出现在好几个位置,"listen-{phonemeId}"
+  // 这个 questionId 本身在同一局内都可能重复,不够唯一;roundIndex 就是数组下标,每回合保证
+  // 递增,是唯一真正"每回合必变"的值。此时 audioRef.current 早已指向内容对的那个元素(hasAudio
+  // 也早已是 true,不需要重新加载),直接调 play() 从头重播、挂一个全新的 ended 监听器即可,不需要
+  // 也不应该为此专门去重建 audio 元素。
   useEffect(() => {
     if (started && audio.hasAudio) audio.play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, audio.hasAudio, currentQuestion?.audioUrl]);
+  }, [started, audio.hasAudio, roundIndex]);
 
   const finishRound = useCallback(
     async (correct: boolean, pickedId: number | null) => {
@@ -532,8 +563,11 @@ export default function BattlePage() {
         <div className="relative flex items-center justify-center" style={{ width: Math.round(BOSS_CROP_W * (previewH / BOSS_CROP_H)), height: previewH }}>
           <BossSprite attacking={false} hitToken={0} displayH={previewH} />
         </div>
-        <h2 className="text-xl font-bold text-land-700">{t("battle.readyTitle")}</h2>
-        <p className="text-sm text-land-500">{t("battle.readyHint")}</p>
+        <h2 className="text-2xl font-bold text-land-700 md:text-3xl">{t("battle.readyTitle")}</h2>
+        <p className="text-base text-land-500 md:text-lg">{t("battle.readyHint")}</p>
+        {alreadyWonToday && (
+          <p className="-mt-2 text-sm font-bold text-emerald-600 md:text-base">{t("battle.wonTodayHint")}</p>
+        )}
         <button
           type="button"
           onClick={() => setStarted(true)}
@@ -552,13 +586,18 @@ export default function BattlePage() {
   // bug,是策略拦截)——孩子听感上就是"突然卡住、没声音也没倒计时",因为倒计时靠 onEnded 触发,
   // 播放没成功这条链路根本没启动。这里加醒目的脉冲提示,告诉孩子"点这里听",点了就是真实点击,
   // 不受该策略影响,能正常播完触发倒计时。
+  // 用户反馈过"卡住了,点黄色图标也没反应,控制台没报错"——排查发现按钮原来靠
+  // `disabled={!audio.hasAudio}` 挡住:一旦 hasAudio 因为某种原因(网络请求挂起等,
+  // 见 useAudioPlayer.ts 里新加的 8s 超时兜底注释)卡在 false 上出不来,这颗按钮就会永久
+  // disabled,点了自然没反应,而且没有任何提示——不是没做兜底,是这颗兜底按钮自己先失效了。
+  // 改成不再无条件 disabled,hasError 时优先 retry()(重新发起加载)而不是 play(),
+  // 给孩子一个任何情况下都点得动的出口。
   const soundButton = (
     <button
       type="button"
-      onClick={() => audio.play()}
-      disabled={!audio.hasAudio}
-      className={`flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-lg shadow-md transition-transform hover:scale-105 disabled:opacity-50 md:h-14 md:w-14 md:text-2xl ${
-        audio.autoplayBlocked ? "animate-pulse ring-4 ring-amber-300" : ""
+      onClick={() => (audio.hasError ? audio.retry() : audio.play())}
+      className={`flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-lg shadow-md transition-transform hover:scale-105 md:h-14 md:w-14 md:text-2xl ${
+        audio.autoplayBlocked || audio.hasError ? "animate-pulse ring-4 ring-amber-300" : ""
       }`}
       aria-label={t("battle.replay")}
     >
@@ -584,9 +623,12 @@ export default function BattlePage() {
       </style>
 
       <div className="sticky top-1 z-40 flex w-full items-center justify-between px-4 md:top-3">
+        {/* 按用户反馈:返回应回到"准备好了吗?"待战屏,不直接跳出海盗湾——loadBattle 会把
+            started 复位,想真正离开海盗湾走 Layout 的 Sidebar/BottomTabBar 导航即可,和
+            "lost" 阶段的次级按钮走的是同一套复位路径。 */}
         <button
           type="button"
-          onClick={() => navigate("/base")}
+          onClick={loadBattle}
           className="rounded-full bg-white/85 px-4 py-1 text-sm font-semibold text-land-700 shadow-sm backdrop-blur-sm md:py-1.5"
         >
           ← {t("encounter.back")}
@@ -605,20 +647,30 @@ export default function BattlePage() {
       <ShakeBox shakeKey={screenShakeToken} intensity={5} className="flex w-full flex-col">
         <div className="relative flex flex-col items-center gap-1 px-4 pb-2 pt-1 md:gap-2">
           {/* 敌方区:极简血条(只留数字,不要"HP"文字标签——道理同我方区,红色细条本身已经是
-              血条的通用视觉语言,不需要额外说明)。 */}
+              血条的通用视觉语言,不需要额外说明)。alreadyWonToday 时 Boss 血量卡死在 0,
+              继续显示这条永远打不动的空血条会被误当成"血条消失了/坏了"(实测复现过),
+              换成一枚"今日已获胜"徽章——练习本身照常进行,只是不再假装还在打同一场仗。 */}
           <div className="w-full max-w-xs shrink-0">
-            <div className="flex items-center justify-end text-[11px] font-bold text-red-800 md:text-xs">
-              <span>
-                {bossHp} / {bossMaxHp}
-              </span>
-            </div>
-            <div className="mt-0.5 h-2 w-full overflow-hidden rounded-full border-2 border-land-700 bg-white/70 md:h-3">
-              <motion.div
-                className="h-full bg-red-500"
-                animate={{ width: `${bossMaxHp > 0 ? (bossHp / bossMaxHp) * 100 : 0}%` }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-              />
-            </div>
+            {alreadyWonToday ? (
+              <div className="flex items-center justify-center gap-1 rounded-full border-2 border-emerald-600 bg-emerald-50/90 py-0.5 text-[11px] font-bold text-emerald-700 md:text-xs">
+                {t("battle.wonTodayBadge")}
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center justify-end text-[11px] font-bold text-red-800 md:text-xs">
+                  <span>
+                    {bossHp} / {bossMaxHp}
+                  </span>
+                </div>
+                <div className="mt-0.5 h-2 w-full overflow-hidden rounded-full border-2 border-land-700 bg-white/70 md:h-3">
+                  <motion.div
+                    className="h-full bg-red-500"
+                    animate={{ width: `${bossMaxHp > 0 ? (bossHp / bossMaxHp) * 100 : 0}%` }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                  />
+                </div>
+              </>
+            )}
           </div>
 
           {/* Boss 舞台:按用户反馈放弃了 flex-1 撑满剩余空间的做法(那套 min-height:auto 链路
@@ -680,8 +732,10 @@ export default function BattlePage() {
               soundButton
             )}
 
-            {audio.autoplayBlocked && (
-              <p className="text-xs font-bold text-amber-700">{t("battle.tapToListenHint")}</p>
+            {audio.hasError ? (
+              <p className="text-xs font-bold text-amber-700">{t("battle.audioRetryHint")}</p>
+            ) : (
+              audio.autoplayBlocked && <p className="text-xs font-bold text-amber-700">{t("battle.tapToListenHint")}</p>
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-1 md:gap-6">

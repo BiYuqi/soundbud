@@ -9,9 +9,12 @@ import prisma from "../../db.js";
 import { settleCatch } from "./catch.js";
 import { getBaseData } from "./forge.js";
 
+// 血量池按用户反馈翻倍(80→160 / 5→10):原数值下正常强度一次战斗会话(~15 回合,连击/暴击
+// 每回合均伤 10~20)就能把 Boss 打空,当天打完就再没有正式挑战可打,只能看着空血条——见
+// battle.tsx wonToday 处理的注释。
 export const BATTLE_CONFIG = {
-  BOSS_BASE_HP: 80,
-  BOSS_HP_PER_CAUGHT: 5,
+  BOSS_BASE_HP: 160,
+  BOSS_HP_PER_CAUGHT: 10,
   MAX_ROUNDS: 15,
   FIRST_VICTORY_BONUS_BLOCKS: 2,
 } as const;
