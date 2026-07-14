@@ -24,15 +24,18 @@ function todayDate(): string {
 
 /**
  * 再遇奖励每日限领检查（复用 DailyActivity.practiceCount 作为「捕声奖励预算」）。
+ * 按音标独立计额——每个音标每天各有自己的额度，不与其他音标共享同一个池子
+ * （早期实现误把全账号所有音标的 practiceCount 加总判定，导致抓的音标一多就集体触顶）。
  * 返回是否允许发放；允许则计数 +1。
  */
 async function consumeReencounterBudget(userId: number, phonemeId: number): Promise<boolean> {
   const date = todayDate();
-  const activities = await prisma.dailyActivity.findMany({ where: { userId, date } });
-  const used = activities.reduce((sum, a) => sum + a.practiceCount, 0);
+  const existing = await prisma.dailyActivity.findUnique({
+    where: { userId_date_phonemeId: { userId, date, phonemeId } },
+  });
+  const used = existing?.practiceCount ?? 0;
   if (used >= CATCH_LIMITS.REENCOUNTER_REWARD_MAX_PER_DAY) return false;
 
-  const existing = activities.find((a) => a.phonemeId === phonemeId);
   if (existing) {
     await prisma.dailyActivity.update({
       where: { id: existing.id },

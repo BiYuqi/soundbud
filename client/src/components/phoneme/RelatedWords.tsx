@@ -16,47 +16,37 @@ export function RelatedWords({ words }: RelatedWordsProps) {
   }
 
   return (
-    <div>
-      <h2 className="text-lg font-bold text-gray-700 mb-3 flex items-center gap-2">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <h2 className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-land-700">
         <span>📝</span>
         <span>
           {t("detail.words")} ({words.length})
         </span>
       </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+      <div className="flex min-h-0 flex-1 flex-wrap content-start gap-2 overflow-y-auto pr-0.5">
         {words.map((w) => (
           <div
             key={w.id}
-            className="flex flex-col bg-white border border-gray-200 rounded-xl
-                       p-3 transition-all duration-200 hover:shadow-md hover:border-primary-300
-                       hover:-translate-y-0.5"
+            className="flex items-center gap-1.5 rounded-lg border border-gray-100 bg-white
+                       px-2.5 py-1.5 transition-colors duration-200 hover:border-primary-300"
           >
             <button
               type="button"
               onClick={() => navigate(`/learn/word/${w.id}`)}
-              className="flex flex-col items-center gap-1.5 cursor-pointer
-                         focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200
+              className="flex cursor-pointer items-center gap-1.5 text-left
+                         focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-200
                          rounded-lg"
             >
-              {/* Word image / emoji */}
-              <span className="text-3xl" aria-hidden="true">
+              <span className="text-base" aria-hidden="true">
                 {w.image ?? "📖"}
               </span>
-              {/* Word text */}
-              <span className="text-base font-bold text-gray-800">{w.word}</span>
-              {/* Phonetic */}
+              <span className="text-sm font-bold text-gray-800">{w.word}</span>
               {w.phonetic && (
-                <span className="text-xs text-primary-400 font-mono">{w.phonetic}</span>
+                <span className="font-mono text-[10px] text-primary-400">{w.phonetic}</span>
               )}
-              {/* Meaning */}
-              <span className="text-xs text-gray-400">{w.meaning}</span>
+              <span className="text-[10px] text-gray-400">{w.meaning}</span>
             </button>
-            {/* Audio */}
-            {w.audio && (
-              <div className="mt-2 flex justify-center">
-                <AudioPlayer audioUrl={w.audio} compact />
-              </div>
-            )}
+            {w.audio && <AudioPlayer audioUrl={w.audio} compact />}
           </div>
         ))}
       </div>

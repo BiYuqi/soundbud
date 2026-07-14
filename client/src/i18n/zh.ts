@@ -86,6 +86,7 @@ const zh = {
   "encounter.correctTwin": "听出来了！真厉害！",
   "encounter.timeoutEscaped": "太慢啦，它跑了！",
   "encounter.fastAnswerBadge": "⚡快手 +1",
+  "encounter.rewardCapped": "（今日额度用完啦，明天再来）",
 
   // Taming ceremony (S4 驯服仪式)
   "tame.step1Title": "它的叫声",
@@ -310,12 +311,7 @@ const zh = {
   "base.builtBadge": "已拥有",
   "base.continueAdventure": "继续冒险",
 
-  // Base 活岛 (S13 繁荣度 + 实体游走 + 小客人订单)
-  "base.tierBarren": "荒芜",
-  "base.tierLively": "生机",
-  "base.tierBlooming": "开花",
-  "base.tierBustling": "热闹",
-  "base.tierUpFlash": "岛屿升级！",
+  // Base 活岛 (S13 实体游走 + 小客人订单)
   "base.orderGuestLabel": "小客人",
   "base.orderTitle": "小客人的订单",
   "base.orderDeliverButton": "交付",

@@ -88,6 +88,7 @@ const en: Translations = {
   "encounter.correctTwin": "You heard it! Nice ear!",
   "encounter.timeoutEscaped": "Too slow — it got away!",
   "encounter.fastAnswerBadge": "⚡Quick +1",
+  "encounter.rewardCapped": "(Today's reward limit reached — come back tomorrow)",
 
   // Taming ceremony (S4)
   "tame.step1Title": "Its Call",
@@ -312,12 +313,7 @@ const en: Translations = {
   "base.builtBadge": "Owned",
   "base.continueAdventure": "Continue Adventure",
 
-  // Base island-alive (S13 prosperity + wandering entities + guest orders)
-  "base.tierBarren": "Barren",
-  "base.tierLively": "Lively",
-  "base.tierBlooming": "Blooming",
-  "base.tierBustling": "Bustling",
-  "base.tierUpFlash": "Island leveled up!",
+  // Base island-alive (S13 wandering entities + guest orders)
   "base.orderGuestLabel": "Guest",
   "base.orderTitle": "Guest's Order",
   "base.orderDeliverButton": "Deliver",

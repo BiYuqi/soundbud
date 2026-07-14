@@ -86,7 +86,7 @@ function AppRoutes() {
         <Route path="/review" element={<Navigate to="/battle" replace />} />
         <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
         <Route path="/collection" element={<PageContainer><CollectionPage /></PageContainer>} />
-        <Route path="/collection/:phonemeId" element={<PageContainer><CollectionDetailPage /></PageContainer>} />
+        <Route path="/collection/:phonemeId" element={<CollectionDetailPage />} />
       </Route>
 
       {/* Catch-all */}

@@ -1,28 +1,23 @@
 // 家园岛场景(S5)—— 地形(手写掩码 autotile,照 IslandScene.tsx 手法)+ 城堡地标 +
 // 摆放网格(20 格,空地/已放置实体两态)+ 空岛引导牌。
-// S13.1:繁荣度装饰按 builds 数量分档累加显现,城堡地标随档位换帧,升档飘字+音效。
-import { useEffect, useRef } from "react";
+// 城堡固定显示,不随合成词数量变化;S13.1 曾做过的"繁荣度装饰按 builds 数量分档
+// 累加显现"用了和主岛风格不搭的老包 Deco/*.png(蘑菇/南瓜/警示牌/稻草人),用户反馈
+// 看着像杂物,已整体移除(2026-07-14),只保留风格统一的 BASE_STATIC_DECOS。
 import { motion, AnimatePresence } from "framer-motion";
 import { computeLandCells, coastCells, maskSize, TILE } from "../../game/island-terrain";
 import {
   BASE_ISLAND_MASK,
   BASE_TILEMAP_URL,
   BASE_STATIC_DECOS,
+  BASE_BUILDING,
   GRID_CELL,
   computeGridSlots,
-  prosperityTier,
-  BASE_BUILDING_TIERS,
-  TIER1_DECOS,
-  TIER2_DECOS,
-  TIER3_DECOS,
   BASE_ORDER_GUEST_ANCHOR,
-  type TierDeco,
 } from "../../game/base-island";
 import { WordEntitySprite, wordSpriteDisplaySize } from "./WordEntitySprite";
 import { OrderGuest } from "./OrderGuest";
-import { PopIn, useFloatingText } from "../../pixel/motion";
+import { PopIn } from "../../pixel/motion";
 import { useT } from "../../i18n/I18nContext";
-import { sfx } from "../../audio/sfx";
 import type { BaseBuildItem, BaseOrderItem } from "../../types/api";
 
 import waterFoamUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Foam.png";
@@ -30,7 +25,6 @@ import shadowUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tilese
 import carvedUrl from "../../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
 
 const BASE_BUILDING_ANCHOR = { x: 190, y: 300 };
-const TIER_DECOS: TierDeco[][] = [[], TIER1_DECOS, TIER2_DECOS, TIER3_DECOS];
 
 export interface BaseIslandSceneProps {
   builds: BaseBuildItem[];
@@ -63,25 +57,8 @@ export function BaseIslandScene({
   const gridMinY = Math.min(...slots.map((s) => s.top));
   const gridCenterX = (gridMinX + gridMaxX) / 2;
 
-  const tier = prosperityTier(builds.length);
-  const building = BASE_BUILDING_TIERS[tier];
-  const decos = [...BASE_STATIC_DECOS, ...TIER_DECOS.slice(0, tier + 1).flat()];
-
-  const { push: pushFloatingText, Layer: FloatingTextLayer } = useFloatingText();
-  const prevTierRef = useRef(tier);
-  const firstTierRunRef = useRef(true);
-  useEffect(() => {
-    if (firstTierRunRef.current) {
-      firstTierRunRef.current = false;
-      prevTierRef.current = tier;
-      return;
-    }
-    if (tier > prevTierRef.current) {
-      sfx.celebration();
-      pushFloatingText(t("base.tierUpFlash"), { color: "#f2c14e" });
-    }
-    prevTierRef.current = tier;
-  }, [tier, t, pushFloatingText]);
+  const building = BASE_BUILDING;
+  const decos = BASE_STATIC_DECOS;
 
   return (
     <div className="relative shrink-0" style={{ width: size.w, height: size.h }}>
@@ -142,7 +119,6 @@ export function BaseIslandScene({
               zIndex: Math.round(d.y),
               backgroundImage: `url("${d.url}")`,
               backgroundPosition: "0 0",
-              animation: d.animatedFrames ? `deco-fire-slide 1.1s steps(${d.animatedFrames}) infinite` : undefined,
             }}
           />
         ) : (
@@ -157,8 +133,6 @@ export function BaseIslandScene({
           />
         );
       })}
-      {/* 篝火(唯一动画装饰)固定 7 帧×128px=896px 位移,和 IslandScene 的 ts-slide-* 同名规则一致但作用域独立。 */}
-      <style>{`@keyframes deco-fire-slide { to { background-position: -896px 0; } }`}</style>
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
@@ -171,10 +145,6 @@ export function BaseIslandScene({
       >
         <img src={building.url} alt="" width={building.w} height={building.h} className="pixelated" />
       </motion.div>
-
-      <div className="absolute pointer-events-none" style={{ left: BASE_BUILDING_ANCHOR.x - 100, top: 4, width: 200, height: 60, zIndex: 2001 }}>
-        <FloatingTextLayer />
-      </div>
 
       {slots.map((slot) => {
         const build = buildByPos.get(`${slot.gridX},${slot.gridY}`);

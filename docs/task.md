@@ -1,6 +1,6 @@
 # PhonoKids 任务追踪
 
-> 主设计:[game-design.md](./game-design.md)(v2 声音群岛 + §11 趣味补丁)| 最后更新: 2026-07-13
+> 主设计:[game-design.md](./game-design.md)(v2 声音群岛 + §11 趣味补丁)| 最后更新: 2026-07-14
 > 技术:Fastify + Prisma + SQLite | Vite + React 19 + TS + Tailwind v4 + Tiny Swords 像素素材
 > 流程:每个任务 = Fable 写 spec → Sonnet 施工 → 截图关卡 → 用户验收。开工前必读 [s0-conventions.md](./tasks/s0-conventions.md)。
 
@@ -32,10 +32,10 @@
 | S11 | [s11-encounter-countdown](./tasks/s11-encounter-countdown.md) | 遭遇倒计时(3/5/8s 可配,双胞胎+2s):超时=怪逃走,快答音块+1;捎带「再遇」等文案儿童化 | 前端+后端小改 | ✅ | S10 |
 | S12 | [s12-tame-speech](./tasks/s12-tame-speech.md) | 驯服页布局重做 + 真录音跟读评测(腾讯SOE/讯飞双 adapter 填 key 即用,DeepSeek 评语,无 key 降级) | 前后端 | ✅ | S10;key 用户注册 |
 | S13 | [s13-island-alive](./tasks/s13-island-alive.md) | 我的岛活化:繁荣度视觉成长 + 实体游走互动 + 每日小客人订单 | 前后端 | ✅ | S10 |
-| S14 | [s14-pirate-bay](./tasks/s14-pirate-bay.md) | 训练场改造成「海盗湾」听辨 Boss 战(健身环模式)+ 单词军团助阵 | 前后端 | ⬜ | S10、S11 |
-| S15 | [s15-recipe-expansion](./tasks/s15-recipe-expansion.md) | 合成配方扩容:8 词太少且可无限重复建造,家园岛体验单薄,扩充可合成词库(+/或限制重复) | 前后端 | ⬜ | S5、S13 |
+| S14 | [s14-pirate-bay](./tasks/s14-pirate-bay.md) | 训练场改造成「海盗湾」听辨 Boss 战(健身环模式)+ 单词军团助阵 | 前后端 | ✅ | S10、S11 |
+| S15 | [s15-recipe-expansion](./tasks/s15-recipe-expansion.md) | 合成配方扩容:8 词太少且可无限重复建造,家园岛体验单薄,扩充可合成词库(+/或限制重复) | 前后端 | ⬜ 调研中,方向未定案 | S5、S13 |
 
-> 建议顺序:**S10 → S11 → S14(孩子最想要的爽感三连)→ S13 → S12**。全部动 i18n,一律串行。S12 的云账号 key 可提前注册,不阻塞其他任务。S15 是 S13 验收时用户当场提出的追加需求,尚未详细定案,开工前需要先补完整 spec(见任务文档待定项)。
+> 建议顺序:**S10 → S11 → S14(孩子最想要的爽感三连)→ S13 → S12**。全部动 i18n,一律串行。S12 的云账号 key 可提前注册,不阻塞其他任务。**实际施工顺序是 S10→S11→S12→S13→S14**(用户跳过了原定的 S14 优先,先做了 S12/S13,S14 最后补上)。S15 是 S13 验收时用户当场提出的追加需求,2026-07-14 调研发现现有两包素材库基本无法扩容新词(见任务文档),讨论过程中用户实际诉求几经转折(先问"合成物有什么用"→S14 军团机制已回答→最终定位为纯视觉问题:S13 的繁荣度装饰"杂物感"),已作为 S13 追加变更处理并交付,S15 本体(扩词库)仍未定案,悬而未决。
 
 ### 二期占位(趣味批次后再拆)
 

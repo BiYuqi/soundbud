@@ -36,8 +36,20 @@ export function EncounterPage() {
   const phonemeId = Number(phonemeIdParam);
   const navigate = useNavigate();
   const t = useT();
-  const { isLoading, error, target, candidates, tier, audioUrl, isCollected, result, submit, resetResult, reload } =
-    useEncounter(phonemeId);
+  const {
+    isLoading,
+    error,
+    target,
+    candidates,
+    tier,
+    audioUrl,
+    isCollected,
+    result,
+    lastResponse,
+    submit,
+    resetResult,
+    reload,
+  } = useEncounter(phonemeId);
   const ftue = useFtue();
 
   // S11: FTUE 进行中不启用倒计时(countdownSeconds=null → 不渲染环、不启动计时器)。
@@ -265,10 +277,13 @@ export function EncounterPage() {
 
           {result === "correct" && (
             <PopIn className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 shadow-sm">
-              <img src={coinUrl} alt="" width={20} height={20} className="pixelated" />
+              {!lastResponse?.rewardCapped && <img src={coinUrl} alt="" width={20} height={20} className="pixelated" />}
               <span className="text-sm font-semibold text-land-700">
                 {tier === 3 ? t("encounter.correctTwin") : t("encounter.correctCatch")}
               </span>
+              {lastResponse?.rewardCapped && (
+                <span className="text-xs font-semibold text-gray-400">{t("encounter.rewardCapped")}</span>
+              )}
             </PopIn>
           )}
         </div>
