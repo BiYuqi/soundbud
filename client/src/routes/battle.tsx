@@ -428,8 +428,8 @@ export default function BattlePage() {
         sfx.hit();
         if (isCrit) {
           sfx.combo(newCombo);
-          push(t("battle.critText"), { crit: true, color: "#f2c14e" });
-          setTimeout(() => push(`-${playerDamage}`, { crit: true, color: "#ef4444" }), 120);
+          push(t("battle.critText"), { crit: true, color: "#f2c14e", offsetY: -30 });
+          setTimeout(() => push(`-${playerDamage}`, { crit: true, color: "#ef4444", offsetY: 24 }), 120);
         } else {
           push(`-${playerDamage}`, { color: "#ef4444" });
         }
@@ -663,7 +663,7 @@ export default function BattlePage() {
               </div>
             ) : (
               <>
-                <div className="flex items-center justify-end text-[11px] font-bold text-red-800 md:text-xs">
+                <div className="flex items-center justify-end whitespace-nowrap text-[11px] font-bold text-red-800 md:text-xs">
                   <span>
                     {bossHp} / {bossMaxHp}
                   </span>

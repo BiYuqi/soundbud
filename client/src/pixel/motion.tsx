@@ -9,6 +9,11 @@ export interface FloatingText {
   text: string;
   crit?: boolean;
   color?: string;
+  /** 起始垂直偏移(px,相对居中点)——同一次连击里会心提示("会心一击!")和伤害数字("-12")
+   * 前后相隔仅 120ms 冒出,若都从同一个中心点起飘,动画中途会在同一位置交叠、文字糊在一起
+   * 变得不可读(实测复现:暴击时看到"会心-11击!"这种交叉重叠)。靠 offsetY 把两条飘字错开到
+   * 不同的行,而不是同一行前后排队。 */
+  offsetY?: number;
 }
 
 /**
@@ -18,7 +23,7 @@ export interface FloatingText {
 export function useFloatingText() {
   const [items, setItems] = useState<FloatingText[]>([]);
 
-  const push = useCallback((text: string, opts?: { crit?: boolean; color?: string }) => {
+  const push = useCallback((text: string, opts?: { crit?: boolean; color?: string; offsetY?: number }) => {
     const id = Date.now() + Math.random();
     setItems((prev) => [...prev, { id, text, ...opts }]);
     setTimeout(() => setItems((prev) => prev.filter((i) => i.id !== id)), 900);
@@ -28,23 +33,26 @@ export function useFloatingText() {
     () => (
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible">
         <AnimatePresence>
-          {items.map((it) => (
-            <motion.span
-              key={it.id}
-              className="font-pixel absolute font-bold"
-              style={{
-                color: it.color ?? (it.crit ? "#f2c14e" : "#fff"),
-                fontSize: it.crit ? 32 : 22,
-                textShadow: "2px 2px 0 #000",
-              }}
-              initial={{ y: 0, opacity: 0, scale: it.crit ? 0.5 : 0.8 }}
-              animate={{ y: -60, opacity: 1, scale: it.crit ? 1.4 : 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-            >
-              {it.text}
-            </motion.span>
-          ))}
+          {items.map((it) => {
+            const startY = it.offsetY ?? 0;
+            return (
+              <motion.span
+                key={it.id}
+                className="font-pixel absolute whitespace-nowrap font-bold"
+                style={{
+                  color: it.color ?? (it.crit ? "#f2c14e" : "#fff"),
+                  fontSize: it.crit ? 32 : 22,
+                  textShadow: "2px 2px 0 #000",
+                }}
+                initial={{ y: startY, opacity: 0, scale: it.crit ? 0.5 : 0.8 }}
+                animate={{ y: startY - 60, opacity: 1, scale: it.crit ? 1.4 : 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: "easeOut" }}
+              >
+                {it.text}
+              </motion.span>
+            );
+          })}
         </AnimatePresence>
       </div>
     ),
