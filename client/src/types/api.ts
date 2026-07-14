@@ -4,6 +4,7 @@ export interface UserResponse {
   username: string;
   nickname: string;
   avatar: string | null;
+  autoJumpToNext: boolean;
 }
 
 export interface AuthResponse {

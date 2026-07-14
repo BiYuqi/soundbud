@@ -85,6 +85,17 @@ export function ProfilePage() {
     }
   };
 
+  // ─── Toggle auto-jump-to-next ────────────────────────
+  const handleToggleAutoJump = async () => {
+    const next = !(user?.autoJumpToNext ?? true);
+    try {
+      const result = await updateProfile({ autoJumpToNext: next });
+      setUser(result.user);
+    } catch {
+      // Silently fail, consistent with avatar toggle
+    }
+  };
+
   // ─── Clear data ──────────────────────────────────────
   const handleClearData = async () => {
     setClearing(true);
@@ -268,6 +279,22 @@ export function ProfilePage() {
           >
             <span className="text-base">{sfxMuted ? "🔇" : "🔊"}</span>
             {t(sfxMuted ? "sfx.unmute" : "sfx.mute")}
+          </button>
+        </div>
+
+        <div className="p-3.5 flex items-center justify-between">
+          <div>
+            <h3 className="text-sm font-bold text-gray-700">{t("profile.autoJumpLabel")}</h3>
+            <p className="text-xs text-gray-400">{t("profile.autoJumpHint")}</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleToggleAutoJump}
+            className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer shrink-0
+              ${user?.autoJumpToNext ?? true ? "bg-primary-50 text-primary-600" : "bg-gray-100 text-gray-400"}`}
+          >
+            <span className="text-base">{(user?.autoJumpToNext ?? true) ? "✅" : "⬜"}</span>
+            {t((user?.autoJumpToNext ?? true) ? "profile.autoJumpOn" : "profile.autoJumpOff")}
           </button>
         </div>
 

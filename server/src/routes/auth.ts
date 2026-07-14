@@ -48,7 +48,7 @@ export default async function authRoutes(fastify: FastifyInstance): Promise<void
         : username.trim();
       const user = await prisma.user.create({
         data: { username: username.trim(), nickname: displayName, password: hashedPassword },
-        select: { id: true, username: true, nickname: true, avatar: true },
+        select: { id: true, username: true, nickname: true, avatar: true, autoJumpToNext: true },
       });
 
       const token = jwt.sign({ userId: user.id }, config.jwtSecret, { expiresIn: "7d" });
@@ -86,7 +86,13 @@ export default async function authRoutes(fastify: FastifyInstance): Promise<void
       const token = jwt.sign({ userId: user.id }, config.jwtSecret, { expiresIn: "7d" });
 
       return reply.send({
-        user: { id: user.id, username: user.username, nickname: user.nickname, avatar: user.avatar },
+        user: {
+          id: user.id,
+          username: user.username,
+          nickname: user.nickname,
+          avatar: user.avatar,
+          autoJumpToNext: user.autoJumpToNext,
+        },
         token,
       });
     },

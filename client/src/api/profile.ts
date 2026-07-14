@@ -4,6 +4,7 @@ import type { ProfileSummaryResponse, UserResponse } from "../types/api";
 export function updateProfile(data: {
   nickname?: string;
   avatar?: string;
+  autoJumpToNext?: boolean;
 }): Promise<{ user: UserResponse }> {
   return api.put("/profile", data);
 }

@@ -24,6 +24,7 @@ model User {
   forestLevel    Int     @default(1)
   streak         Int     @default(0)
   lastActiveDate String?
+  autoJumpToNext Boolean @default(true)
 
   progress       LearningProgress[]
   practices      PracticeRecord[]

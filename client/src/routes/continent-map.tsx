@@ -10,6 +10,7 @@ import { IslandScene, ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { IslandIndex, type IslandIndexItem } from "../components/game/IslandIndex";
 import { ALL_ISLANDS, type IslandDef } from "../game/island-layouts";
 import { useFtue } from "../context/FtueContext";
+import { useAuth } from "../context/AuthContext";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
@@ -114,11 +115,13 @@ export function ContinentMapPage() {
   const t = useT();
   const navigate = useNavigate();
   const ftue = useFtue();
+  const { user } = useAuth();
   const { isLoading, error, regions, hero, materials, conqueredCount, totalMonsters, reload } = useContinentMap();
   const { metas } = useMemo(computeLayout, []);
   const sceneRefs = useRef(new Map<string, HTMLDivElement>());
   const scrollRef = useRef<HTMLDivElement>(null);
   const [currentKey, setCurrentKey] = useState<string | null>(null);
+  const hasAutoJumpedRef = useRef(false);
 
   const regionsByKey = useMemo(() => new Map(regions.map((r) => [r.key, r])), [regions]);
 
@@ -178,6 +181,16 @@ export function ContinentMapPage() {
   const jumpToIsland = (key: string) => {
     sceneRefs.current.get(key)?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
+
+  // S16 追加:profile 页「自动跳转」开关开启时,进入探险页自动触发一次「继续」按钮的跳转,
+  // 免得手动点;每次挂载只跳一次,避免 reload() 之类的数据刷新反复打断用户滚动位置。
+  useEffect(() => {
+    if (hasAutoJumpedRef.current) return;
+    if (isLoading || error || !frontierKey) return;
+    if (!(user?.autoJumpToNext ?? true)) return;
+    hasAutoJumpedRef.current = true;
+    jumpToIsland(frontierKey);
+  }, [isLoading, error, frontierKey, user?.autoJumpToNext]);
 
   const handleEnter = (phonemeId: number) => {
     if (ftue.status === "active" && ftue.step === 1 && phonemeId === ftueHighlightId) {

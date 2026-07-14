@@ -31,17 +31,17 @@ export default async function profileRoutes(fastify: FastifyInstance): Promise<v
     });
   });
 
-  // PUT /api/profile — update nickname and/or avatar
-  fastify.put<{ Body: { nickname?: string; avatar?: string } }>(
+  // PUT /api/profile — update nickname, avatar, and/or autoJumpToNext
+  fastify.put<{ Body: { nickname?: string; avatar?: string; autoJumpToNext?: boolean } }>(
     "/",
     async (request, reply) => {
-      const { nickname, avatar } = request.body;
+      const { nickname, avatar, autoJumpToNext } = request.body;
       const userId = request.userId;
 
       // At least one field required
-      if (!nickname && !avatar) {
+      if (nickname === undefined && avatar === undefined && autoJumpToNext === undefined) {
         return reply.status(400).send({
-          error: { code: "VALIDATION_ERROR", message: "nickname or avatar required" },
+          error: { code: "VALIDATION_ERROR", message: "nickname, avatar, or autoJumpToNext required" },
         });
       }
 
@@ -50,8 +50,9 @@ export default async function profileRoutes(fastify: FastifyInstance): Promise<v
         data: {
           ...(nickname !== undefined && { nickname }),
           ...(avatar !== undefined && { avatar }),
+          ...(autoJumpToNext !== undefined && { autoJumpToNext }),
         },
-        select: { id: true, username: true, nickname: true, avatar: true },
+        select: { id: true, username: true, nickname: true, avatar: true, autoJumpToNext: true },
       });
 
       return reply.send({ user: updated });

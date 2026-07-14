@@ -294,6 +294,10 @@ const en: Translations = {
   "profile.baseBuilds": "Home Island Builds",
   "profile.battleVictories": "Pirate Bay Wins",
   "profile.achievementsUnlocked": "Achievements",
+  "profile.autoJumpLabel": "Auto-jump to Next Chapter",
+  "profile.autoJumpHint": "Jump to the chapter you haven't finished when entering the map",
+  "profile.autoJumpOn": "On",
+  "profile.autoJumpOff": "Off",
 
   // Base / Forge (S5 home island + forge table)
   "base.forgeButton": "Forge",

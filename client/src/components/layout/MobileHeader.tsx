@@ -104,7 +104,7 @@ export function MobileHeader() {
 
       {/* Logout confirmation dialog */}
       {showLogout && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20">
+        <div className="fixed inset-0 z-1000 flex items-center justify-center bg-black/20">
           <div className="bg-white rounded-2xl p-6 mx-4 max-w-xs w-full shadow-xl border border-gray-200 text-center">
             <span className="text-4xl mb-3 block">👋</span>
             <h3 className="text-lg font-bold text-gray-800">{t("logout.title")}</h3>

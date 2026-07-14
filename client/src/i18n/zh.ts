@@ -292,6 +292,10 @@ const zh = {
   "profile.baseBuilds": "家园岛建造",
   "profile.battleVictories": "海盗湾胜场",
   "profile.achievementsUnlocked": "已解锁成就",
+  "profile.autoJumpLabel": "自动跳转到下一章",
+  "profile.autoJumpHint": "进探险页时自动定位到还没学完的章节",
+  "profile.autoJumpOn": "已开启",
+  "profile.autoJumpOff": "已关闭",
 
   // Base / Forge (S5 家园岛 + 合成台)
   "base.forgeButton": "合成台",
