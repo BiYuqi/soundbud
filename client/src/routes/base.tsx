@@ -1,4 +1,4 @@
-// 家园岛页(S5)—— 音块背包条 + 家园岛场景(城堡地标 + 20 格摆放网格)+ 合成台面板。
+// 家园岛页(S5)—— 家园岛场景(城堡地标 + 20 格摆放网格)+ 合成台面板。
 // 全屏路由,不套 PageContainer,和 /learn(ContinentMapPage)一样。
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -8,7 +8,6 @@ import type { BaseResponse, BaseBuildItem } from "../types/api";
 import { BaseIslandScene } from "../components/game/BaseIslandScene";
 import { ForgePanel } from "../components/game/ForgePanel";
 import { OrderSheet } from "../components/game/OrderSheet";
-import { PixelCard } from "../components/ui/PixelCard";
 import { WORD_SPRITE_KEYFRAMES } from "../components/game/WordEntitySprite";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { computeGridSlots } from "../game/base-island";
@@ -284,8 +283,6 @@ function BaseContent({
   const forgeHighlighted = ftue.status === "active" && ftue.step === 4;
   return (
     <>
-      <SoundBlockBackpack soundBlocks={data.soundBlocks} />
-
       <div className="sticky top-3 z-40 mx-auto flex w-full max-w-3xl flex-col gap-2 px-3">
         <div className="flex items-center gap-2">
           <button
@@ -332,82 +329,6 @@ function BaseContent({
           order={data.order}
           onGuestClick={onGuestClick}
         />
-      </div>
-    </>
-  );
-}
-
-/**
- * 音块背包(S13 四修):按钮和展开的卡片是同一个定位锚点——都固定在屏幕左侧垂直居中
- * (留出桌面 Sidebar 最大 88px 宽度 + 间距),不再是"按钮在顶部导航栏、面板弹在左侧中间"
- * 这种视觉上两处分离的怪状态(用户反馈"音块按钮应该和面板一起啊,左侧中间")。
- * 折叠态默认只是一个图标+文案的小按钮(总数一眼可见);点开原地长出一张定宽定高的
- * PixelCard(不是居中弹窗/不遮罩全屏),内部 2 列网格 + 主题化细滚动条
- * (index.css 的 .pixel-scroll,不是浏览器原生粗滚动条)。点面板外任意处收起。
- */
-function SoundBlockBackpack({ soundBlocks }: { soundBlocks: BaseResponse["soundBlocks"] }) {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  const total = soundBlocks.reduce((sum, b) => sum + b.soundBlocks, 0);
-
-  return (
-    <>
-      {/* 只有再点一次触发按钮或面板里的 ✕ 才收起——不设点击外部区域自动关闭
-          (用户明确要求:点岛屿其它地方时背包应该留在原地,不要意外消失)。
-          之前 bug:容器用 top-1/2 -translate-y-1/2 把"按钮+面板"整个当一个块居中,
-          面板展开后块变高,translateY(-50%) 还是让整块的几何中心停在屏幕中线,
-          按钮(块的第一个子元素)就被顶到中线以上,肉眼看就是"收起时按钮在中间,
-          展开后按钮跳到上面"。改成只固定按钮自己的 top(不随是否展开变化),
-          面板从按钮下方往下长,不再整体重新居中。 */}
-      <div className="fixed left-[104px] top-1/4 z-[1000]">
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/85 px-3 py-2 text-sm font-bold text-land-700
-                     shadow-sm backdrop-blur-sm hover:bg-white active:scale-95 transition-all cursor-pointer"
-        >
-          <span aria-hidden>🎒</span>
-          {t("base.soundBlockBagLabel")}
-          <span className="rounded-full bg-primary-500 px-1.5 text-[10px] font-bold text-white">{total}</span>
-        </button>
-
-        {open && (
-          <div className="mt-2">
-            <PixelCard accent="#c89b63" className="!p-3">
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <span className="text-xs font-bold text-land-700">{t("base.soundBlockBagLabel")}</span>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label={t("base.closeButton")}
-                  className="h-6 w-6 shrink-0 rounded-full bg-gray-100 text-xs text-gray-500 hover:bg-gray-200 cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-              {soundBlocks.length === 0 ? (
-                <div className="flex items-center justify-center text-center text-xs text-gray-400" style={{ width: 196, height: 120 }}>
-                  {t("base.noSoundBlocksYet")}
-                </div>
-              ) : (
-                <div className="pixel-scroll grid grid-cols-2 content-start gap-1.5 overflow-y-auto" style={{ width: 196, height: 320 }}>
-                  {soundBlocks.map((b) => (
-                    <button
-                      key={b.phonemeId}
-                      type="button"
-                      onClick={() => b.audioUrl && new Audio(b.audioUrl).play().catch(() => {})}
-                      className="flex items-center justify-between gap-1 rounded-full bg-primary-50 px-2 py-1.5 text-primary-700
-                                 hover:bg-primary-100 active:scale-95 transition-all cursor-pointer"
-                    >
-                      <span className="font-mono text-xs font-bold">{b.symbol}</span>
-                      <span className="rounded-full bg-primary-500 px-1.5 text-[10px] font-bold text-white">{b.soundBlocks}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </PixelCard>
-          </div>
-        )}
       </div>
     </>
   );

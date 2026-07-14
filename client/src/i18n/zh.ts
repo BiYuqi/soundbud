@@ -308,8 +308,6 @@ const zh = {
   "base.moveButton": "移动",
   "base.recallButton": "收回",
   "base.closeButton": "关闭",
-  "base.noSoundBlocksYet": "还没有音块，先去抓声音吧！",
-  "base.soundBlockBagLabel": "音块",
   "base.emptySlot": "空地",
   "base.emptyIslandGuide": "去抓声音，回来造词！",
   "base.builtBadge": "已拥有",

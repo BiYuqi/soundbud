@@ -310,8 +310,6 @@ const en: Translations = {
   "base.moveButton": "Move",
   "base.recallButton": "Recall",
   "base.closeButton": "Close",
-  "base.noSoundBlocksYet": "No sound blocks yet — go catch some sounds!",
-  "base.soundBlockBagLabel": "Blocks",
   "base.emptySlot": "Empty plot",
   "base.emptyIslandGuide": "Go catch sounds, then come back to forge words!",
   "base.builtBadge": "Owned",
