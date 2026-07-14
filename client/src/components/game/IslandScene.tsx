@@ -112,16 +112,6 @@ function HabitatMarker({ x, y, labelX, labelY, ipa, captured, highlighted, onCli
             filter: captured ? undefined : "grayscale(0.5) brightness(0.85)",
           }}
         />
-        {captured && (
-          <img
-            src={coinUrl}
-            alt=""
-            width={28}
-            height={28}
-            className="pixelated absolute"
-            style={{ right: 4, top: 8 }}
-          />
-        )}
       </div>
       <button
         type="button"
@@ -143,6 +133,18 @@ function HabitatMarker({ x, y, labelX, labelY, ipa, captured, highlighted, onCli
         >
           {ipa}
         </span>
+        {/* 金币徽章跟着音标标签(labelX/labelY)走,不跟灌木(x/y)——之前塞在灌木装饰里，
+            灌木和标签允许在美术上分离摆放，导致金币明显偏离音标标签实际位置。 */}
+        {captured && (
+          <img
+            src={coinUrl}
+            alt=""
+            width={20}
+            height={20}
+            className="pixelated pointer-events-none absolute"
+            style={{ right: -8, top: -10 }}
+          />
+        )}
       </button>
     </>
   );

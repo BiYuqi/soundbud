@@ -11,9 +11,9 @@ import { IslandIndex, type IslandIndexItem } from "../components/game/IslandInde
 import { ALL_ISLANDS, type IslandDef } from "../game/island-layouts";
 import { useFtue } from "../context/FtueContext";
 import { useAuth } from "../context/AuthContext";
+import { getProfileSummary } from "../api/profile";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
-import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
 import carvedUrl from "../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
 
 const TITLE_H = 68;
@@ -48,40 +48,34 @@ function computeLayout(): { metas: IslandLayoutMeta[]; totalH: number } {
   return { metas, totalH: cumY };
 }
 
-// S8 8.5 —— HUD 移到滚动容器右上角 sticky,换 Tiny Swords Ribbon/Carved 面板,
-// 拆两枚紧凑徽章:① Lv.x + 经验条 ② 💎音块数 + 🚩已捕获 x/48。
+// 2026-07-14 用户反馈原两层 Ribbon+Carved 堆叠"上下摆弄很丑"，改成单块木牌，
+// 内容收进一个面板：昵称 + 🔷音块余额 + 🚩已捕获 x/48。
+// 原 Lv.x/经验条已按用户要求移除——等级系统目前不解锁任何东西(技能表是死代码、
+// 海盗湾胜利也不发经验)，展示这个数字纯属误导，参见 profile 页 autoJump 需求讨论。
+// 星星能量（原 💎 那个数字）背后是 starEnergy 森林商店，但前端从未做过商店页面，
+// 全仓库找不到第二个消费点，是个孤儿数据，这次一并从 HUD 里去掉（后端逻辑不动）。
 interface HudProps {
-  level: number;
-  xpIntoLevel: number;
-  xpToNextLevel: number | null;
-  materials: number;
+  nickname: string | null;
+  soundBlocks: number;
   conqueredCount: number;
   totalMonsters: number;
 }
 
-function Hud({ level, xpIntoLevel, xpToNextLevel, materials, conqueredCount, totalMonsters }: HudProps) {
-  const xpMax = xpToNextLevel != null ? xpIntoLevel + xpToNextLevel : xpIntoLevel;
-  const xpPct = xpMax > 0 ? Math.min(100, Math.round((xpIntoLevel / xpMax) * 100)) : 100;
-  const panelW = 168;
-  const panelH = 44;
+function Hud({ nickname, soundBlocks, conqueredCount, totalMonsters }: HudProps) {
+  const panelW = 180;
+  const panelH = 64;
   return (
-    <div className="flex flex-col items-end gap-1.5">
-      <div className="relative" style={{ width: panelW, height: panelH }}>
-        <img src={ribbonBlueUrl} alt="" width={panelW} height={panelH} className="pixelated absolute inset-0" />
-        <div className="absolute inset-0 flex flex-col justify-center gap-1 px-4">
-          <span className="text-xs font-bold text-white" style={{ textShadow: "0 1px 0 rgba(24,52,60,0.6)" }}>
-            Lv.{level}
+    <div className="relative" style={{ width: panelW, height: panelH }}>
+      <img src={carvedUrl} alt="" width={panelW} height={panelH} className="pixelated absolute inset-0" />
+      <div className="absolute inset-0 flex flex-col justify-center gap-1 px-4">
+        {nickname && (
+          <span className="truncate text-xs font-bold" style={{ color: "#6f6046" }}>
+            {nickname}
           </span>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/25">
-            <div className="h-full rounded-full bg-amber-300" style={{ width: `${xpPct}%` }} />
-          </div>
-        </div>
-      </div>
-      <div className="relative" style={{ width: panelW, height: panelH }}>
-        <img src={carvedUrl} alt="" width={panelW} height={panelH} className="pixelated absolute inset-0" />
-        <div className="absolute inset-0 flex items-center justify-center gap-3">
+        )}
+        <div className="flex items-center gap-3">
           <span className="text-xs font-bold" style={{ color: "#6f6046" }}>
-            💎{materials}
+            🔷{soundBlocks}
           </span>
           <span className="text-xs font-bold" style={{ color: "#6f6046" }}>
             🚩{conqueredCount}/{totalMonsters}
@@ -116,12 +110,27 @@ export function ContinentMapPage() {
   const navigate = useNavigate();
   const ftue = useFtue();
   const { user } = useAuth();
-  const { isLoading, error, regions, hero, materials, conqueredCount, totalMonsters, reload } = useContinentMap();
+  const { isLoading, error, regions, hero, conqueredCount, totalMonsters, reload } = useContinentMap();
   const { metas } = useMemo(computeLayout, []);
   const sceneRefs = useRef(new Map<string, HTMLDivElement>());
   const scrollRef = useRef<HTMLDivElement>(null);
   const [currentKey, setCurrentKey] = useState<string | null>(null);
   const hasAutoJumpedRef = useRef(false);
+  const [soundBlocks, setSoundBlocks] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    getProfileSummary()
+      .then((summary) => {
+        if (!cancelled) setSoundBlocks(summary.soundBlocks);
+      })
+      .catch(() => {
+        // HUD 展示用,拿不到就维持 0,不影响主流程
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const regionsByKey = useMemo(() => new Map(regions.map((r) => [r.key, r])), [regions]);
 
@@ -211,10 +220,8 @@ export function ContinentMapPage() {
         {!isLoading && !error && hero && (
           <div className="sticky top-3 z-50 flex w-full justify-end pr-3">
             <Hud
-              level={hero.level}
-              xpIntoLevel={hero.xpIntoLevel}
-              xpToNextLevel={hero.xpToNextLevel}
-              materials={materials}
+              nickname={user?.nickname ?? null}
+              soundBlocks={soundBlocks}
               conqueredCount={conqueredCount}
               totalMonsters={totalMonsters}
             />
