@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 import { useT } from "../i18n/I18nContext";
 import { useAuth } from "../context/AuthContext";
 import { getProfileSummary, updateProfile, clearLearningData } from "../api/profile";
 import type { ProfileSummaryResponse } from "../types/api";
 import { useSfxMuted } from "../hooks/useSfxMuted";
 import { useCountdownSpeed } from "../hooks/useCountdownSpeed";
+import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
 
 const AVATARS = ["👤", "👦", "👧", "🧒", "🧑", "🎓"];
 
@@ -237,7 +238,7 @@ export function ProfilePage() {
       {loadState.status === "success" && (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <StatCard
-            icon="🔷"
+            icon={<img src={coinUrl} alt="" width={20} height={20} className="pixelated inline-block" />}
             value={loadState.summary.soundBlocks}
             label={t("profile.soundBlocks")}
           />
@@ -363,7 +364,7 @@ export function ProfilePage() {
   );
 }
 
-function StatCard({ icon, value, label }: { icon: string; value: string | number; label: string }) {
+function StatCard({ icon, value, label }: { icon: ReactNode; value: string | number; label: string }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-3 text-center">
       <p className="text-xl leading-none mb-1">{icon}</p>

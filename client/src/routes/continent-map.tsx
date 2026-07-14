@@ -15,6 +15,7 @@ import { getProfileSummary } from "../api/profile";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 import carvedUrl from "../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
+import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
 
 const TITLE_H = 68;
 const TITLE_GAP = 8;
@@ -49,7 +50,9 @@ function computeLayout(): { metas: IslandLayoutMeta[]; totalH: number } {
 }
 
 // 2026-07-14 用户反馈原两层 Ribbon+Carved 堆叠"上下摆弄很丑"，改成单块木牌，
-// 内容收进一个面板：昵称 + 🔷音块余额 + 🚩已捕获 x/48。
+// 内容收进一个面板：昵称 + 🪙金币余额 + 🚩已捕获 x/48。
+// 同日：奖励物命名/图标在探险页 HUD(🔷 emoji)、战斗胜利结算(金币像素图标)、图鉴详情页(文案
+// "音块")三处不一致，用户确认统一叫"金币"、图标统一用现有的像素金币图(Icon_03.png)。
 // 原 Lv.x/经验条已按用户要求移除——等级系统目前不解锁任何东西(技能表是死代码、
 // 海盗湾胜利也不发经验)，展示这个数字纯属误导，参见 profile 页 autoJump 需求讨论。
 // 星星能量（原 💎 那个数字）背后是 starEnergy 森林商店，但前端从未做过商店页面，
@@ -74,8 +77,9 @@ function Hud({ nickname, soundBlocks, conqueredCount, totalMonsters }: HudProps)
           </span>
         )}
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold" style={{ color: "#6f6046" }}>
-            🔷{soundBlocks}
+          <span className="flex items-center gap-1 text-xs font-bold" style={{ color: "#6f6046" }}>
+            <img src={coinUrl} alt="" width={14} height={14} className="pixelated" />
+            {soundBlocks}
           </span>
           <span className="text-xs font-bold" style={{ color: "#6f6046" }}>
             🚩{conqueredCount}/{totalMonsters}
