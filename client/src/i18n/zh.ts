@@ -5,6 +5,7 @@ const zh = {
   "nav.forest": "我的岛",
   "nav.explore": "探险",
   "nav.challenge": "训练场",
+  "nav.battle": "海盗湾",
   "nav.collection": "图鉴",
 
   // Auth - shared
@@ -232,12 +233,32 @@ const zh = {
   "word.notFound": "单词未找到",
   "word.notFoundMessage": "这个单词不存在哦，我们换个看看？",
 
-  // Review → 再遇训练场 (S6)
-  "review.title": "再遇训练场",
-  "review.subtitle": "对着已经抓到的声音怪，再练一次耳朵吧！",
-  "review.empty": "还没抓到任何声音怪",
-  "review.emptyHint": "先去探索群岛，抓一只回来吧！",
-  "review.emptyCta": "去探索",
+  // 海盗湾 · 听辨 Boss 战 (S14)
+  "battle.title": "海盗湾",
+  "battle.subtitle": "打起来！用你的耳朵揍趴噪音海盗！",
+  "battle.emptyTitle": "海盗还不认识你",
+  "battle.emptyHint": "先去抓几只声音怪再来迎战！",
+  "battle.emptyCta": "去探险",
+  "battle.readyTitle": "准备好了吗？",
+  "battle.readyHint": "海盗船长在前方等你，听清楚再出招！",
+  "battle.startCta": "开始战斗",
+  "battle.bossName": "海盗船长",
+  "battle.critText": "会心一击！",
+  "battle.bossCounterHint": "海盗反击了！",
+  "battle.replay": "重听",
+  "battle.tapToListenHint": "👆 点一下听听看！",
+  "battle.victoryTitle": "海盗投降啦！",
+  "battle.victoryRewardsTitle": "本局收获",
+  "battle.victoryFirstBonusPrefix": "首胜额外奖励 ",
+  "battle.victoryFirstBonusSuffix": " 音块！",
+  "battle.victoryBackCta": "关闭",
+  "battle.defeatTitle": "海盗今天先饶你",
+  "battle.defeatHint": "别灰心，Boss 掉的血都保留着，再来一次！",
+  "battle.retryCta": "再来一次",
+  "battle.roundsOverTitle": "今天先打到这儿",
+  "battle.roundsOverHint": "Boss 的血都保留着，明天接着打！",
+  "battle.lockedTooltip": "先完成新手之旅",
+  "battle.loading": "海盗湾准备中…",
 
   // Stats
   "stats.weekActivity": "本周学习",

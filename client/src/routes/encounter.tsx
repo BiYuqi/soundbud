@@ -5,12 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useT } from "../i18n/I18nContext";
-import { useEncounter, type EncounterCandidate } from "../hooks/useEncounter";
+import { useEncounter } from "../hooks/useEncounter";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { useFtue } from "../context/FtueContext";
-import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
+import { useFloatingText, PopIn } from "../pixel/motion";
 import { sfx } from "../audio/sfx";
-import { MonsterSprite } from "../components/game/MonsterSprite";
+import { CandidateButton } from "../components/game/CandidateButton";
 import { CountdownRing } from "../components/game/CountdownRing";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { ALL_ISLANDS } from "../game/island-layouts";
@@ -19,16 +19,8 @@ import { regionTheme } from "../game/regions";
 import { computeCountdownSeconds } from "../game/config";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
-import bushUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Decorations/Bushes/Bushe1.png";
 import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
-import carvedUrl from "../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
 import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
-
-// Bushe1.png 是 1024×128 的 8 帧动画表(每帧 128×128),须按帧动画渲染,
-// 不能当整张静态图用 cover 铺(会把 8 帧横条硬塞进方块,画面错位)。
-const BUSH_FRAME = 128;
-const BUSH_SCALE = 1.4;
-const BUSH_DISPLAY = BUSH_FRAME * BUSH_SCALE;
 
 const PATCH_MASK: readonly string[] = [
   "GGGGGGGGGGGGG",
@@ -38,52 +30,6 @@ const PATCH_MASK: readonly string[] = [
   "GGGGGGGGGGGGG",
   "GGGGGGGGGGGGG",
 ];
-
-interface CandidateButtonProps {
-  candidate: EncounterCandidate;
-  disabled: boolean;
-  shakeToken: number | null;
-  onPick: (id: number) => void;
-}
-
-function CandidateButton({ candidate, disabled, shakeToken, onPick }: CandidateButtonProps) {
-  const inner = (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={() => onPick(candidate.phonemeId)}
-      className="relative flex flex-col items-center gap-2 border-0 bg-transparent p-2 disabled:opacity-60"
-    >
-      <div className="relative shrink-0 overflow-hidden" style={{ width: BUSH_DISPLAY, height: BUSH_DISPLAY }}>
-        <div
-          className="pixelated absolute left-0 top-0"
-          style={{
-            width: BUSH_FRAME,
-            height: BUSH_FRAME,
-            backgroundImage: `url("${bushUrl}")`,
-            animation: "ts-slide-1024 1.6s steps(8) infinite",
-            transform: `scale(${BUSH_SCALE})`,
-            transformOrigin: "top left",
-          }}
-        />
-        <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "translateY(-30px)" }}>
-          <MonsterSprite spriteKey={candidate.monsterSprite} size={BUSH_DISPLAY * 0.72} />
-        </div>
-      </div>
-      <div className="relative" style={{ width: 110, height: 36 }}>
-        <img src={carvedUrl} alt="" width={110} height={36} className="pixelated absolute inset-0" />
-        <span
-          className="absolute inset-x-0 text-center font-mono font-bold"
-          style={{ top: 7, fontSize: 20, color: "#6f6046" }}
-        >
-          {candidate.symbol}
-        </span>
-      </div>
-    </button>
-  );
-
-  return shakeToken != null ? <ShakeBox shakeKey={shakeToken}>{inner}</ShakeBox> : inner;
-}
 
 export function EncounterPage() {
   const { phonemeId: phonemeIdParam } = useParams();

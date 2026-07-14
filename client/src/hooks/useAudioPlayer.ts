@@ -12,6 +12,11 @@ export interface AudioPlayerControls {
   hasAudio: boolean;
   hasError: boolean;
   retry: () => void;
+  /** 浏览器自动播放策略拦截了这次 play() 请求(不是加载/解码失败,音频本身没问题,只是这次调用
+      不被判定为"用户直接触发")。调用方应据此给一个醒目的"点这里听"提示,而不是静默卡住——
+      海盗湾战斗页每回合自动播放,踩到这个策略的概率比其它页面高得多。真人点击触发的 play()
+      不受此策略影响,会正常播放成功。 */
+  autoplayBlocked: boolean;
 }
 
 export const SPEEDS = [1.0, 0.75];
@@ -23,11 +28,18 @@ export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): A
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [hasAudio, setHasAudio] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [speed, setSpeed] = useState(1.0);
   const [loop, setLoopState] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const loopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // S14 fix: bumped every time a new play/stop "takes over" the audio element. Any in-flight
+  // play() promise or `ended` handler captured from a stale takeover checks this before touching
+  // state, so a superseded call (e.g. auto-play effect + a hand click landing back-to-back) can't
+  // clobber the state a newer call already set — this is what caused the "audio randomly pauses"
+  // bug (a stale .catch() from an aborted play() was silently overwriting isPlaying).
+  const playTokenRef = useRef(0);
   const loopRef = useRef(loop);
   loopRef.current = loop;
   const speedRef = useRef(speed);
@@ -77,6 +89,7 @@ export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): A
     return () => {
       audio.removeEventListener("canplaythrough", onCanPlay);
       audio.removeEventListener("error", onError);
+      playTokenRef.current++; // invalidate any in-flight play() tied to the outgoing audioUrl
       audio.pause();
       audio.src = "";
       audioRef.current = null;
@@ -92,8 +105,12 @@ export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): A
     }
   }, [speed]);
 
-  // Stop and clean up loop timer
+  // Stop and clean up loop timer. Also bumps playTokenRef so any play() call currently "in
+  // flight" (its audio.play() promise not yet settled) becomes stale — its .then()/.catch()
+  // will see a mismatched token and skip touching state instead of clobbering whatever the
+  // newer call already set.
   const stopSource = useCallback(() => {
+    playTokenRef.current++;
     if (loopTimerRef.current) {
       clearTimeout(loopTimerRef.current);
       loopTimerRef.current = null;
@@ -110,13 +127,15 @@ export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): A
     if (!audio) return;
 
     stopSource();
+    const token = playTokenRef.current;
+    setAutoplayBlocked(false); // 这次调用(不管自动触发还是手动点击)先清掉上一次的拦截提示
 
     audio.playbackRate = speedRef.current;
     audio.currentTime = 0;
 
     const handleEnded = () => {
+      if (playTokenRef.current !== token) return;
       setIsPlaying(false);
-      audio.removeEventListener("ended", handleEnded);
       onEndedRef.current?.();
 
       if (loopRef.current) {
@@ -130,10 +149,21 @@ export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): A
     audio.addEventListener("ended", handleEnded, { once: true });
 
     audio.play().then(() => {
+      if (playTokenRef.current !== token) return;
       setIsPlaying(true);
-    }).catch(() => {
-      // Autoplay blocked — user needs to interact
+    }).catch((err) => {
+      if (playTokenRef.current !== token) return;
+      // AbortError = this play() request was interrupted by a newer pause()/play() call (e.g.
+      // the per-round auto-play effect firing right as the child taps the replay button) — the
+      // newer call already owns playback state, so this is not a real playback failure and must
+      // not stomp isPlaying/hasError. Any other error still degrades to "not playing" as before.
+      if (err instanceof DOMException && err.name === "AbortError") return;
       setIsPlaying(false);
+      // NotAllowedError = 浏览器自动播放策略拦截(这次 play() 没被判定为用户直接触发),
+      // 不是加载/解码失败,单独标记出来,调用方可以给"点这里听"这类提示,而不是当成播放失败。
+      if (err instanceof DOMException && err.name === "NotAllowedError") {
+        setAutoplayBlocked(true);
+      }
     });
   }, [stopSource]);
 
@@ -177,5 +207,6 @@ export function useAudioPlayer(audioUrl: string | null, onEnded?: () => void): A
     hasAudio,
     hasError,
     retry,
+    autoplayBlocked,
   };
 }

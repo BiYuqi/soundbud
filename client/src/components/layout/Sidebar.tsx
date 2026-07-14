@@ -3,20 +3,25 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useT, useLang } from "../../i18n/I18nContext";
 import { useAuth } from "../../context/AuthContext";
 import { useSfxMuted } from "../../hooks/useSfxMuted";
+import { useFtue } from "../../context/FtueContext";
 
 export function Sidebar() {
   const t = useT();
   const { lang, setLang } = useLang();
   const { logout } = useAuth();
   const navigate = useNavigate();
+  const ftue = useFtue();
   const [sfxMuted, setSfxMuted] = useSfxMuted();
   const [showLogout, setShowLogout] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
+  // S14 海盗湾:FTUE 未完成时锁定,不给点(避免新号还没摸清捕声/合成就先撞 Boss)。
+  const battleLocked = ftue.status !== "done";
+
   const navItems = [
     { to: "/base", icon: "🏠", label: t("nav.forest") },
     { to: "/learn", icon: "🗺️", label: t("nav.explore") },
-    { to: "/review", icon: "👂", label: t("nav.challenge") },
+    { to: "/battle", icon: "⚔️", label: t("nav.battle"), locked: battleLocked },
     { to: "/collection", icon: "📖", label: t("nav.collection") },
   ];
 
@@ -28,27 +33,45 @@ export function Sidebar() {
       </div>
 
       {/* Nav Items */}
-      {navItems.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          title={collapsed ? item.label : undefined}
-          className={({ isActive }) =>
-            `flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl transition-all duration-300 ${
+      {navItems.map((item) =>
+        item.locked ? (
+          <button
+            key={item.to}
+            type="button"
+            disabled
+            title={t("battle.lockedTooltip")}
+            className={`relative flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl text-gray-300 cursor-not-allowed ${
               collapsed ? "w-[56px]" : "w-[88px]"
-            } ${
-              isActive
-                ? "bg-primary-100 text-primary-600"
-                : "text-gray-400 hover:bg-gray-100"
-            }`
-          }
-        >
-          <span className="text-2xl">{item.icon}</span>
-          {!collapsed && (
-            <span className="text-xs font-semibold leading-tight">{item.label}</span>
-          )}
-        </NavLink>
-      ))}
+            }`}
+          >
+            <span className="text-2xl opacity-50">{item.icon}</span>
+            <span className="absolute top-1 right-2 text-xs">🔒</span>
+            {!collapsed && (
+              <span className="text-xs font-semibold leading-tight">{item.label}</span>
+            )}
+          </button>
+        ) : (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            title={collapsed ? item.label : undefined}
+            className={({ isActive }) =>
+              `flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl transition-all duration-300 ${
+                collapsed ? "w-[56px]" : "w-[88px]"
+              } ${
+                isActive
+                  ? "bg-primary-100 text-primary-600"
+                  : "text-gray-400 hover:bg-gray-100"
+              }`
+            }
+          >
+            <span className="text-2xl">{item.icon}</span>
+            {!collapsed && (
+              <span className="text-xs font-semibold leading-tight">{item.label}</span>
+            )}
+          </NavLink>
+        ),
+      )}
 
       <div className="mt-auto flex flex-col items-center gap-2 pb-2">
         {/* Profile */}

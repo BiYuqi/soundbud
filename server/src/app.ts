@@ -21,6 +21,7 @@ import storeRoutes from "./routes/store.js";
 import catchRoutes from "./routes/catch.js";
 import baseRoutes from "./routes/base.js";
 import speechRoutes from "./routes/speech.js";
+import battleRoutes from "./routes/battle.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -73,6 +74,7 @@ export async function createApp() {
   await app.register(catchRoutes, { prefix: "/api/catch" });
   await app.register(baseRoutes, { prefix: "/api/base" });
   await app.register(speechRoutes, { prefix: "/api/speech" });
+  await app.register(battleRoutes, { prefix: "/api/battle" });
 
   return app;
 }

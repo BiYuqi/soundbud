@@ -18,9 +18,10 @@ const CollectionDetailPage = lazy(() =>
   import("./routes/collection-detail").then((m) => ({ default: m.CollectionDetailPage })),
 );
 const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ default: m.WordDetailPage })));
-const ReviewPage = lazy(() => import("./routes/review").then((m) => ({ default: m.ReviewPage })));
 const ProfilePage = lazy(() => import("./routes/profile").then((m) => ({ default: m.ProfilePage })));
 const CollectionPage = lazy(() => import("./routes/collection").then((m) => ({ default: m.CollectionPage })));
+// S14 海盗湾:训练场 /review 整页改造,全屏不套 PageContainer(同 /learn)。
+const BattlePage = lazy(() => import("./routes/battle"));
 
 // Dev/preview — 大陆地图视觉样张(Tiny Swords 手工构图)
 const MapSamplePage = lazy(() => import("./routes/map-sample").then((m) => ({ default: m.MapSamplePage })));
@@ -80,7 +81,9 @@ function AppRoutes() {
         <Route path="/learn/tame/:phonemeId" element={<TamePage />} />
         <Route path="/learn/phoneme/:id" element={<PhonemeDetailRedirect />} />
         <Route path="/learn/word/:id" element={<PageContainer><WordDetailPage /></PageContainer>} />
-        <Route path="/review" element={<PageContainer><ReviewPage /></PageContainer>} />
+        <Route path="/battle" element={<BattlePage />} />
+        {/* 旧训练场路由 → 海盗湾(S14 整页改造) */}
+        <Route path="/review" element={<Navigate to="/battle" replace />} />
         <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
         <Route path="/collection" element={<PageContainer><CollectionPage /></PageContainer>} />
         <Route path="/collection/:phonemeId" element={<PageContainer><CollectionDetailPage /></PageContainer>} />

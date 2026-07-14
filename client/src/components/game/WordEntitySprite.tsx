@@ -78,10 +78,14 @@ export interface WordEntitySpriteProps {
   entityId?: number;
   onClick?: () => void;
   ariaLabel?: string;
+  /** 整体缩放倍数,默认 1(素材自带 displayW/H 原尺寸)。S14 战斗页军团站位区一屏预算紧张,
+   * 传更小值压缩体型(原生尺寸 48~112px 不等,站满几只很容易把卡片撑高)。 */
+  scale?: number;
 }
 
-export function WordEntitySprite({ word, grayscale, className, entityId, onClick, ariaLabel }: WordEntitySpriteProps) {
-  const asset = resolveWordSprite(word);
+export function WordEntitySprite({ word, grayscale, className, entityId, onClick, ariaLabel, scale = 1 }: WordEntitySpriteProps) {
+  const baseAsset = resolveWordSprite(word);
+  const asset = baseAsset && scale !== 1 ? { ...baseAsset, displayW: baseAsset.displayW * scale, displayH: baseAsset.displayH * scale } : baseAsset;
   const [clickTick, setClickTick] = useState(0);
   const [showHeart, setShowHeart] = useState(false);
 

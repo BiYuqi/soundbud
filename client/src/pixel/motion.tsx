@@ -55,10 +55,24 @@ export function useFloatingText() {
 }
 
 /** 屏幕/元素震动(受击反馈)。key 变化触发一次震动。 */
-export function ShakeBox({ shakeKey, children, intensity = 8 }: { shakeKey: number | string; children: ReactNode; intensity?: number }) {
+export function ShakeBox({
+  shakeKey,
+  children,
+  intensity = 8,
+  className,
+}: {
+  shakeKey: number | string;
+  children: ReactNode;
+  intensity?: number;
+  /** 透传给外层 motion.div,默认不设(不影响现有调用方)。海盗湾战斗页整屏震动那次调用需要
+      这层是 flex 容器,否则里面的 flex-1 布局(Boss 舞台吃满剩余高度)不会生效——motion.div
+      本身不带任何 display 属性,子元素的 flex-1 要靠父级真的是 flex 容器才有意义。 */
+  className?: string;
+}) {
   return (
     <motion.div
       key={shakeKey}
+      className={className}
       animate={{ x: [0, -intensity, intensity, -intensity * 0.6, intensity * 0.6, 0] }}
       transition={{ duration: 0.4, ease: "easeOut" }}
     >

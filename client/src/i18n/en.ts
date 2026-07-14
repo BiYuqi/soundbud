@@ -7,6 +7,7 @@ const en: Translations = {
   "nav.forest": "My Island",
   "nav.explore": "Adventure",
   "nav.challenge": "Training",
+  "nav.battle": "Pirate Bay",
   "nav.collection": "Codex",
 
   // Auth - shared
@@ -234,12 +235,32 @@ const en: Translations = {
   "word.notFound": "Word Not Found",
   "word.notFoundMessage": "This word doesn't exist. Let's try another!",
 
-  // Review → Training Ground (S6)
-  "review.title": "Training Ground",
-  "review.subtitle": "Practice your ear on sounds you've already caught!",
-  "review.empty": "No sound monsters caught yet",
-  "review.emptyHint": "Go explore the isles and catch one first!",
-  "review.emptyCta": "Explore",
+  // Pirate Bay · Listening Boss Battle (S14)
+  "battle.title": "Pirate Bay",
+  "battle.subtitle": "Fight time! Use your ears to beat the noisy pirates!",
+  "battle.emptyTitle": "The pirates don't know you yet",
+  "battle.emptyHint": "Go catch a few sound monsters before you challenge them!",
+  "battle.emptyCta": "Explore",
+  "battle.readyTitle": "Ready?",
+  "battle.readyHint": "The captain is waiting — listen closely before you strike!",
+  "battle.startCta": "Start Battle",
+  "battle.bossName": "Captain",
+  "battle.critText": "Critical Hit!",
+  "battle.bossCounterHint": "The pirate struck back!",
+  "battle.replay": "Replay",
+  "battle.tapToListenHint": "👆 Tap to listen!",
+  "battle.victoryTitle": "The pirates surrender!",
+  "battle.victoryRewardsTitle": "This Round's Haul",
+  "battle.victoryFirstBonusPrefix": "First win bonus +",
+  "battle.victoryFirstBonusSuffix": " sound blocks!",
+  "battle.victoryBackCta": "Close",
+  "battle.defeatTitle": "The pirates let you off today",
+  "battle.defeatHint": "No worries — the boss's damage is saved. Try again!",
+  "battle.retryCta": "Try Again",
+  "battle.roundsOverTitle": "That's enough for today",
+  "battle.roundsOverHint": "The boss's damage is saved — come back tomorrow!",
+  "battle.lockedTooltip": "Finish the tutorial first",
+  "battle.loading": "Setting sail for Pirate Bay…",
 
   // Stats
   "stats.weekActivity": "This Week",

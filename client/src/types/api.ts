@@ -533,6 +533,38 @@ export interface SpeechEvaluateResponse {
   word?: string;
 }
 
+// =====================
+// Battle — GET /api/battle/today · POST /api/battle/settle (S14)
+// =====================
+export interface BattleTodayResponse {
+  day: string;
+  bossMaxHp: number;
+  bossHp: number;
+  damageDealt: number;
+  wonToday: boolean;
+  victories: number;
+  caughtCount: number;
+  legion: Array<{ buildId: number; wordId: number; word: string }>;
+  phonemePool: Array<{ phonemeId: number; symbol: string; mastery: number }>;
+}
+
+export interface BattleSettleResponse {
+  bossMaxHp: number;
+  bossHp: number;
+  damageDealt: number;
+  victories: number;
+  justWon: boolean;
+  firstVictoryBonus: { phonemeId: number; blocks: number } | null;
+  rewards: Array<{
+    phonemeId: number;
+    correct: boolean;
+    blocksEarned: number;
+    mastery: number;
+    masteryLevel: number;
+    rewardCapped: boolean;
+  }>;
+}
+
 // Error
 export interface ApiError {
   error: {

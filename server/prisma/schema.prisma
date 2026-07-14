@@ -33,6 +33,7 @@ model User {
   achievements   Achievement[]
   builds         UserBuild[]
   orders         UserOrder[]
+  bossStates     UserBossState[]
 }
 
 // =====================
@@ -200,6 +201,22 @@ model UserOrder {
   createdAt DateTime @default(now())
 
   user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, day])
+}
+
+// =====================
+// UserBossState — 海盗湾每日 Boss 战状态(S14;damageDealt 当日持久化,今天没打完接着打)
+// =====================
+model UserBossState {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  day         String
+  damageDealt Int      @default(0)
+  victories   Int      @default(0)
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
 
   @@unique([userId, day])
 }
