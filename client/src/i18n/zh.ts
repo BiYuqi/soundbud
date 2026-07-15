@@ -112,8 +112,10 @@ const zh = {
   "tame.evaluating": "正在打分…",
   "tame.finish": "完成",
 
-  // Codex / 图鉴 (S4)
-  "collection.subtitle": "捕获 + 驯服声音怪，点亮你的图鉴！",
+  // Codex / 图鉴 (S4, S17 首页头部改版)
+  "collection.title": "声音图鉴",
+  "collection.caughtStat": "捕获",
+  "collection.tamedStat": "驯服",
   "collection.tamedBadge": "已驯服",
   "collection.twinBadge": "孪生",
   "collection.loading": "正在整理图鉴…",

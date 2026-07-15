@@ -44,6 +44,13 @@ function PhonemeDetailRedirect() {
   return <Navigate to={`/collection/${id}`} replace />;
 }
 
+// 旧 /learn/word/:id 重定向到新的 /collection/word/:id(S17 单词页迁入图鉴路由,全屏不套
+// PageContainer),手法同上。
+function WordDetailRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/collection/word/${id}`} replace />;
+}
+
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
   if (!isAuthenticated) {
@@ -80,12 +87,14 @@ function AppRoutes() {
         <Route path="/learn/encounter/:phonemeId" element={<EncounterPage />} />
         <Route path="/learn/tame/:phonemeId" element={<TamePage />} />
         <Route path="/learn/phoneme/:id" element={<PhonemeDetailRedirect />} />
-        <Route path="/learn/word/:id" element={<PageContainer><WordDetailPage /></PageContainer>} />
+        <Route path="/learn/word/:id" element={<WordDetailRedirect />} />
         <Route path="/battle" element={<BattlePage />} />
         {/* 旧训练场路由 → 海盗湾(S14 整页改造) */}
         <Route path="/review" element={<Navigate to="/battle" replace />} />
         <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
-        <Route path="/collection" element={<PageContainer><CollectionPage /></PageContainer>} />
+        {/* S17 图鉴三级页面:全屏不套 PageContainer(同 /learn /battle 写法) */}
+        <Route path="/collection" element={<CollectionPage />} />
+        <Route path="/collection/word/:id" element={<WordDetailPage />} />
         <Route path="/collection/:phonemeId" element={<CollectionDetailPage />} />
       </Route>
 

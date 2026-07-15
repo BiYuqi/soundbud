@@ -50,7 +50,7 @@ export function PhonemeBreakdown({ word, breakdown }: PhonemeBreakdownProps) {
             <button
               key={`${item.phonemeId}-${idx}`}
               type="button"
-              onClick={() => navigate(`/learn/phoneme/${item.phonemeId}`)}
+              onClick={() => navigate(`/collection/${item.phonemeId}`)}
               className={`inline-flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl
                           border-2 transition-all duration-200 cursor-pointer
                           hover:shadow-md hover:-translate-y-0.5 active:scale-95

@@ -141,14 +141,14 @@ export const DIPHTHONG_VALLEY_ISLAND: IslandDef = {
   staticDecos: [{ url: rock3Url, w: 64, h: 64, x: 660, y: 400 }],
   // S8 收尾:8 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠,离紫塔贴图无重叠)。
   habitatSlots: [
-    { x: 430, y: 186, labelX: 430, labelY: 207 },
-    { x: 289, y: 221, labelX: 289, labelY: 242 },
-    { x: 562, y: 255, labelX: 562, labelY: 276 },
-    { x: 646, y: 423, labelX: 646, labelY: 444 },
-    { x: 144, y: 436, labelX: 144, labelY: 457 },
-    { x: 518, y: 524, labelX: 518, labelY: 545 },
-    { x: 258, y: 567, labelX: 258, labelY: 418 },
-    { x: 386, y: 578, labelX: 386, labelY: 429 },
+    { x: 430, y: 186, labelX: 430, labelY: 157 },
+    { x: 289, y: 221, labelX: 289, labelY: 212 },
+    { x: 562, y: 255, labelX: 562, labelY: 236 },
+    { x: 646, y: 423, labelX: 570, labelY: 484 }, // 
+    { x: 144, y: 436, labelX: 590, labelY: 405 },
+    { x: 518, y: 524, labelX: 200, labelY: 325 },
+    { x: 258, y: 567, labelX: 220, labelY: 390 },
+    { x: 386, y: 578, labelX: 255, labelY: 445 },
   ],
   connectorX: 384,
 };
@@ -177,12 +177,12 @@ export const PLOSIVE_VOLCANO_ISLAND: IslandDef = {
   ],
   // S8 收尾:6 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠)。
   habitatSlots: [
-    { x: 126, y: 249, labelX: 126, labelY: 270 },
-    { x: 450, y: 250, labelX: 450, labelY: 271 },
-    { x: 105, y: 418, labelX: 105, labelY: 439 },
-    { x: 502, y: 422, labelX: 502, labelY: 443 },
-    { x: 234, y: 497, labelX: 234, labelY: 348 },
-    { x: 371, y: 518, labelX: 371, labelY: 369 },
+    { x: 126, y: 249, labelX: 126, labelY: 230 },
+    { x: 450, y: 250, labelX: 140, labelY: 281 },
+    { x: 105, y: 418, labelX: 225, labelY: 389 },
+    { x: 552, y: 422, labelX: 352, labelY: 389 },
+    { x: 234, y: 527, labelX: 344, labelY: 218 },
+    { x: 371, y: 518, labelX: 431, labelY: 249 },
   ],
   connectorX: 288,
 };
@@ -213,13 +213,13 @@ export const FRICATIVE_DESERT_ISLAND: IslandDef = {
   ],
   // S8 收尾:10 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠)。
   habitatSlots: [
-    { x: 220, y: 184, labelX: 220, labelY: 205 },
-    { x: 741, y: 186, labelX: 741, labelY: 207 },
-    { x: 612, y: 187, labelX: 612, labelY: 208 },
-    { x: 348, y: 191, labelX: 348, labelY: 212 },
-    { x: 91, y: 262, labelX: 91, labelY: 283 },
-    { x: 869, y: 263, labelX: 869, labelY: 284 },
-    { x: 232, y: 388, labelX: 232, labelY: 239 },
+    { x: 220, y: 184, labelX: 220, labelY: 175 }, // f
+    { x: 741, y: 186, labelX: 221, labelY: 247 }, // v
+    { x: 612, y: 187, labelX: 612, labelY: 175 }, // θ
+    { x: 348, y: 191, labelX: 348, labelY: 175 }, // ð
+    { x: 91, y: 262, labelX: 441, labelY: 305 }, // s
+    { x: 869, y: 263, labelX: 475, labelY: 350 }, // z
+    { x: 232, y: 388, labelX: 742, labelY: 175 }, // ʃ
     { x: 612, y: 388, labelX: 612, labelY: 239 },
     { x: 740, y: 388, labelX: 740, labelY: 239 },
     { x: 360, y: 391, labelX: 360, labelY: 242 },
@@ -254,12 +254,12 @@ export const AFFRICATE_CANYON_ISLAND: IslandDef = {
   ],
   // S8 收尾:6 点脚本化重排(像素级校验无 bush-bush/bush-label 重叠,离黑塔贴图无重叠)。
   habitatSlots: [
-    { x: 601, y: 187, labelX: 601, labelY: 208 },
-    { x: 472, y: 248, labelX: 472, labelY: 269 },
-    { x: 711, y: 321, labelX: 711, labelY: 342 },
-    { x: 583, y: 387, labelX: 583, labelY: 238 },
-    { x: 279, y: 185, labelX: 279, labelY: 206 },
-    { x: 262, y: 386, labelX: 262, labelY: 237 },
+    { x: 601, y: 187, labelX: 331, labelY: 286 },
+    { x: 472, y: 248, labelX: 504, labelY: 286 },
+    { x: 711, y: 321, labelX: 630, labelY: 222 }, // dr
+    { x: 583, y: 387, labelX: 633, labelY: 168 }, //tr 
+    { x: 279, y: 185, labelX: 259, labelY: 166 },
+    { x: 262, y: 386, labelX: 212, labelY: 235 },
   ],
   connectorX: 416,
 };
@@ -283,9 +283,9 @@ export const NASAL_SWAMP_ISLAND: IslandDef = {
   staticDecos: [{ url: rock2Url, w: 64, h: 64, x: 480, y: 200 }],
   // S8 收尾:3 点脚本化重排(像素级校验无重叠)。
   habitatSlots: [
-    { x: 345, y: 188, labelX: 345, labelY: 209 },
-    { x: 455, y: 325, labelX: 455, labelY: 346 },
-    { x: 323, y: 389, labelX: 323, labelY: 240 },
+    { x: 345, y: 188, labelX: 145, labelY: 285 },
+    { x: 455, y: 325, labelX: 200, labelY: 326 },
+    { x: 323, y: 389, labelX: 363, labelY: 270 },
   ],
   connectorX: 288,
 };
@@ -316,9 +316,9 @@ export const APPROXIMANT_FOREST_ISLAND: IslandDef = {
   staticDecos: [{ url: rock1Url, w: 64, h: 64, x: 80, y: 250 }],
   // S8 收尾:3 点脚本化重排(像素级校验无重叠)。
   habitatSlots: [
-    { x: 454, y: 257, labelX: 454, labelY: 278 },
+    { x: 454, y: 257, labelX: 288, labelY: 268 },
     { x: 210, y: 636, labelX: 210, labelY: 487 },
-    { x: 372, y: 642, labelX: 372, labelY: 493 },
+    { x: 372, y: 642, labelX: 372, labelY: 487 },
   ],
   connectorX: 288,
 };

@@ -14,6 +14,8 @@ export interface CodexEntryProps {
   tamedLabel: string;
   twinLabel?: string;
   showTwinBadge?: boolean;
+  /** "sm" = 紧凑档(S17 图鉴首页单屏用):缩小 sprite/徽章、省略怪名(靠 title 悬浮提示)。默认 "md" 维持原样。 */
+  size?: "sm" | "md";
   onClick: () => void;
 }
 
@@ -25,24 +27,31 @@ export function CodexEntry({
   tamedLabel,
   twinLabel,
   showTwinBadge,
+  size = "md",
   onClick,
 }: CodexEntryProps) {
   const isUncaught = state === "uncaught";
+  const isCompact = size === "sm";
+  const spritePx = isCompact ? 40 : 56;
+  const badgeMainPx = isCompact ? 16 : 22;
+  const badgeTwinPx = isCompact ? 13 : 18;
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className="relative flex flex-col items-center gap-1 rounded-xl border border-black/10 bg-white/70 py-3
-                 shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+      title={isCompact && !isUncaught ? (name ?? undefined) : undefined}
+      className={`relative flex flex-col items-center rounded-xl border border-black/10 bg-white/70
+                 shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md active:scale-95
+                 ${isCompact ? "gap-0.5 px-1 py-1.5" : "gap-1 py-3"}`}
     >
       {state === "tamed" && (
         <img
           src={shieldBadgeUrl}
           alt={tamedLabel}
           title={tamedLabel}
-          width={22}
-          height={22}
+          width={badgeMainPx}
+          height={badgeMainPx}
           className="pixelated absolute -right-1.5 -top-1.5 z-10 drop-shadow"
         />
       )}
@@ -51,21 +60,25 @@ export function CodexEntry({
           src={twinBadgeUrl}
           alt={twinLabel ?? ""}
           title={twinLabel}
-          width={18}
-          height={18}
+          width={badgeTwinPx}
+          height={badgeTwinPx}
           className="pixelated absolute -bottom-1 -left-1 z-10 drop-shadow"
         />
       )}
 
       <div
-        style={isUncaught ? { filter: "brightness(0) opacity(0.55)" } : undefined}
-        className="flex h-14 w-14 items-center justify-center"
+        style={{ width: spritePx, height: spritePx, ...(isUncaught ? { filter: "brightness(0) opacity(0.55)" } : {}) }}
+        className="flex items-center justify-center"
       >
-        <MonsterSprite spriteKey={monsterSprite} size={56} bob={false} />
+        <MonsterSprite spriteKey={monsterSprite} size={spritePx} bob={false} />
       </div>
 
-      <span className="font-mono text-sm font-bold text-land-700">{isUncaught ? "?" : symbol}</span>
-      {!isUncaught && name && <span className="max-w-[80px] truncate text-[11px] text-land-500">{name}</span>}
+      <span className={`font-mono font-bold text-land-700 ${isCompact ? "text-xs" : "text-sm"}`}>
+        {isUncaught ? "?" : symbol}
+      </span>
+      {!isCompact && !isUncaught && name && (
+        <span className="max-w-[80px] truncate text-[11px] text-land-500">{name}</span>
+      )}
     </button>
   );
 }

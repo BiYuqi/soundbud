@@ -1,10 +1,19 @@
+// S17 单词页重写 —— 全屏水面背景 + PixelCard(同 collection-detail 手法),路由迁到
+// /collection/word/:id(旧 /learn/word/:id 保留 Navigate 重定向,见 App.tsx)。
+// 上:返回(history back,退化到 /collection);中上:单词主卡一行排开;
+// 中:拼音块分解(点音标块跳图鉴详情);下:相关词(最小对立对)横排卡片。
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { getWord } from "../api/words";
 import type { WordDetail as WordDetailType } from "../types/api";
 import { useT } from "../i18n/I18nContext";
 import { PhonemeBreakdown } from "../components/phoneme/PhonemeBreakdown";
 import { AudioPlayer } from "../components/phoneme/AudioPlayer";
+import { PixelCard } from "../components/ui/PixelCard";
+
+import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
+
+const bgStyle = { backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" } as const;
 
 export function WordDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -65,14 +74,19 @@ export function WordDetailPage() {
     };
   }, [wordId, t]);
 
+  function goBack() {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/collection");
+    }
+  }
+
   // ─── Loading ──────────────────────────────────────────
   if (isLoading) {
     return (
-      <div className="space-y-6 animate-pulse">
-        <div className="h-8 bg-gray-200 rounded-xl w-32" />
-        <div className="h-40 bg-gray-200 rounded-2xl" />
-        <div className="h-32 bg-gray-200 rounded-2xl" />
-        <div className="h-48 bg-gray-200 rounded-2xl" />
+      <div className="relative flex h-full w-full items-center justify-center" style={bgStyle}>
+        <span className="animate-bounce text-4xl">📖</span>
       </div>
     );
   }
@@ -80,19 +94,19 @@ export function WordDetailPage() {
   // ─── 404 ──────────────────────────────────────────────
   if (is404) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center">
-        <span className="text-6xl mb-4">📖</span>
-        <h1 className="text-2xl font-bold text-gray-700 mb-2">
+      <div className="relative flex h-full w-full flex-col items-center justify-center gap-3" style={bgStyle}>
+        <span className="text-5xl">📖</span>
+        <p className="text-lg font-bold text-white" style={{ textShadow: "0 2px 0 rgba(24,52,60,0.6)" }}>
           {t("word.notFound")}
-        </h1>
-        <p className="text-gray-400 mb-6">{t("word.notFoundMessage")}</p>
-        <Link
-          to="/learn"
-          className="px-6 py-3 rounded-xl bg-primary-500 text-white font-semibold
-                     hover:bg-primary-600 transition-colors"
+        </p>
+        <p className="text-sm text-white/80">{t("word.notFoundMessage")}</p>
+        <button
+          type="button"
+          onClick={() => navigate("/collection")}
+          className="rounded-full bg-white/85 px-4 py-1.5 text-sm font-semibold text-land-700 shadow-sm backdrop-blur-sm"
         >
-          {t("detail.backToMap")}
-        </Link>
+          ← {t("collection.backToCodex")}
+        </button>
       </div>
     );
   }
@@ -100,15 +114,16 @@ export function WordDetailPage() {
   // ─── Error ────────────────────────────────────────────
   if (error || !word) {
     return (
-      <div className="rounded-2xl bg-red-50 border border-red-200 p-6 text-center">
-        <span className="text-4xl mb-2 block">⚠️</span>
-        <p className="text-lg font-bold text-red-600 mb-1">{t("error.oops")}</p>
-        <p className="text-sm text-red-400 mb-4">{error ?? t("error.loadFailed")}</p>
+      <div className="relative flex h-full w-full flex-col items-center justify-center gap-3" style={bgStyle}>
+        <span className="text-5xl">⚠️</span>
+        <p className="text-lg font-bold text-white" style={{ textShadow: "0 2px 0 rgba(24,52,60,0.6)" }}>
+          {t("error.oops")}
+        </p>
+        <p className="text-sm text-white/80">{error ?? t("error.loadFailed")}</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="px-5 py-2 rounded-xl bg-red-500 text-white font-semibold
-                     hover:bg-red-600 transition-colors cursor-pointer"
+          className="rounded-full bg-white/85 px-4 py-1.5 text-sm font-semibold text-land-700 shadow-sm backdrop-blur-sm"
         >
           {t("error.tryAgain")}
         </button>
@@ -118,132 +133,103 @@ export function WordDetailPage() {
 
   // ─── Success ──────────────────────────────────────────
   return (
-    <div className="space-y-6">
-      {/* ── Top navigation ── */}
-      <nav className="flex items-center gap-2">
+    <div className="relative flex h-full w-full flex-col items-center overflow-hidden" style={bgStyle}>
+      <div className="sticky top-3 z-50 flex w-full items-center px-4">
         <button
           type="button"
-          onClick={() => {
-            if (window.history.length > 1) {
-              navigate(-1);
-            } else {
-              navigate("/learn");
-            }
-          }}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-500
-                     hover:text-primary-600 transition-colors cursor-pointer"
+          onClick={goBack}
+          className="rounded-full bg-white/85 px-4 py-1.5 text-sm font-semibold text-land-700 shadow-sm backdrop-blur-sm"
         >
-          <span aria-hidden="true">←</span>
-          <span>{t("word.back")}</span>
+          ← {t("word.back")}
         </button>
-      </nav>
+      </div>
 
-      {/* ── Word hero card ── */}
-      <section className="bg-white rounded-2xl border-2 border-gray-200 p-6">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-          {/* Word image / emoji */}
-          <span className="text-7xl select-none" aria-hidden="true">
-            {word.image ?? "📖"}
-          </span>
-
-          {/* Word text + meaning */}
-          <div className="flex-1 text-center sm:text-left">
-            <h1 className="text-4xl font-extrabold text-gray-800 tracking-wide mb-1">
-              {word.word}
-            </h1>
-            {word.phonetic && (
-              <p className="text-lg text-primary-400 font-mono mb-1">{word.phonetic}</p>
-            )}
-            <p className="text-lg text-gray-400">{word.meaning}</p>
+      <div className="flex min-h-0 w-full flex-1 items-center justify-center px-6 py-3">
+        <PixelCard className="flex max-h-full w-[900px] max-w-[95vw] flex-col gap-4 overflow-hidden p-6">
+          {/* 单词主卡:emoji + 单词 + 音标 + 释义 + 播放,一行排开 */}
+          <div className="flex shrink-0 flex-wrap items-center gap-4 border-b border-gray-100 pb-4">
+            <span className="text-6xl" aria-hidden="true">
+              {word.image ?? "📖"}
+            </span>
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <h1 className="truncate text-3xl font-extrabold text-land-700">{word.word}</h1>
+              <div className="flex flex-wrap items-center gap-2">
+                {word.phonetic && (
+                  <span className="font-mono text-base text-primary-500">{word.phonetic}</span>
+                )}
+                <span className="text-sm text-gray-500">{word.meaning}</span>
+              </div>
+            </div>
+            {word.audioUrl && <AudioPlayer audioUrl={word.audioUrl} />}
           </div>
-        </div>
 
-        {/* Audio player */}
-        {word.audioUrl && (
-          <div className="mt-4 border-t border-gray-100 pt-4">
-            <AudioPlayer audioUrl={word.audioUrl} />
-          </div>
-        )}
-      </section>
+          {/* 拼音块分解 */}
+          {word.phonemeBreakdown.length > 0 && (
+            <div className="shrink-0">
+              <PhonemeBreakdown word={word.word} breakdown={word.phonemeBreakdown} />
+            </div>
+          )}
 
-      {/* ── Phoneme breakdown ── */}
-      {word.phonemeBreakdown.length > 0 && (
-        <section className="bg-white rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2">
-            <span>🔤</span>
-            <span>{t("word.breakdown")}</span>
-          </h2>
-          <PhonemeBreakdown word={word.word} breakdown={word.phonemeBreakdown} />
-        </section>
-      )}
-
-      {/* ── Minimal pairs / Related words ── */}
-      {word.minimalPairs.length > 0 && (
-        <section className="bg-white rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-700 mb-3 flex items-center gap-2">
-            <span>🔗</span>
-            <span>{t("word.relatedWords")}</span>
-          </h2>
-          <p className="text-sm text-gray-400 mb-4">{t("word.relatedHint")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {word.minimalPairs.map((pair, idx) => (
-              <div
-                key={`${pair.word}-${idx}`}
-                role="button"
-                tabIndex={0}
-                onClick={() => navigate(`/learn/word/${pair.id}`)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    navigate(`/learn/word/${pair.id}`);
-                  }
-                }}
-                className="flex items-center gap-3 bg-gray-50 rounded-xl p-3
-                           border border-gray-100 transition-all duration-200
-                           hover:bg-gray-100 hover:border-primary-300 hover:shadow-sm
-                           hover:-translate-y-0.5 active:scale-[0.98]
-                           cursor-pointer
-                           focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"
-              >
-                {/* Word + meaning */}
-                <div className="flex-1 min-w-0">
-                  <span className="text-lg font-bold text-gray-700">{pair.word}</span>
-                  <span className="text-xs text-gray-400 ml-2">{pair.meaning}</span>
-                </div>
-                {/* Shared phoneme tag */}
-                {pair.phoneme && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const breakdownItem = word.phonemeBreakdown.find(
-                        (b) => b.phoneme === pair.phoneme,
-                      );
-                      if (breakdownItem) {
-                        navigate(`/learn/phoneme/${breakdownItem.phonemeId}`);
+          {/* 相关词(最小对立对) */}
+          {word.minimalPairs.length > 0 && (
+            <div className="min-h-0 flex-1 overflow-y-auto border-t border-gray-100 pt-4">
+              <h2 className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-land-700">
+                <span>🔗</span>
+                <span>{t("word.relatedWords")}</span>
+              </h2>
+              <p className="mb-3 text-xs text-gray-400">{t("word.relatedHint")}</p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {word.minimalPairs.map((pair, idx) => (
+                  <div
+                    key={`${pair.word}-${idx}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => navigate(`/collection/word/${pair.id}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        navigate(`/collection/word/${pair.id}`);
                       }
                     }}
-                    className="inline-flex items-center px-2.5 py-1 rounded-full
-                               bg-primary-50 text-primary-600 text-xs font-semibold
-                               border border-primary-200
-                               hover:bg-primary-100 transition-colors cursor-pointer
-                               focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300
-                               shrink-0"
+                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-100 bg-white/70
+                               p-3 transition-all duration-200 hover:border-primary-300 hover:-translate-y-0.5
+                               hover:shadow-sm active:scale-[0.98]
+                               focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200"
                   >
-                    {pair.phoneme}
-                  </button>
-                )}
-                {/* Play audio */}
-                {pair.audioUrl && (
-                  <div className="shrink-0">
-                    <AudioPlayer audioUrl={pair.audioUrl} compact />
+                    <div className="min-w-0 flex-1">
+                      <span className="text-lg font-bold text-gray-700">{pair.word}</span>
+                      <span className="ml-2 text-xs text-gray-400">{pair.meaning}</span>
+                    </div>
+                    {pair.phoneme && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const breakdownItem = word.phonemeBreakdown.find((b) => b.phoneme === pair.phoneme);
+                          if (breakdownItem) {
+                            navigate(`/collection/${breakdownItem.phonemeId}`);
+                          }
+                        }}
+                        className="inline-flex shrink-0 items-center rounded-full border border-primary-200
+                                   bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-600
+                                   hover:bg-primary-100 transition-colors
+                                   focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300"
+                      >
+                        {pair.phoneme}
+                      </button>
+                    )}
+                    {pair.audioUrl && (
+                      <div className="shrink-0">
+                        <AudioPlayer audioUrl={pair.audioUrl} compact />
+                      </div>
+                    )}
                   </div>
-                )}
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
-      )}
+            </div>
+          )}
+        </PixelCard>
+      </div>
     </div>
   );
 }

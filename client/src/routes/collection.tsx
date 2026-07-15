@@ -1,6 +1,5 @@
-// S4 图鉴 remap —— 全部 48 只发音怪按 7 家族分组展示:
-// 未捕获=剪影、已捕获=彩色+名字、已驯服=加徽章;孪生对相邻摆放,双双捕获再加孪生徽章。
-// 文案全部走「捕获/驯服/叫声」框架,不用「学习/练习」。
+// S17 图鉴首页 —— 不规则草地岛(autotile 地形 tile 拼接),音标入口直接放在岛上。
+// 不画海、不搞建筑、不要装饰。7 个家族各一块草皮,PC 端一屏容纳。
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useT } from "../i18n/I18nContext";
@@ -8,12 +7,34 @@ import { getPhonemes } from "../api/phonemes";
 import { getForest } from "../api/forest";
 import type { PhonemeListItem, ConqueredMonster } from "../types/api";
 import { REGION_THEMES } from "../game/regions";
-import { withTwinsAdjacent, twinOf } from "../game/codexOrder";
-import { CodexEntry, type CodexEntryState } from "../components/game/CodexEntry";
+import { withTwinsAdjacent } from "../game/codexOrder";
+import { CollectionIsland } from "../components/game/CollectionIsland";
+import { COLLECTION_ISLANDS } from "../game/collection-islands";
+
+import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
+
+const COMPACT_BREAKPOINT_PX = 768;
+
+function useIsCompactViewport(): boolean {
+  const [isCompact, setIsCompact] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < COMPACT_BREAKPOINT_PX,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${COMPACT_BREAKPOINT_PX - 1}px)`);
+    const handler = () => setIsCompact(mq.matches);
+    handler();
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+  return isCompact;
+}
+
+const bgStyle = { backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" } as const;
 
 export function CollectionPage() {
   const t = useT();
   const navigate = useNavigate();
+  const isMobile = useIsCompactViewport();
   const [phonemes, setPhonemes] = useState<PhonemeListItem[]>([]);
   const [monsters, setMonsters] = useState<ConqueredMonster[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,9 +57,7 @@ export function CollectionPage() {
       }
     }
     load();
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [t]);
 
   const monsterMap = useMemo(() => new Map(monsters.map((m) => [m.phonemeId, m])), [monsters]);
@@ -47,75 +66,63 @@ export function CollectionPage() {
     () =>
       REGION_THEMES.map((theme) => ({
         theme,
+        island: COLLECTION_ISLANDS.find((i) => i.key === theme.key)!,
         items: withTwinsAdjacent(phonemes.filter((p) => p.region === theme.key)),
       })),
     [phonemes],
   );
 
-  function stateOf(phonemeId: number): CodexEntryState {
-    const m = monsterMap.get(phonemeId);
-    if (!m) return "uncaught";
-    return m.tamed ? "tamed" : "caught";
+  const totalTamed = monsters.filter((m) => m.tamed).length;
+
+  if (isLoading) {
+    return (
+      <div className="relative flex h-full w-full items-center justify-center" style={bgStyle}>
+        <span className="animate-bounce text-4xl">📖</span>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="relative flex h-full w-full items-center justify-center" style={bgStyle}>
+        <p className="rounded-full bg-white/85 px-4 py-2 text-sm font-semibold text-red-500 shadow-sm backdrop-blur-sm">
+          {error}
+        </p>
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-primary-600">{t("nav.collection")}</h1>
-        <p className="mt-1 text-lg text-gray-500">{t("collection.subtitle")}</p>
+    <div
+      className="relative flex h-full w-full flex-col items-center gap-4 overflow-y-auto p-4 md:overflow-hidden md:p-6"
+      style={bgStyle}
+    >
+      {/* 右上角迷你统计 */}
+      <div className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-xs font-semibold text-land-600 shadow-sm backdrop-blur-sm md:right-6 md:top-6">
+        <span>📖 {monsters.length}/{phonemes.length}</span>
+        <span className="text-land-300">·</span>
+        <span>🏆 {totalTamed}</span>
       </div>
 
-      {isLoading && (
-        <div className="flex items-center justify-center py-16">
-          <span className="animate-bounce text-4xl">📖</span>
-          <span className="ml-2 text-gray-400">{t("collection.loading")}</span>
-        </div>
-      )}
-
-      {error && !isLoading && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-          <p className="text-sm text-red-500">{error}</p>
-        </div>
-      )}
-
-      {!isLoading && !error && (
-        <div className="space-y-6">
-          {grouped.map(({ theme, items }) => (
-            <section key={theme.key} className="space-y-2">
-              <div
-                className="inline-flex items-center gap-2 rounded-full px-3 py-1.5"
-                style={{ backgroundColor: `${theme.accent}1a` }}
-              >
-                <span style={{ fontSize: 18 }}>{theme.emoji}</span>
-                <span className="text-sm font-bold" style={{ color: theme.accent }}>
-                  {t(`region.${theme.key}`)}
-                </span>
-                <span className="text-xs text-gray-400">
-                  {items.filter((p) => monsterMap.has(p.id)).length}/{items.length}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-                {items.map((p) => {
-                  const partner = twinOf(p, items);
-                  const showTwinBadge = !!partner && monsterMap.has(p.id) && monsterMap.has(partner.id);
-                  return (
-                    <CodexEntry
-                      key={p.id}
-                      symbol={p.symbol}
-                      monsterSprite={p.monsterSprite}
-                      state={stateOf(p.id)}
-                      name={monsterMap.get(p.id)?.spriteName ?? undefined}
-                      tamedLabel={t("collection.tamedBadge")}
-                      twinLabel={t("collection.twinBadge")}
-                      showTwinBadge={showTwinBadge}
-                      onClick={() => navigate(`/collection/${p.id}`)} />
-                  );
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
-      )}
+      {/* 7 块草地岛 */}
+      <div
+        className={
+          isMobile
+            ? "flex w-full flex-col items-center gap-6 pt-8"
+            : "flex w-full max-w-[1400px] flex-wrap items-start justify-center gap-x-6 gap-y-4 pt-6"
+        }
+      >
+        {grouped.map(({ theme, island, items }) => (
+          <CollectionIsland
+            key={theme.key}
+            island={island}
+            theme={theme}
+            items={items}
+            monsterMap={monsterMap}
+            onPick={(id) => navigate(`/collection/${id}`)}
+          />
+        ))}
+      </div>
     </div>
   );
 }

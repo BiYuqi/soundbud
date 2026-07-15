@@ -114,8 +114,10 @@ const en: Translations = {
   "tame.evaluating": "Scoring…",
   "tame.finish": "Done",
 
-  // Codex (S4)
-  "collection.subtitle": "Catch + tame sound monsters to fill your codex!",
+  // Codex (S4, S17 header revamp)
+  "collection.title": "Sound Codex",
+  "collection.caughtStat": "Caught",
+  "collection.tamedStat": "Tamed",
   "collection.tamedBadge": "Tamed",
   "collection.twinBadge": "Twins",
   "collection.loading": "Sorting the codex…",

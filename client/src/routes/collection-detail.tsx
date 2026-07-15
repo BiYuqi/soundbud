@@ -1,8 +1,8 @@
-// S4 图鉴详情(全屏改版)—— 与 /base /learn /battle 同族的全屏页,不套 PageContainer。
-// 上下结构:上排左音标+发音播放、右例词;下排口型视频,视频下方只留一句发音要点(不再单列发音要领模块)。
-// 底部一行放掌握度条 + 操作按钮。目标是 PC 端一屏内容纳完毕,不出现整页滚动条。
-// 未捕获时只显示剪影 + 锁定提示(「抓到了才解锁秘密」是本次改版的核心叙事),
-// 不提前泄露音频/口型/要领内容。旧 phoneme-detail.tsx 的内容由本页吸收。
+// S17 图鉴详情页重排 —— 核心目标:口型视频最大化(用户亲自指定,勿自行发挥)。
+// 不再套整页大卡片(同 /base /battle 的直铺手法):左侧是一张小尺寸信息面板(立绘/名字/
+// 家族chip、音标+播放、发音要点、例词、音块+行动按钮),右侧口型视频直接铺在水面背景上、
+// 不加卡片边框,靠宽度撑成全页视觉最大元素,正下方跟一条悬浮胶囊状掌握度条。
+// 信息内容不增不删,只是重排+换皮;未捕获态逻辑不动。
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useT } from "../i18n/I18nContext";
@@ -17,6 +17,8 @@ import { PixelCard } from "../components/ui/PixelCard";
 import { regionTheme } from "../game/regions";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
+
+const bgStyle = { backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" } as const;
 
 export function CollectionDetailPage() {
   const { phonemeId: idParam } = useParams();
@@ -66,9 +68,8 @@ export function CollectionDetailPage() {
 
   const isCaught = !!monster;
   const isTamed = monster?.tamed ?? false;
-  const accent = listItem ? regionTheme(listItem.region).accent : undefined;
-
-  const bgStyle = { backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" } as const;
+  const theme = listItem ? regionTheme(listItem.region) : undefined;
+  const accent = theme?.accent;
 
   if (isLoading) {
     return (
@@ -117,93 +118,110 @@ export function CollectionDetailPage() {
         )}
       </div>
 
-      <div className="flex min-h-0 w-full flex-1 items-center justify-center px-6 py-3">
-        <PixelCard
-          accent={accent}
-          className="flex max-h-full w-[1080px] max-w-[95vw] flex-col gap-4 overflow-hidden p-6"
-        >
-          {!isCaught ? (
-            <div className="flex flex-col items-center gap-4 py-6 text-center">
-              <div style={{ filter: "brightness(0) opacity(0.55)" }}>
-                <MonsterSprite spriteKey={listItem?.monsterSprite} size={96} />
+      {!isCaught ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+          <div style={{ filter: "brightness(0) opacity(0.55)" }}>
+            <MonsterSprite spriteKey={listItem?.monsterSprite} size={96} />
+          </div>
+          <p className="rounded-full bg-white/85 px-4 py-2 text-sm font-semibold text-gray-600 shadow-sm backdrop-blur-sm">
+            {t("collection.lockedHint")}
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate(`/learn/encounter/${id}`)}
+            className="rounded-xl bg-primary-500 px-6 py-2.5 font-semibold text-white shadow-md hover:bg-primary-600"
+          >
+            {t("collection.goEncounter")}
+          </button>
+        </div>
+      ) : (
+        <div className="flex min-h-0 w-full flex-1 items-center justify-center gap-8 px-8 py-4">
+          {/* 左:小尺寸信息面板(立绘/名字/家族chip、音标+播放、发音要点、例词、音块+行动按钮) */}
+          <PixelCard
+            accent={accent}
+            className="flex max-h-full w-[380px] shrink-0 flex-col gap-3 overflow-hidden p-5"
+          >
+            <div className="flex shrink-0 items-center gap-3">
+              <MonsterSprite spriteKey={listItem?.monsterSprite} size={56} bob />
+              <div className="flex min-w-0 flex-col gap-1">
+                {monster?.spriteName && (
+                  <span className="truncate font-bold text-land-700">{monster.spriteName}</span>
+                )}
+                {theme && listItem && (
+                  <span
+                    className="inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold"
+                    style={{ backgroundColor: `${theme.accent}1a`, color: theme.accent }}
+                  >
+                    <span>{theme.emoji}</span>
+                    <span>{t(`region.${listItem.region}`)}</span>
+                  </span>
+                )}
               </div>
-              <p className="text-gray-500">{t("collection.lockedHint")}</p>
-              <button
-                type="button"
-                onClick={() => navigate(`/learn/encounter/${id}`)}
-                className="rounded-xl bg-primary-500 px-6 py-2.5 font-semibold text-white hover:bg-primary-600"
-              >
-                {t("collection.goEncounter")}
-              </button>
             </div>
-          ) : (
-            <>
-              {/* 上:左音标 + 发音播放,右口型视频(最大化) */}
-              <div className="grid min-h-0 flex-[3] grid-cols-2 gap-8">
-                <div className="flex flex-col items-center justify-center gap-3">
-                  <MonsterSprite spriteKey={listItem?.monsterSprite} size={88} bob />
-                  <span className="font-mono text-5xl font-bold text-primary-600">{detail.symbol}</span>
-                  <AudioPlayer audioUrl={audioUrl} />
+
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="font-mono text-3xl font-bold text-primary-600">{detail.symbol}</span>
+              <AudioPlayer audioUrl={audioUrl} />
+            </div>
+
+            {detail.pronunciationTips[0] && (
+              <p className="shrink-0 text-sm leading-snug text-gray-500">💡 {detail.pronunciationTips[0]}</p>
+            )}
+
+            <div className="min-h-0 flex-1 border-t border-gray-100 pt-3">
+              <RelatedWords words={detail.words} />
+            </div>
+
+            {monster && (
+              <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 pt-3">
+                <div className="flex items-center gap-1.5 whitespace-nowrap text-xs text-gray-500">
+                  <span>💠</span>
+                  <span>
+                    {t("collection.blocksLabel")}: {monster.soundBlocks}
+                  </span>
                 </div>
-                <div className="flex min-h-0 flex-col items-center justify-center gap-1.5 border-l border-gray-100 pl-8">
-                  <div className="w-full">
-                    <MouthShapeViewer mouthShapes={detail.mouthShapes} />
-                  </div>
-                  {detail.pronunciationTips[0] && (
-                    <p className="text-center text-xs leading-snug text-gray-500">💡 {detail.pronunciationTips[0]}</p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/learn/encounter/${id}`)}
+                    className="flex-1 whitespace-nowrap rounded-xl bg-primary-500 px-3 py-2 text-sm font-bold text-white hover:bg-primary-600"
+                  >
+                    {t("collection.reencounter")}
+                  </button>
+                  {!isTamed && (
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/learn/tame/${id}`)}
+                      className="flex-1 whitespace-nowrap rounded-xl bg-amber-400 px-3 py-2 text-sm font-bold text-white hover:bg-amber-500"
+                    >
+                      {t("collection.goTame")}
+                    </button>
                   )}
                 </div>
               </div>
+            )}
+          </PixelCard>
 
-              {/* 下:例词 */}
-              <div className="min-h-0 flex-1 border-t border-gray-100 pt-3">
-                <RelatedWords words={detail.words} />
-              </div>
-
-              {monster && (
-                <div className="flex items-center gap-4 border-t border-gray-100 pt-3">
-                  <div className="flex-1">
-                    <div className="mb-1 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-gray-600">{t("map.mastery")}</span>
-                      <span className="font-bold text-primary-600">{monster.mastery}%</span>
-                    </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100">
-                      <div
-                        className="h-full rounded-full bg-primary-400 transition-all"
-                        style={{ width: `${Math.min(100, monster.mastery)}%` }}
-                      />
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 whitespace-nowrap text-xs text-gray-500">
-                    <span>💠</span>
-                    <span>
-                      {t("collection.blocksLabel")}: {monster.soundBlocks}
-                    </span>
-                  </div>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/learn/encounter/${id}`)}
-                      className="whitespace-nowrap rounded-xl bg-primary-500 px-4 py-2 text-sm font-bold text-white hover:bg-primary-600"
-                    >
-                      {t("collection.reencounter")}
-                    </button>
-                    {!isTamed && (
-                      <button
-                        type="button"
-                        onClick={() => navigate(`/learn/tame/${id}`)}
-                        className="whitespace-nowrap rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-white hover:bg-amber-500"
-                      >
-                        {t("collection.goTame")}
-                      </button>
-                    )}
-                  </div>
+          {/* 右:口型视频直接铺在水面背景上(不加卡片边框),靠宽度撑成全页视觉最大元素 */}
+          <div className="flex min-h-0 max-w-[52vw] flex-1 flex-col items-center gap-3">
+            <div className="w-full max-w-[860px]" style={{ filter: "drop-shadow(0 6px 0 rgba(24,52,60,0.25))" }}>
+              <MouthShapeViewer mouthShapes={detail.mouthShapes} />
+            </div>
+            {monster && (
+              <div className="flex w-full max-w-[860px] items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-xs shadow-sm backdrop-blur-sm">
+                <span className="whitespace-nowrap font-semibold text-gray-600">{t("map.mastery")}</span>
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-200">
+                  <div
+                    className="h-full rounded-full bg-primary-400 transition-all"
+                    style={{ width: `${Math.min(100, monster.mastery)}%` }}
+                  />
                 </div>
-              )}
-            </>
-          )}
-        </PixelCard>
-      </div>
+                <span className="whitespace-nowrap font-bold text-primary-600">{monster.mastery}%</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
