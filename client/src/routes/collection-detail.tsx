@@ -160,8 +160,8 @@ export function CollectionDetailPage() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              <span className="font-mono text-3xl font-bold text-primary-600">{detail.symbol}</span>
-              <AudioPlayer audioUrl={audioUrl} />
+              <span className="font-mono text-2xl font-bold text-primary-600">{detail.symbol}</span>
+              <AudioPlayer audioUrl={audioUrl} size="md" />
             </div>
 
             {detail.pronunciationTips[0] && (

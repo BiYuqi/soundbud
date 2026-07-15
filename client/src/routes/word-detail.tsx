@@ -198,6 +198,9 @@ export function WordDetailPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <span className="text-lg font-bold text-gray-700">{pair.word}</span>
+                      {pair.phonetic && (
+                        <span className="ml-1.5 font-mono text-sm text-primary-500">{pair.phonetic}</span>
+                      )}
                       <span className="ml-2 text-xs text-gray-400">{pair.meaning}</span>
                     </div>
                     {pair.phoneme && (
@@ -211,7 +214,7 @@ export function WordDetailPage() {
                           }
                         }}
                         className="inline-flex shrink-0 items-center rounded-full border border-primary-200
-                                   bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-600
+                                   bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-500
                                    hover:bg-primary-100 transition-colors
                                    focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300"
                       >
@@ -220,7 +223,7 @@ export function WordDetailPage() {
                     )}
                     {pair.audioUrl && (
                       <div className="shrink-0">
-                        <AudioPlayer audioUrl={pair.audioUrl} compact />
+                        <AudioPlayer audioUrl={pair.audioUrl} size="sm" />
                       </div>
                     )}
                   </div>

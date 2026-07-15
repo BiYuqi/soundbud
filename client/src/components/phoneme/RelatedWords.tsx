@@ -46,7 +46,7 @@ export function RelatedWords({ words }: RelatedWordsProps) {
               )}
               <span className="text-[10px] text-gray-400">{w.meaning}</span>
             </button>
-            {w.audio && <AudioPlayer audioUrl={w.audio} compact />}
+            {w.audio && <AudioPlayer audioUrl={w.audio} size="sm" />}
           </div>
         ))}
       </div>

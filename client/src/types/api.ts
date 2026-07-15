@@ -110,6 +110,7 @@ export interface MinimalPair {
   word: string;
   meaning: string;
   phoneme: string;
+  phonetic: string | null;
   audioUrl: string;
 }
 

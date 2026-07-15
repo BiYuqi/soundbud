@@ -115,6 +115,7 @@ export default async function wordRoutes(fastify: FastifyInstance): Promise<void
           word: rw.word,
           meaning: rw.meaning,
           phoneme: commonLink?.phoneme.symbol ?? null,
+          phonetic: rw.phonetic ?? null,
           audioUrl: rw.audio ?? null,
         };
       });

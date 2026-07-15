@@ -134,7 +134,7 @@ const APPROXIMANT_SLOTS: SlotDef[] = [
 ];
 
 export const COLLECTION_ISLANDS: readonly CollectionIslandDef[] = [
-  { key: "vowel_plains", mask: VOWEL_MASK, tilemapUrl: tilemap1Url, slots: VOWEL_SLOTS },
+  { key: "vowel_plains", mask: VOWEL_MASK, tilemapUrl: tilemap3Url, slots: VOWEL_SLOTS },
   { key: "diphthong_valley", mask: DIPHTHONG_MASK, tilemapUrl: tilemap3Url, slots: DIPHTHONG_SLOTS },
   { key: "plosive_volcano", mask: PLOSIVE_MASK, tilemapUrl: tilemap1Url, slots: PLOSIVE_SLOTS },
   { key: "fricative_desert", mask: FRICATIVE_MASK, tilemapUrl: tilemap4Url, slots: FRICATIVE_SLOTS },
