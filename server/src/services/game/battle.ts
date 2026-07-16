@@ -7,7 +7,7 @@
 // =====================================================================
 import prisma from "../../db.js";
 import { settleCatch } from "./catch.js";
-import { getBaseData } from "./forge.js";
+import { LEGION_MAX_ACTIVE } from "./economy.js";
 
 // 血量池按用户反馈翻倍(80→160 / 5→10):原数值下正常强度一次战斗会话(~15 回合,连击/暴击
 // 每回合均伤 10~20)就能把 Boss 打空,当天打完就再没有正式挑战可打,只能看着空血条——见
@@ -55,7 +55,8 @@ export interface BattleTodayResult {
   wonToday: boolean;
   victories: number;
   caughtCount: number;
-  legion: Array<{ buildId: number; wordId: number; word: string }>;
+  /** S18.2:军团改源为已驯服音标怪(原为已合成单词实体,合成台已退役)。 */
+  legion: Array<{ phonemeId: number; symbol: string }>;
   phonemePool: Array<{ phonemeId: number; symbol: string; mastery: number }>;
 }
 
@@ -63,9 +64,8 @@ export interface BattleTodayResult {
 export async function getTodayBattle(userId: number): Promise<BattleTodayResult> {
   const day = todayDate();
 
-  const [snapshot, baseData, userPhonemes] = await Promise.all([
+  const [snapshot, userPhonemes] = await Promise.all([
     loadBossState(userId, day),
-    getBaseData(userId),
     prisma.userPhoneme.findMany({
       where: { userId, isCollected: true },
       include: { phoneme: { select: { symbol: true } } },
@@ -76,9 +76,11 @@ export async function getTodayBattle(userId: number): Promise<BattleTodayResult>
   const bossHp = Math.max(0, snapshot.bossMaxHp - snapshot.damageDealt);
   const wonToday = snapshot.bossMaxHp > 0 && snapshot.damageDealt >= snapshot.bossMaxHp;
 
-  const legion = baseData.builds
-    .slice(0, 6)
-    .map((b) => ({ buildId: b.id, wordId: b.wordId, word: b.word }));
+  // 军团 = 已驯服音标怪(tamed),数量封顶 LEGION_MAX_ACTIVE(见 economy.ts 推导注释)。
+  const legion = userPhonemes
+    .filter((up) => up.tamed)
+    .slice(0, LEGION_MAX_ACTIVE)
+    .map((up) => ({ phonemeId: up.phonemeId, symbol: up.phoneme.symbol }));
 
   const phonemePool = userPhonemes.map((up) => ({
     phonemeId: up.phonemeId,

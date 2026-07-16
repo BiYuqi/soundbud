@@ -7,17 +7,17 @@ export default async function profileRoutes(fastify: FastifyInstance): Promise<v
   fastify.addHook("preHandler", authHook);
 
   // GET /api/profile/summary — profile 页一屏所需的 v2 聚合数据（S16）
+  // S18：合成台退役，builds 统计随之摘除（见 docs/tasks/s18-forge-sunset.md 18.1）
   fastify.get("/summary", async (request, reply) => {
     const userId = request.userId;
 
-    const [soundBlocksAgg, codexCollected, codexTotal, baseBuilds, battleAgg, achievements] =
+    const [soundBlocksAgg, codexCollected, codexTotal, battleAgg, achievements] =
       await Promise.all([
         // 音块总量：跟 base 页 SoundBlockBackpack 的 total 是同一个口径（各音标 soundBlocks 求和），
         // 不是 User.starEnergy（那是森林商店用的另一套「星星能量」货币，两者不能混用）
         prisma.userPhoneme.aggregate({ where: { userId }, _sum: { soundBlocks: true } }),
         prisma.userPhoneme.count({ where: { userId, isCollected: true } }),
         prisma.phoneme.count(),
-        prisma.userBuild.count({ where: { userId } }),
         prisma.userBossState.aggregate({ where: { userId }, _sum: { victories: true } }),
         achievement.getAchievements(userId),
       ]);
@@ -25,7 +25,6 @@ export default async function profileRoutes(fastify: FastifyInstance): Promise<v
     return reply.send({
       soundBlocks: soundBlocksAgg._sum.soundBlocks ?? 0,
       codex: { collected: codexCollected, total: codexTotal },
-      base: { builds: baseBuilds },
       battle: { victories: battleAgg._sum.victories ?? 0 },
       achievements: { unlocked: achievements.unlockedCount, total: achievements.total },
     });

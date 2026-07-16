@@ -26,10 +26,21 @@ export const MASTERY_PER_TIER: Record<1 | 2 | 3, number> = { 1: 5, 2: 10, 3: 15 
 /** 达到「已完成」学习状态（LearningProgress.status）的掌握度门槛。 */
 export const MASTERY_COMPLETED_THRESHOLD = 80;
 
-/** S13.3 小客人订单交付奖励:该词每个不同音标各发放的音块数。每天最多 1 单天然防刷。 */
-export const ORDER_REWARDS = {
-  PER_PHONEME_BLOCKS: 2,
-} as const;
+/**
+ * S18.2 军团改源(原=已合成单词实体,合成台退役后改为已驯服音标怪 UserPhoneme.tamed)。
+ * 军团加伤公式沿用前端 legionDamage = legion.length * BATTLE_CONFIG.LEGION_AUTO_DAMAGE(1)
+ * (client/src/game/battleConfig.ts,数值本身不改),这里只限定同时生效的军团数量上限,
+ * 避免驯服数一路涨到 48 时军团伤害线性失控压过听辨主伤。推导：
+ * 1) 改动前 legion 取自 builds.slice(0, 6)——8 个 MVP 配方词，老玩家典型进度下最多也就
+ *    造出 6~8 个实体，早已顶到这个硬编码的 6 上限，即"改动前 8-10 个实体的加伤"实际就是
+ *    封顶值 6，不是随实体数线性增长。
+ * 2) 沿用同一个上限 6：驯服数 ≥6 时（典型进度 10-15 只，含在内）legionDamage 恒为 6，
+ *    与改动前数值严格一致，玩家感知不到差异。
+ * 3) 满驯服 48 只时同样封顶在 6：典型回合玩家伤害 = BASE_DAMAGE(6) + 连击加成（稳态平均
+ *    2~3）≈8~9，legionDamage 占比 6/(6+8)≈43%~6/(6+9)=40%，落在"不超过~40%"目标区间
+ *    （首回合尚无连击时的极端下限不纳入此目标，那是罕见的瞬时状态）。
+ */
+export const LEGION_MAX_ACTIVE = 6;
 
 // =====================================================================
 // S6 已核对，数值维持不变。理由：

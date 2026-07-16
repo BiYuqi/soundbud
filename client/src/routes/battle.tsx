@@ -158,7 +158,7 @@ interface BossSpriteProps {
   displayH: number;
 }
 
-/** Boss 精灵(Tiny Swords Red Lancer)—— 与 CandidateButton/WordEntitySprite 同款
+/** Boss 精灵(Tiny Swords Red Lancer)—— 与 CandidateButton 同款
  * "帧尺寸容器 + scale + steps() 位移动画"裁帧手法,不用 <img> 缩放变形;区别在于内层容器
  * 尺寸不是整帧 320×320,而是 BOSS_CROP_W×H 的裁剪窗口(见上方常量注释)——CSS background
  * 只在元素自身盒子范围内绘制,窗口外的透明留白天然不进渲染,不需要额外一层裁剪容器。

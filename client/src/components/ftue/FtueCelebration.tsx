@@ -1,4 +1,4 @@
-// FTUE step 5 —— 首个词合成成功后的结束庆祝提示,2 秒后自动消失并把 FTUE 状态设为 done。
+// FTUE step 4(结束庆祝,S18 起驯服完成后直接进这一步)—— 2 秒后自动消失并把 FTUE 状态设为 done。
 import { useEffect } from "react";
 import { PopIn } from "../../pixel/motion";
 import { useT } from "../../i18n/I18nContext";
@@ -10,7 +10,7 @@ const AUTO_DISMISS_MS = 2000;
 export function FtueCelebration() {
   const t = useT();
   const ftue = useFtue();
-  const active = ftue.status === "active" && ftue.step === 5;
+  const active = ftue.status === "active" && ftue.step === 4;
 
   useEffect(() => {
     if (!active) return;

@@ -1,15 +1,15 @@
 // S6 FTUE(新手引导)状态机 —— 纯前端判断 + localStorage 记忆,不加数据库字段。
-// 首次挂载(仅老账号/新账号未定时)调一次 GET /api/forest + GET /api/base:
-// monsters 和 builds 都是空数组 → 全新账号,进 active 从 step 0 开始;否则直接判定 done,永不再问。
+// 首次挂载(仅老账号/新账号未定时)调一次 GET /api/forest:
+// monsters 是空数组 → 全新账号,进 active 从 step 0 开始;否则直接判定 done,永不再问。
+// S18:合成台退役,新号判定不再看 base.builds(该字段已从 GET /api/base 摘除),只看 monsters。
 // 一旦 localStorage 里已经写过记录(active 或 done),后续挂载不再打任何请求(纯 no-op)。
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
 import { getForest } from "../api/forest";
-import { getBase } from "../api/base";
 
 const STORAGE_KEY = "phonokids_ftue_v1";
-// step 0=欢迎 1=引导到栖息点 2=首捕 3=驯服 4=合成台(点开面板即算完成,不要求真的合成成功——
-// 新号此时材料常不够,强制要求会卡死,见 base.tsx handleForgeButtonClick) 5=结束庆祝
-const MAX_STEP = 5;
+// step 0=欢迎 1=引导到栖息点 2=首捕 3=驯服 4=结束庆祝(回岛看世界;原 step5,S18 删掉了中间的
+// 合成台步骤,驯服完成直接推进到这一步)
+const MAX_STEP = 4;
 
 type FtueStatus = "idle" | "active" | "done";
 
@@ -35,7 +35,13 @@ function readStored(): FtueStored | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<FtueStored>;
     if (parsed.status === "active" || parsed.status === "done") {
-      return { status: parsed.status, step: typeof parsed.step === "number" ? parsed.step : 0 };
+      const step = typeof parsed.step === "number" ? parsed.step : 0;
+      // S18 把 MAX_STEP 从 5 砍到 4(删掉了合成台那一步)。存量账号若停留在旧版编号里
+      // 已经越界的步数(如旧 step5 结束庆祝),按 done 处理,不强行套用新编号语义。
+      if (parsed.status === "active" && step > MAX_STEP) {
+        return { status: "done", step: MAX_STEP };
+      }
+      return { status: parsed.status, step };
     }
     return null;
   } catch {
@@ -60,9 +66,9 @@ export function FtueProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       try {
-        const [forest, base] = await Promise.all([getForest(), getBase()]);
+        const forest = await getForest();
         if (cancelled) return;
-        const isNewAccount = forest.monsters.length === 0 && base.builds.length === 0;
+        const isNewAccount = forest.monsters.length === 0;
         const next: FtueStored = isNewAccount ? { status: "active", step: 0 } : { status: "done", step: 0 };
         writeStored(next);
         setState(next);

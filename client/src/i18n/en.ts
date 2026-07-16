@@ -293,7 +293,6 @@ const en: Translations = {
   "profile.clearDataConfirm": "Are you sure you want to clear all data?",
   "profile.soundBlocks": "Sound Blocks",
   "profile.codexProgress": "Codex Collected",
-  "profile.baseBuilds": "Home Island Builds",
   "profile.battleVictories": "Pirate Bay Wins",
   "profile.achievementsUnlocked": "Achievements",
   "profile.autoJumpLabel": "Auto-jump to Next Chapter",
@@ -301,52 +300,17 @@ const en: Translations = {
   "profile.autoJumpOn": "On",
   "profile.autoJumpOff": "Off",
 
-  // Base / Forge (S5 home island + forge table)
-  "base.forgeButton": "Forge",
-  "base.moveHint": "Tap an empty plot to move it there",
-  "base.gridOccupied": "That plot is taken",
-  "base.islandFull": "The island is full",
-  "base.recallConfirm": "Recall this? The sound blocks will be refunded.",
-  "base.recallCancelButton": "Never mind",
-  "base.recallConfirmButton": "Confirm Recall",
-  "base.moveButton": "Move",
-  "base.recallButton": "Recall",
-  "base.closeButton": "Close",
-  "base.emptySlot": "Empty plot",
-  "base.emptyIslandGuide": "Go catch sounds, then come back to forge words!",
-  "base.builtBadge": "Owned",
+  // Base (S5 home island; forge table + guest orders retired in S18)
   "base.continueAdventure": "Continue Adventure",
 
-  // Base island-alive (S13 wandering entities + guest orders)
-  "base.orderGuestLabel": "Guest",
-  "base.orderTitle": "Guest's Order",
-  "base.orderDeliverButton": "Deliver",
-  "base.orderGotoForgeButton": "Go Forge",
-  "base.orderNotBuiltHint": "You haven't forged this word yet",
-  "base.orderRewardPrefix": "+",
-  "base.orderRewardSuffix": " sound blocks!",
-
-  "forge.title": "Recipe Book",
-  "forge.close": "Close",
-  "forge.gotoPrefix": "Go to ",
-  "forge.gotoSuffix": " to catch this sound",
-  "forge.backToList": "Back to recipes",
-  "forge.successText": "Forged!",
-  "forge.wrongSlotPrefix": "Slot ",
-  "forge.wrongSlotSuffix": " is wrong — try again!",
-  "forge.insufficientBlocks": "Not enough sound blocks",
-  "forge.clear": "Clear",
-  "forge.confirmButton": "Forge!",
-
-  // FTUE onboarding (S6)
+  // FTUE onboarding (S6; S18 removed the middle forge step)
   "ftue.welcomeTitle": "Welcome to Sound Isles!",
-  "ftue.welcomeBody": "Catch sound monsters and forge your first word!",
+  "ftue.welcomeBody": "Catch a sound monster, tame it, and watch your world grow!",
   "ftue.welcomeCta": "Let's Explore!",
   "ftue.skip": "Skip Tutorial",
   "ftue.tryHereHint": "Try this one!",
   "ftue.tameBanner": "Follow these three steps!",
-  "ftue.forgeHint": "Turn your sounds into a word!",
-  "ftue.celebrationText": "Awesome! Go catch another sound monster and forge your second word!",
+  "ftue.celebrationText": "Awesome! Head home to see your island, then catch another sound monster!",
 
   // Error & Not Found
   "error.oops": "Oops! Something went wrong",

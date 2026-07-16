@@ -210,7 +210,8 @@ export function TamePage() {
         sfx.coin();
         push(`+${res.soundBlocksEarned}`, { color: "#f2c14e" });
       }
-      // FTUE step3 激活时:驯服完成后覆盖跳转到 /base(而不是图鉴详情),并推进到 step4(合成台)。
+      // FTUE step3 激活时:驯服完成后覆盖跳转到 /base(而不是图鉴详情),并推进到 step4
+      // (S18 起合成台已删,step4 直接是结束庆祝 FtueCelebration,回岛就能看到)。
       const inFtueTame = ftue.status === "active" && ftue.step === 3;
       setTimeout(() => {
         if (inFtueTame) {

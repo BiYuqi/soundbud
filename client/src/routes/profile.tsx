@@ -248,11 +248,6 @@ export function ProfilePage() {
             label={t("profile.codexProgress")}
           />
           <StatCard
-            icon="🏰"
-            value={loadState.summary.base.builds}
-            label={t("profile.baseBuilds")}
-          />
-          <StatCard
             icon="⚔️"
             value={loadState.summary.battle.victories}
             label={t("profile.battleVictories")}

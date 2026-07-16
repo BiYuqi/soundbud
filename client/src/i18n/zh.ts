@@ -291,7 +291,6 @@ const zh = {
   "profile.clearDataConfirm": "确定要清除所有数据吗？",
   "profile.soundBlocks": "金币",
   "profile.codexProgress": "图鉴收集",
-  "profile.baseBuilds": "家园岛建造",
   "profile.battleVictories": "海盗湾胜场",
   "profile.achievementsUnlocked": "已解锁成就",
   "profile.autoJumpLabel": "自动跳转到下一章",
@@ -299,52 +298,17 @@ const zh = {
   "profile.autoJumpOn": "已开启",
   "profile.autoJumpOff": "已关闭",
 
-  // Base / Forge (S5 家园岛 + 合成台)
-  "base.forgeButton": "合成台",
-  "base.moveHint": "点一个空格子放过去吧",
-  "base.gridOccupied": "这个格子被占了",
-  "base.islandFull": "岛已经摆满啦",
-  "base.recallConfirm": "确定要收回吗？金币会退回来哦",
-  "base.recallCancelButton": "再想想",
-  "base.recallConfirmButton": "确定收回",
-  "base.moveButton": "移动",
-  "base.recallButton": "收回",
-  "base.closeButton": "关闭",
-  "base.emptySlot": "空地",
-  "base.emptyIslandGuide": "去抓声音，回来造词！",
-  "base.builtBadge": "已拥有",
+  // Base (S5 家园岛;合成台/小客人订单已于 S18 退役)
   "base.continueAdventure": "继续冒险",
 
-  // Base 活岛 (S13 实体游走 + 小客人订单)
-  "base.orderGuestLabel": "小客人",
-  "base.orderTitle": "小客人的订单",
-  "base.orderDeliverButton": "交付",
-  "base.orderGotoForgeButton": "去合成",
-  "base.orderNotBuiltHint": "岛上还没有这个单词，去合成一个吧",
-  "base.orderRewardPrefix": "获得 ",
-  "base.orderRewardSuffix": " 个金币！",
-
-  "forge.title": "配方册",
-  "forge.close": "关闭",
-  "forge.gotoPrefix": "去",
-  "forge.gotoSuffix": "抓这个音",
-  "forge.backToList": "返回配方册",
-  "forge.successText": "造出来啦！",
-  "forge.wrongSlotPrefix": "第",
-  "forge.wrongSlotSuffix": "格拼错啦，再试试！",
-  "forge.insufficientBlocks": "金币不够啦",
-  "forge.clear": "清空",
-  "forge.confirmButton": "合成！",
-
-  // FTUE 新手引导 (S6)
+  // FTUE 新手引导 (S6;S18 删掉了中间的合成台步骤)
   "ftue.welcomeTitle": "欢迎来到声音群岛！",
-  "ftue.welcomeBody": "去抓声音怪，造出你的第一个单词吧！",
+  "ftue.welcomeBody": "去抓声音怪，驯服它，让世界跟着你一起成长吧！",
   "ftue.welcomeCta": "去探索吧！",
   "ftue.skip": "跳过引导",
   "ftue.tryHereHint": "去这里试试看！",
   "ftue.tameBanner": "跟着做完这三步吧！",
-  "ftue.forgeHint": "把抓到的声音拼成一个词！",
-  "ftue.celebrationText": "太棒了！去探索吧，再抓一只声音怪造第二个词！",
+  "ftue.celebrationText": "太棒了！回家园岛看看吧，再去抓一只声音怪继续冒险！",
 
   // Error & Not Found
   "error.oops": "哎呀，出问题了！",

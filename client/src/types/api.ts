@@ -148,10 +148,10 @@ export interface ProgressResponse {
 }
 
 // Profile summary — v2 一屏聚合数据（S16）
+// S18:合成台退役,builds 统计随之摘除(见 s18-forge-sunset.md 18.1)。
 export interface ProfileSummaryResponse {
   soundBlocks: number;
   codex: { collected: number; total: number };
-  base: { builds: number };
   battle: { victories: number };
   achievements: { unlocked: number; total: number };
 }
@@ -436,8 +436,9 @@ export interface EnhancedProgressResponse {
 }
 
 // =====================
-// Base — GET /api/base · POST /api/base/forge
-// PATCH/DELETE /api/base/builds/:id
+// Base — GET /api/base
+// S18:合成台/小客人订单退役,只保留音块余额(S22 小屋页展示,捕声奖励入账仍要用);
+// 世界成长(驯服→代表物)见 S20。
 // =====================
 export interface BaseSoundBlock {
   phonemeId: number;
@@ -446,89 +447,7 @@ export interface BaseSoundBlock {
   audioUrl: string | null;
 }
 
-export interface BaseRecipePhoneme {
-  phonemeId: number;
-  symbol: string;
-  position: number;
-  known: boolean;
-  region: string;
-}
-
-export interface BaseRecipe {
-  wordId: number;
-  word: string;
-  meaning: string;
-  audioUrl: string | null;
-  phonemes: BaseRecipePhoneme[];
-  canAttempt: boolean;
-  built: boolean;
-}
-
-export interface BaseBuildItem {
-  id: number;
-  wordId: number;
-  word: string;
-  gridX: number;
-  gridY: number;
-}
-
-export interface BaseOrderItem {
-  id: number;
-  wordId: number;
-  word: string;
-  meaning: string;
-  status: "pending" | "delivered";
-  rewardBlocks: number;
-}
-
 export interface BaseResponse {
-  soundBlocks: BaseSoundBlock[];
-  recipes: BaseRecipe[];
-  builds: BaseBuildItem[];
-  order: BaseOrderItem | null;
-}
-
-export type DeliverOrderFailReason = "no_order" | "already_delivered" | "not_built";
-
-export type DeliverOrderResponse =
-  | { ok: true; rewardBlocks: number; soundBlocks: BaseSoundBlock[] }
-  | { ok: false; reason: DeliverOrderFailReason };
-
-export interface ForgeRequest {
-  wordId: number;
-  attemptedPhonemeIds: number[];
-  gridX: number;
-  gridY: number;
-}
-
-export type ForgeFailReason = "not_a_recipe" | "wrong_order" | "insufficient_blocks" | "grid_occupied";
-
-export interface ForgeSuccessResponse {
-  ok: true;
-  build: BaseBuildItem;
-  soundBlocks: BaseSoundBlock[];
-}
-
-export interface ForgeFailureResponse {
-  ok: false;
-  reason: ForgeFailReason;
-  wrongIndex?: number;
-  missingPhonemeId?: number;
-}
-
-export type ForgeResponse = ForgeSuccessResponse | ForgeFailureResponse;
-
-export interface MoveBuildRequest {
-  gridX: number;
-  gridY: number;
-}
-
-export type MoveBuildResponse =
-  | { ok: true; build: { id: number; gridX: number; gridY: number } }
-  | { ok: false; reason: "grid_occupied" };
-
-export interface RecallBuildResponse {
-  ok: true;
   soundBlocks: BaseSoundBlock[];
 }
 
@@ -555,7 +474,8 @@ export interface BattleTodayResponse {
   wonToday: boolean;
   victories: number;
   caughtCount: number;
-  legion: Array<{ buildId: number; wordId: number; word: string }>;
+  /** S18.2:军团改源为已驯服音标怪(原为已合成单词实体,合成台已退役)。 */
+  legion: Array<{ phonemeId: number; symbol: string }>;
   phonemePool: Array<{ phonemeId: number; symbol: string; mastery: number }>;
 }
 
