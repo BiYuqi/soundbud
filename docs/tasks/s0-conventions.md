@@ -10,7 +10,7 @@
 
 ## 素材铁律
 
-- 唯一素材源:`client/src/assets/pixel/Tiny Swords/`(老包,CC0)与 `client/src/assets/pixel/Tiny Swords (Free Pack)/`(新包,可商用禁转售)。除此之外仓库里没有第二套美术素材(v1 的 Kenney 包及其组件 `PixelPanel 系`/`.pixel-border`/`/pixel-preview` 页已于 2026-07-13 全部删除,**不要再引入**)。
+- 场景基底唯一来源:`client/src/assets/pixel/Tiny Swords/`(新包,个人商用可禁转售)与 `client/src/assets/pixel/Tiny Swords (Free Pack)/`(老包,CC0)——地形/水/建筑/单位/UI 一律用它。**2026-07-16 更新(Living World 批次)**:`assets/pixel/` 下另有 8 个免费补充包(作物/动物/鸟/蝶/船/三个农场包),**仅限**世界成长代表物、氛围体、庭院元素使用,且每件须先过 S20.0 目检关卡、同类素材择优只用一家禁混搭、各包 Skeleton/Enemies 目录儿童场景禁用,licenses 见 `docs/task.md` 素材备忘与 `docs/reference/assets-inventory.md`。除以上外不得引入新素材(v1 的 Kenney 包及其组件 `PixelPanel 系`/`.pixel-border`/`/pixel-preview` 页已于 2026-07-13 全部删除,**不要再引入**)。
 - **禁用**:emoji 当图标、canvas 手绘边框。
 - 新用任何 sheet 前:python3+PIL 裁图 → Read 亲眼核对 tile/帧索引,**禁止凭猜**。素材要点:地形 `Tilemap_color1..5.png` 576×384=9×6 九宫格(64px,5 个绿色系变体);Water Foam 192×192×16 帧;建筑/单位/树多为横向多帧,先查尺寸取所需帧。
 - 手工构图:布局全部手写数组/坐标,**禁随机撒 tile**(v1 翻车根因)。

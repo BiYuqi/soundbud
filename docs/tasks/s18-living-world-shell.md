@@ -1,0 +1,69 @@
+# S18 · Living World 外壳:整岛即导航 + Settings 收纳
+
+> 状态:⬜ spec 已定,待施工 | 类型:前端 | 依赖:建议 S19 先行(先拆后建);动 i18n,与其他任务串行
+> 开工前必读:[s0-conventions.md](./s0-conventions.md) + 主设计 [game-design.md §12](../game-design.md)
+> 口号:**Learn Phonics. Grow Your World. 学习音标,让世界成长。**
+
+## 背景 & 目标
+
+`/base` 成为全产品唯一首页。进 App 直接回到自己的岛(Living World),**整个岛就是导航**:主要功能全部通过岛上建筑进入,不再有菜单切换。删除 Sidebar 与 BottomTabBar,系统功能收进新的 Settings 页。
+
+**用户追加定案(2026-07-16)**:①场景要**全新的、大的**——铺满整个视口的大岛,禁止「中间一小块地四周留白」的旧构图;②**放弃移动端**,只做桌面。
+
+## 子任务
+
+### 18.1 导航架构刀(删侧栏/底栏/移动端)
+
+- 删 `Sidebar.tsx`、`BottomTabBar.tsx`、`MobileHeader.tsx`,`Layout.tsx` 改为全屏容器(`/base` 无任何 chrome;其他功能页保留各自的返回方式,统一「返回=回岛」)。
+- **放弃移动端**:全站不再做小屏适配/触屏优化,新代码不写 `md:` 响应式分支(存量页面的响应式代码不专门清理,但坏了也不修);验收只看桌面视口(≥1280px)。
+- `/` → `/base` 重定向保持;`/profile` 路由保留(S22 改版,本任务只换入口)。
+- 各功能页(learn/battle/collection/profile)检查:原先依赖侧栏返回的地方,补「回岛」按钮(左上角,统一组件),不许出现死胡同。
+
+### 18.1b 全新大场景(本任务的重头戏)
+
+- **美术基准 = 官方宣传图** `docs/reference/tiny-swords-official-scene.jpeg`(用户指定对标,2026-07-16):多级高台悬崖、村落建筑群、树木错落、羊群点缀、水中石。施工前先看这张图,素材要**物尽其用做出场景感**,不是平地上摆几个建筑。**注意**:官方图是「多岛群」构图,只借鉴它的高台/密度/细节手法,我们要的是**单一大岛铺满视口**,别照抄群岛布局。构图代码手法(absolute 定位+手写坐标+Sprite 裁帧)照 `/map-sample`(`client/src/routes/map-sample.tsx`,用户验收过的美术基准页)抄。
+- **不复用**现有 `base-island.ts`/`BaseIslandScene` 的中央小岛网格构图,用 Tiny Swords Terrain **重新搭一座铺满视口的大岛**:岛体吃掉画面绝大部分,海只在边缘一圈。
+- **立体感的具体手法**(素材均已在包内):`Tilemap_Elevation.png` 拼 2-3 级高台(悬崖立面朝下,参考官方图),`Shadows.png` 给建筑/高台压投影,`Bridge` 连接台地,Water `Foam`+`Rocks` 做海岸细节,老包 5 色草地 Tilemap 做地表色块变化,动画树+老包树混排做植被层次。
+- **庭院/栅栏(2026-07-16 定案,素材已全部到手)**:官方新版路线作废——经核实本地 Tiny Swords 已是最新**免费**内容,2026-05-19 那批(栅栏/Fish Hut/加农塔/树屋)在付费区拿不到。庭院素材用三个农场免费包(已入 `assets/pixel/`,⚠️ 均禁商用自用可、Sprout Lands 需署名):栅栏 `SproutLandsSprites/Tilesets/Fences.png`(暖木色,色调更接近 Tiny Swords)与 `CuteFantasyFree/Outdoordecoration/Fences.png`(深木色)二选一;小径 `SproutLandsSprites/Objects/Paths.png`、`PixelFarmRPG/Tiles/GrassPath.png`;花坛 `PixelFarmRPG/Environment/Planters.png`;灯笼/木牌 `PixelFarmRPG/Environment/`。树种补层次:`PixelFarmRPG/Environment/{PineTree,BirchTree,OakTree}.png`(官方宣传图松树/桦树的平替)。全部照 S0 纪律先裁先核对+过 20.0 目检关卡,择优不混用同类(栅栏全岛只用一种)。**三包里的 Skeleton/Enemies 目录儿童场景禁用。**
+- 场景基准尺寸按 1280×800 设计,更大视口等比放大(`transform: scale`,integer-friendly,`image-rendering: pixelated`),**不出现滚动条、不出现大面积纯色留白**。
+- 地形拼贴纪律照旧:手写 tile 坐标,禁随机撒(S0);先出 ASCII/线框布局图给用户过目(岛形、高台层级、四建筑方位、世界成长区位置、海岸线走向),点头后再施工。
+- 岛中央~1/2 面积预留给世界成长区(S20 的代表物聚落),本任务只留空地形,不放内容;可先铺少量氛围羊(官方图同款,已有素材)。
+
+### 18.2 固定功能区(四建筑,位置永不变)
+
+帮孩子建立空间记忆:建筑可升级换皮,**坐标永远一致**。
+
+| 建筑 | 素材(Tiny Swords 已有) | 入口 | 备注 |
+|------|------|------|------|
+| 🌲 探险森林 Explorer Forest | 动画树群 + 拱门(树木组合) | `/learn` | 音标课程(捕声) |
+| ⚓ 海盗湾 Pirate Bay | 塔楼 Tower + 岸边码头 | `/battle` | FTUE 未完成时挂 🔒(沿用 battleLocked 逻辑,点击弹提示不进入) |
+| 📚 图书馆 Library | House 变体 + 书本 icon 顶饰 | `/collection` | 图鉴/单词/发音(S17 三级页) |
+| 🏠 小屋 Home | Knights House | `/profile` | 成长/成就/每日任务(S22 改版) |
+
+- 建筑交互:hover/按下有反馈(微缩放 + `click` 音效),点击播开门音 → 路由跳转;头顶常驻小牌子(名称,zh/en,用 Tiny Swords UI Banners/Ribbons 素材做牌底)。
+- 四建筑分布在大岛四个方位(具体方位随 18.1b 线框图一起给用户过目),彼此拉开距离,建筑体量要配得上大场景(可用多素材组合成建筑群,如森林入口=动画树群+拱门)。
+- **表格里的 🌲⚓📚🏠 是文档记号,不是 UI 素材**——S0 禁 emoji 当图标,建筑辨识全靠素材造型+名牌;唯一例外是 ⚙️ 设置入口(18.3,非游戏世界元素)可用图标字体或简单 SVG。
+
+### 18.3 Settings 页(`/settings`)
+
+- 入口:首页右上角小 ⚙️ 图标(半透明,不参与游戏世界)。
+- 收纳原 Sidebar 杂项:语言切换、音效开关(useSfxMuted)、登出(带确认弹窗,迁移 Sidebar 现有实现)。
+- 占位分组(仅静态条目,不实现功能):数据管理、关于、帮助、隐私、账号(后续)。
+- 样式:普通 UI 页即可,不做像素化,儿童可读(图标大、文案短);左上角同样放「回岛」按钮。
+- 注意 S11 的倒计时档位设置(`useCountdownSpeed`)现在在哪个页面暴露——若原本挂在被删的 Sidebar/profile 移动端卡片上,一并迁入 Settings;若在别处,不动。
+
+### 18.4 FTUE 适配
+
+- 引导文案/高亮从「点侧栏」改为「点建筑」;FTUE 步骤里涉及导航的一律改指建筑。
+- (合成相关 FTUE 步骤的删改在 S19,勿在本任务重复动。)
+
+### 18.5 明确不做
+
+- 不做 Dashboard;不做世界成长(S20)、氛围动画(S21)、小屋页内容改版(S22)。
+- 岛中央世界区本任务只留空/维持现状,不新增交互。
+
+## 产出与验收
+
+- typecheck/build 全绿;`/base` 全屏无侧栏底栏,大岛铺满视口无留白,四建筑可达四页面,各页有回岛路径。
+- Playwright 截图(桌面 1280×800 与 1920×1080 两档):首页全景、Settings 页、海盗湾锁定态。
+- 用户实测:孩子不看说明能找到四个功能入口。
