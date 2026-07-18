@@ -300,6 +300,23 @@ const zh = {
 
   // Base (S5 家园岛;合成台/小客人订单已于 S18 退役)
   "base.continueAdventure": "继续冒险",
+  // S19 四建筑导航(整岛即导航,取代旧侧栏)
+  "base.building.forest": "探险森林",
+  "base.building.battle": "海盗湾",
+  "base.building.library": "图书馆",
+  "base.building.home": "小屋",
+  "base.backToIsland": "回岛",
+  "base.settings": "设置",
+
+  // Settings 页(S19 19.3;从旧 Sidebar 迁移语言/音效/登出,新增占位分组)
+  "settings.title": "设置",
+  "settings.general": "通用",
+  "settings.account": "账号",
+  "settings.dataManagement": "数据管理",
+  "settings.about": "关于",
+  "settings.help": "帮助",
+  "settings.privacy": "隐私",
+  "settings.comingSoon": "敬请期待",
 
   // FTUE 新手引导 (S6;S18 删掉了中间的合成台步骤)
   "ftue.welcomeTitle": "欢迎来到声音群岛！",

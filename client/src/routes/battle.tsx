@@ -20,6 +20,7 @@ import { CandidateButton } from "../components/game/CandidateButton";
 import { CountdownRing } from "../components/game/CountdownRing";
 import { ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { PixelCard } from "../components/ui/PixelCard";
+import { BackToIslandButton } from "../components/layout/BackToIslandButton";
 import { useFloatingText, PopIn, ShakeBox } from "../pixel/motion";
 import { sfx } from "../audio/sfx";
 
@@ -509,9 +510,10 @@ export default function BattlePage() {
   if (loadState.status === "loading") {
     return (
       <div
-        className="flex h-full w-full items-center justify-center gap-2"
+        className="relative flex h-full w-full items-center justify-center gap-2"
         style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}
       >
+        <BackToIslandButton />
         <span className="animate-bounce text-5xl">⚔️</span>
         <span className="font-semibold text-land-700">{t("battle.loading")}</span>
       </div>
@@ -521,9 +523,10 @@ export default function BattlePage() {
   if (loadState.status === "error") {
     return (
       <div
-        className="flex h-full w-full flex-col items-center justify-center gap-3"
+        className="relative flex h-full w-full flex-col items-center justify-center gap-3"
         style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}
       >
+        <BackToIslandButton />
         <span className="text-sm text-red-600">{loadState.message}</span>
         <button
           type="button"
@@ -539,9 +542,10 @@ export default function BattlePage() {
   if (loadState.status === "empty") {
     return (
       <div
-        className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center"
+        className="relative flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center"
         style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}
       >
+        <BackToIslandButton />
         <span className="text-6xl">🏝️</span>
         <h2 className="text-xl font-bold text-land-700">{t("battle.emptyTitle")}</h2>
         <p className="text-sm text-land-500">{t("battle.emptyHint")}</p>
@@ -562,9 +566,10 @@ export default function BattlePage() {
     const previewH = isCompact ? BOSS_DISPLAY_H_COMPACT : BOSS_DISPLAY_H_REGULAR;
     return (
       <div
-        className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center"
+        className="relative flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center"
         style={{ backgroundImage: `url("${waterUrl}")`, backgroundRepeat: "repeat" }}
       >
+        <BackToIslandButton />
         <style>{BOSS_KEYFRAMES}</style>
         <div className="relative flex items-center justify-center" style={{ width: Math.round(BOSS_CROP_W * (previewH / BOSS_CROP_H)), height: previewH }}>
           <BossSprite attacking={false} hitToken={0} displayH={previewH} />
@@ -630,8 +635,8 @@ export default function BattlePage() {
 
       <div className="sticky top-1 z-40 flex w-full items-center justify-between px-4 md:top-3">
         {/* 按用户反馈:返回应回到"准备好了吗?"待战屏,不直接跳出海盗湾——loadBattle 会把
-            started 复位,想真正离开海盗湾走 Layout 的 Sidebar/BottomTabBar 导航即可,和
-            "lost" 阶段的次级按钮走的是同一套复位路径。 */}
+            started 复位,想真正离开海盗湾点待战屏上的「回岛」按钮即可(S19 起 Sidebar/
+            BottomTabBar 已删除),和"lost" 阶段的次级按钮走的是同一套复位路径。 */}
         <button
           type="button"
           onClick={loadBattle}

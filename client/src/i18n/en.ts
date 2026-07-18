@@ -302,6 +302,23 @@ const en: Translations = {
 
   // Base (S5 home island; forge table + guest orders retired in S18)
   "base.continueAdventure": "Continue Adventure",
+  // S19 four-building navigation (the island itself is the nav, replacing the old sidebar)
+  "base.building.forest": "Explorer Forest",
+  "base.building.battle": "Pirate Bay",
+  "base.building.library": "Library",
+  "base.building.home": "Home",
+  "base.backToIsland": "Back to Island",
+  "base.settings": "Settings",
+
+  // Settings page (S19 19.3; language/sfx/logout migrated from the old Sidebar, plus new placeholder groups)
+  "settings.title": "Settings",
+  "settings.general": "General",
+  "settings.account": "Account",
+  "settings.dataManagement": "Data Management",
+  "settings.about": "About",
+  "settings.help": "Help",
+  "settings.privacy": "Privacy",
+  "settings.comingSoon": "Coming Soon",
 
   // FTUE onboarding (S6; S18 removed the middle forge step)
   "ftue.welcomeTitle": "Welcome to Sound Isles!",

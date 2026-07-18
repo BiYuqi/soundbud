@@ -9,6 +9,7 @@ import type { PhonemeListItem, ConqueredMonster } from "../types/api";
 import { REGION_THEMES } from "../game/regions";
 import { withTwinsAdjacent } from "../game/codexOrder";
 import { CollectionIsland } from "../components/game/CollectionIsland";
+import { BackToIslandButton } from "../components/layout/BackToIslandButton";
 import { COLLECTION_ISLANDS } from "../game/collection-islands";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
@@ -77,6 +78,7 @@ export function CollectionPage() {
   if (isLoading) {
     return (
       <div className="relative flex h-full w-full items-center justify-center" style={bgStyle}>
+        <BackToIslandButton />
         <span className="animate-bounce text-4xl">📖</span>
       </div>
     );
@@ -85,6 +87,7 @@ export function CollectionPage() {
   if (error) {
     return (
       <div className="relative flex h-full w-full items-center justify-center" style={bgStyle}>
+        <BackToIslandButton />
         <p className="rounded-full bg-white/85 px-4 py-2 text-sm font-semibold text-red-500 shadow-sm backdrop-blur-sm">
           {error}
         </p>
@@ -97,6 +100,7 @@ export function CollectionPage() {
       className="relative flex h-full w-full flex-col items-center gap-4 overflow-y-auto p-4 md:overflow-hidden md:p-6"
       style={bgStyle}
     >
+      <BackToIslandButton />
       {/* 右上角迷你统计 */}
       <div className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-xs font-semibold text-land-600 shadow-sm backdrop-blur-sm md:right-6 md:top-6">
         <span>📖 {monsters.length}/{phonemes.length}</span>

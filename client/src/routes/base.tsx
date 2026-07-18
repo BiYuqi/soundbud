@@ -10,6 +10,7 @@ import { getBase } from "../api/base";
 import type { BaseResponse } from "../types/api";
 import { FitStage } from "../components/game/FitStage";
 import { LivingWorldArchipelago, LIVING_WORLD_KEYFRAMES } from "../components/game/LivingWorldScene";
+import { LivingWorldBuildings } from "../components/game/LivingWorldBuildings";
 import { SCENE_H, SCENE_W } from "../game/living-world-archipelago";
 import { FtueCelebration } from "../components/ftue/FtueCelebration";
 
@@ -66,19 +67,21 @@ export function BasePage() {
 
       {loadState.status === "success" && (
         <>
-          <div className="absolute right-3 top-3 z-40">
-            <button
-              type="button"
-              onClick={() => navigate("/learn")}
-              className="shrink-0 rounded-full bg-primary-50 px-4 py-2 text-sm font-bold text-primary-600 shadow-sm
-                         hover:bg-primary-100 active:scale-95 transition-all cursor-pointer"
-            >
-              🗺️ {t("base.continueAdventure")}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/settings")}
+            title={t("base.settings")}
+            aria-label={t("base.settings")}
+            className="absolute right-4 top-4 z-40 flex h-10 w-10 items-center justify-center rounded-full
+                       bg-white/70 text-xl shadow-sm backdrop-blur-sm transition-all
+                       hover:bg-white/90 active:scale-95 cursor-pointer"
+          >
+            ⚙️
+          </button>
 
           <FitStage width={SCENE_W} height={SCENE_H} seaColor={SEA_COLOR}>
             <LivingWorldArchipelago />
+            <LivingWorldBuildings />
           </FitStage>
         </>
       )}

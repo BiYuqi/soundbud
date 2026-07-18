@@ -4,6 +4,7 @@ import { I18nProvider } from "./i18n/I18nContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Layout } from "./components/layout/Layout";
 import { PageContainer } from "./components/layout/PageContainer";
+import { BackToIslandButton } from "./components/layout/BackToIslandButton";
 
 // Auth pages — eager (entry points)
 import { LoginPage } from "./routes/login";
@@ -20,6 +21,7 @@ const CollectionDetailPage = lazy(() =>
 const WordDetailPage = lazy(() => import("./routes/word-detail").then((m) => ({ default: m.WordDetailPage })));
 const ProfilePage = lazy(() => import("./routes/profile").then((m) => ({ default: m.ProfilePage })));
 const CollectionPage = lazy(() => import("./routes/collection").then((m) => ({ default: m.CollectionPage })));
+const SettingsPage = lazy(() => import("./routes/settings").then((m) => ({ default: m.SettingsPage })));
 // S14 海盗湾:训练场 /review 整页改造,全屏不套 PageContainer(同 /learn)。
 const BattlePage = lazy(() => import("./routes/battle"));
 
@@ -99,11 +101,20 @@ function AppRoutes() {
         <Route path="/battle" element={<BattlePage />} />
         {/* 旧训练场路由 → 海盗湾(S14 整页改造) */}
         <Route path="/review" element={<Navigate to="/battle" replace />} />
-        <Route path="/profile" element={<PageContainer><ProfilePage /></PageContainer>} />
+        <Route
+          path="/profile"
+          element={
+            <>
+              <BackToIslandButton />
+              <PageContainer><ProfilePage /></PageContainer>
+            </>
+          }
+        />
         {/* S17 图鉴三级页面:全屏不套 PageContainer(同 /learn /battle 写法) */}
         <Route path="/collection" element={<CollectionPage />} />
         <Route path="/collection/word/:id" element={<WordDetailPage />} />
         <Route path="/collection/:phonemeId" element={<CollectionDetailPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
       </Route>
 
       {/* Catch-all */}

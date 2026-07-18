@@ -8,6 +8,7 @@ import { useT } from "../i18n/I18nContext";
 import { useContinentMap } from "../hooks/useContinentMap";
 import { IslandScene, ISLAND_KEYFRAMES } from "../components/game/IslandScene";
 import { IslandIndex, type IslandIndexItem } from "../components/game/IslandIndex";
+import { BackToIslandButton } from "../components/layout/BackToIslandButton";
 import { ALL_ISLANDS, type IslandDef } from "../game/island-layouts";
 import { useFtue } from "../context/FtueContext";
 import { useAuth } from "../context/AuthContext";
@@ -214,6 +215,7 @@ export function ContinentMapPage() {
 
   return (
     <div className="relative h-full w-full">
+      <BackToIslandButton />
       <div
         ref={scrollRef}
         className="h-full w-full overflow-auto"
