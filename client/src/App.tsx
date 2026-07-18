@@ -25,6 +25,10 @@ const BattlePage = lazy(() => import("./routes/battle"));
 
 // Dev/preview — 大陆地图视觉样张(Tiny Swords 手工构图)
 const MapSamplePage = lazy(() => import("./routes/map-sample").then((m) => ({ default: m.MapSamplePage })));
+// TEMP dev preview for S19 19.1b round-1 screenshot review, remove after user sign-off.
+const LivingWorldPreviewPage = lazy(() =>
+  import("./routes/living-world-preview").then((m) => ({ default: m.LivingWorldPreviewPage })),
+);
 
 // Catch-all — eager (small, always needed)
 import { NotFoundPage } from "./routes/not-found";
@@ -68,6 +72,10 @@ function AppRoutes() {
 
       {/* 地图视觉样张(dev,无需登录) */}
       <Route path="/map-sample" element={<Suspense fallback={<PageLoader />}><MapSamplePage /></Suspense>} />
+      <Route
+        path="/living-world-preview"
+        element={<Suspense fallback={<PageLoader />}><LivingWorldPreviewPage /></Suspense>}
+      />
 
       {/* Protected pages — wrapped in Layout + Suspense */}
       <Route
