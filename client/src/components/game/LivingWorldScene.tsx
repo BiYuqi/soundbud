@@ -14,6 +14,7 @@ import {
   type SheetDecoDef,
   type StaticDecoDef,
 } from "../../game/living-world-archipelago";
+import { EAST_PEN_ANIMALS, EAST_PEN_FENCE, EAST_PEN_SHEEP_IDLE, type CroppedDecoDef } from "../../game/living-world-east-pen";
 
 import tilemapUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color1.png";
 import foamUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Foam.png";
@@ -54,6 +55,35 @@ function StaticSprite({ deco }: { deco: StaticDecoDef }) {
       height={h}
       className="pixelated pointer-events-none absolute"
       style={{ left: x - w / 2, top: y - h, zIndex: Math.round(y) }}
+    />
+  );
+}
+
+/**
+ * S20 东区动物角原型专用:精灵表裁一帧当静态贴图(围栏局部 / 动物图集单帧),
+ * backgroundSize 按 scale 整数倍放大,配合 .pixelated 保证最近邻缩放不糊。
+ * anchor="topLeft" 给围栏用(按网格步进手算方便),anchor="bottomCenter" 给动物用
+ * (与 TREES/ROCKS 同一「底部中点」约定)。
+ */
+function CroppedSprite({ deco }: { deco: CroppedDecoDef }) {
+  const { url, sheetW, sheetH, cropX, cropY, cropW, cropH, scale, x, y, anchor } = deco;
+  const w = cropW * scale;
+  const h = cropH * scale;
+  const left = anchor === "topLeft" ? x : x - w / 2;
+  const top = anchor === "topLeft" ? y : y - h;
+  return (
+    <div
+      className="pixelated pointer-events-none absolute"
+      style={{
+        left,
+        top,
+        width: w,
+        height: h,
+        zIndex: Math.round(y),
+        backgroundImage: `url("${url}")`,
+        backgroundPosition: `${-cropX * scale}px ${-cropY * scale}px`,
+        backgroundSize: `${sheetW * scale}px ${sheetH * scale}px`,
+      }}
     />
   );
 }
@@ -123,6 +153,15 @@ export function LivingWorldArchipelago() {
       ))}
       {WATER_ROCKS.map((d, i) => (
         <SheetSprite key={`water-rock-${i}`} deco={d} />
+      ))}
+
+      {/* 5. S20 东区动物角原型(静态摆放,不接驯服数据/解锁逻辑)——围栏 + 7 只跨包混搭动物。 */}
+      {EAST_PEN_FENCE.map((d, i) => (
+        <CroppedSprite key={`east-pen-fence-${i}`} deco={d} />
+      ))}
+      <SheetSprite deco={EAST_PEN_SHEEP_IDLE} />
+      {EAST_PEN_ANIMALS.map((d, i) => (
+        <CroppedSprite key={`east-pen-animal-${i}`} deco={d} />
       ))}
     </div>
   );
