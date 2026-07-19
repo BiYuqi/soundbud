@@ -86,29 +86,23 @@ export interface StaticDecoDef {
 // Tree1/2 = 1536×256(8 帧 192×256);Tree3 = 1536×192(8 帧 192×192)。
 // ════════════════════════════════════════════════════════════════
 export const TREES: readonly SheetDecoDef[] = [
-  // 城堡岛西北角(对照参考图金黄色树簇)
+  // 2026-07-19 改版:探险入口城堡放大 3 倍后(见 living-world-buildings.ts)吃掉了原来这片
+  // 西北角+西南密林的全部落点,挡路的树按用户要求直接挪走,只在城堡右侧/前方留几株框边,
+  // 不再贴着城堡贴图摆(避免"树长在房子里")。
   { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 400, y: 246, dur: 1.5 },
-  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 352, y: 374, dur: 1.6 },
-  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 304, y: 438, dur: 1.7 },
-  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 208, y: 512, dur: 1.8 },
-  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 160, y: 576, dur: 1.9 },
-  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 432, y: 576, dur: 2.0 },
-  // 城堡岛西南(对照参考图较大橙色树簇)
-  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 272, y: 522, dur: 2.1 },
-  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 160, y: 586, dur: 2.2 },
-  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 560, y: 586, dur: 2.3 },
-  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 400, y: 630, dur: 2.4 },
-  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 288, y: 694, dur: 1.5 },
-  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 176, y: 758, dur: 1.6 },
-  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 528, y: 768, dur: 1.7 },
-  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 416, y: 832, dur: 1.8 },
-  // 右上角森林预留区(LOGO 占位),密植针叶树
+  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 770, y: 460, dur: 1.6 },
+  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 820, y: 610, dur: 1.7 },
+  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 780, y: 740, dur: 1.8 },
+  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 300, y: 1100, dur: 1.9 },
+  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 550, y: 1050, dur: 2.0 },
+  // 右上角森林预留区(LOGO 占位),密植针叶树;图鉴入口黄房子放大 2 倍+挪到东北角后
+  // (见 living-world-buildings.ts x=2150,y=420),原来压在房子范围内的 3 株挪到左侧/下方框边。
   { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 1712, y: 192, dur: 1.9 },
-  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 2128, y: 202, dur: 2.0 },
+  { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 1970, y: 160, dur: 2.0 },
   { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 1760, y: 266, dur: 2.1 },
-  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 2224, y: 266, dur: 2.2 },
+  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 1980, y: 430, dur: 2.2 },
   { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 1808, y: 310, dur: 2.3 },
-  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 2272, y: 310, dur: 2.4 },
+  { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 2050, y: 650, dur: 2.4 },
   { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 1904, y: 374, dur: 1.5 },
   { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 1488, y: 448, dur: 1.6 },
   { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 1952, y: 448, dur: 1.7 },
@@ -132,8 +126,9 @@ export const TREES: readonly SheetDecoDef[] = [
   { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 432, y: 1078, dur: 2.3 },
   { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 464, y: 1152, dur: 2.4 },
   { url: tree2Url, fw: 192, fh: 256, frames: 8, x: 416, y: 1216, dur: 1.5 },
-  // 南缘两座碎岛各一株
-  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 304, y: 1664, dur: 1.6 },
+  // 南缘两座碎岛;左边这座是「成就」小屋所在岛,小屋放大幅度收回到 1.15 倍并贴着岛屿右侧
+  // (x=440,见 living-world-buildings.ts)后岛屿左侧又空出来了,树挪回来贴着空隙摆。
+  { url: tree3Url, fw: 192, fh: 192, frames: 8, x: 260, y: 1650, dur: 1.6 },
   { url: tree1Url, fw: 192, fh: 256, frames: 8, x: 848, y: 1674, dur: 1.7 },
 ];
 

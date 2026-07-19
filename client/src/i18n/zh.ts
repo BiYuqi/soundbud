@@ -301,10 +301,12 @@ const zh = {
   // Base (S5 家园岛;合成台/小客人订单已于 S18 退役)
   "base.continueAdventure": "继续冒险",
   // S19 四建筑导航(整岛即导航,取代旧侧栏)
-  "base.building.forest": "探险森林",
+  // 2026-07-18 改版:探险/图鉴互换位置(探险入口=城堡挪到西侧,图鉴入口=黄房子挪到东北),
+  // 小屋(个人页)搬到西南碎岛改名成就。2026-07-19 精简名字:探险入口→探险,图鉴入口→图鉴。
+  "base.building.explore": "探险",
   "base.building.battle": "海盗湾",
-  "base.building.library": "图书馆",
-  "base.building.home": "小屋",
+  "base.building.collection": "图鉴",
+  "base.building.achievement": "成就",
   "base.backToIsland": "回岛",
   "base.settings": "设置",
 

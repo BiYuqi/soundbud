@@ -303,10 +303,10 @@ const en: Translations = {
   // Base (S5 home island; forge table + guest orders retired in S18)
   "base.continueAdventure": "Continue Adventure",
   // S19 four-building navigation (the island itself is the nav, replacing the old sidebar)
-  "base.building.forest": "Explorer Forest",
+  "base.building.explore": "Explore",
   "base.building.battle": "Pirate Bay",
-  "base.building.library": "Library",
-  "base.building.home": "Home",
+  "base.building.collection": "Field Guide",
+  "base.building.achievement": "Achievements",
   "base.backToIsland": "Back to Island",
   "base.settings": "Settings",
 

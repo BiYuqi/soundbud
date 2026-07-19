@@ -5,35 +5,116 @@ import { useNavigate } from "react-router-dom";
 import { useT } from "../../i18n/I18nContext";
 import { useFtue } from "../../context/FtueContext";
 import { sfx } from "../../audio/sfx";
-import { BUILDINGS, type BuildingDef } from "../../game/living-world-buildings";
+import {
+  BUILDINGS,
+  BATTLE_GUARD,
+  GUARD_SCALE,
+  PATROL_GUARDS,
+  PATROL_GUARD_SCALE,
+  type BuildingDef,
+  type PatrolGuardDef,
+} from "../../game/living-world-buildings";
 
 import shadowUrl from "../../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Shadow.png";
-import ribbonUrl from "../../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
 
-const RIBBON_W = 260;
-const RIBBON_H = 68;
-
-function BuildingNamePlate({ label, locked }: { label: string; locked: boolean }) {
+// 2026-07-19 改版:丝带底图去掉(用户反馈"太丑"),名字直接贴在门头上(labelYFrac 定位到
+// 贴图内门洞的竖直位置),字号跟着建筑缩放(labelFontPx)。文字本身描边(多方向 text-shadow
+// 叠一圈黑色描边 + -webkit-text-stroke 兜底),不再靠底衬撑可读性,门头材质再深再花都看得清。
+function BuildingNamePlate({
+  label,
+  locked,
+  top,
+  fontPx,
+}: {
+  label: string;
+  locked: boolean;
+  top: number;
+  fontPx: number;
+}) {
+  const outline = [-2, 4].flatMap((dx) => [-2, 4].map((dy) => `${dx}px ${dy}px 0 #000`)).concat(["0 -2px 0 #000", "0 2px 0 #000", "-2px 0 0 #000", "2px 0 0 #000"]).join(", ");
   return (
-    <div className="pointer-events-none relative shrink-0" style={{ width: RIBBON_W, height: RIBBON_H }}>
-      <img
-        src={ribbonUrl}
-        alt=""
-        width={RIBBON_W}
-        height={RIBBON_H}
-        className="pixelated absolute inset-0"
-        style={{ opacity: locked ? 0.65 : 1 }}
-      />
-      <div className="absolute inset-x-0 flex items-center justify-center gap-1.5" style={{ top: 18 }}>
-        {locked && <span style={{ fontSize: 16 }}>🔒</span>}
-        <span
-          className="text-sm font-bold tracking-wide text-white"
-          style={{ textShadow: "0 2px 0 rgba(24,52,60,0.6)" }}
-        >
-          {label}
-        </span>
-      </div>
+    <div className="pointer-events-none absolute whitespace-nowrap text-center" style={{ left: 0, top, transform: "translateX(-50%)" }}>
+      <span
+        className="inline-flex items-center gap-1 font-extrabold tracking-wide text-white"
+        style={{
+          fontSize: fontPx,
+          textShadow: outline,
+          WebkitTextStroke: "1px rgba(0,0,0,0.85)",
+        }}
+      >
+        {locked && <span style={{ fontSize: fontPx * 0.85 }}>🔒</span>}
+        {label}
+      </span>
     </div>
+  );
+}
+
+/**
+ * 精灵表逐帧动画(帧数×帧宽需匹配 base.tsx 注入的 LIVING_WORLD_KEYFRAMES)。
+ * GUARD_SCALE 用 transform 缩放(不改 fw/fh 本身),这样帧动画的像素位移数学不受影响。
+ * zIndex 固定给一个高于海盗湾塔身(id=battle 的 zIndex = 1000+1493=2493)的常数,
+ * 不跟着守卫自己的 y 走——站在雉堞环上 y 比塔的锚点小,若按 y 算 zIndex 会被塔身盖住。
+ */
+const GUARD_Z_INDEX = 2600;
+
+function GuardSprite() {
+  const { url, fw, fh, frames, x, y, dur } = BATTLE_GUARD;
+  return (
+    <div
+      className="pixelated pointer-events-none absolute"
+      style={{
+        left: x - fw / 2,
+        top: y - fh,
+        width: fw,
+        height: fh,
+        zIndex: GUARD_Z_INDEX,
+        backgroundImage: `url("${url}")`,
+        animation: `lw-slide-${frames * fw} ${dur}s steps(${frames}) infinite`,
+        transform: `scale(${GUARD_SCALE})`,
+        transformOrigin: "bottom center",
+      }}
+    />
+  );
+}
+
+/**
+ * 城楼门前来回巡逻的守卫。两个动画叠在同一个元素上,分属不同 CSS 属性,互不干扰:
+ * - 跑步循环帧(background-position,steps 逐帧)
+ * - 左右平移 + 到头转身(transform:translateX + scaleX,ease-in-out 来回)
+ * 平移距离(range)通过 CSS 变量 --lw-range 传入 lw-patrol 关键帧,不用为每个守卫单独生成
+ * 一份 keyframes。
+ */
+const PATROL_KEYFRAMES = `
+@keyframes lw-slide-1152 { to { background-position: -1152px 0; } }
+@keyframes lw-slide-768 { to { background-position: -768px 0; } }
+@keyframes lw-patrol {
+  0%, 100% { transform: translateX(calc(var(--lw-range) * -1px)) scaleX(1) scale(var(--lw-pg-scale)); }
+  49% { transform: translateX(calc(var(--lw-range) * 1px)) scaleX(1) scale(var(--lw-pg-scale)); }
+  50% { transform: translateX(calc(var(--lw-range) * 1px)) scaleX(-1) scale(var(--lw-pg-scale)); }
+  99% { transform: translateX(calc(var(--lw-range) * -1px)) scaleX(-1) scale(var(--lw-pg-scale)); }
+}
+`;
+
+function PatrolGuardSprite({ def }: { def: PatrolGuardDef }) {
+  const { url, fw, fh, frames, runDur, patrolDur, delay, x, y, range } = def;
+  return (
+    <div
+      className="pixelated pointer-events-none absolute"
+      style={{
+        left: x - fw / 2,
+        top: y - fh,
+        width: fw,
+        height: fh,
+        zIndex: 1000 + Math.round(y),
+        backgroundImage: `url("${url}")`,
+        transformOrigin: "bottom center",
+        // @ts-expect-error CSS 自定义属性,lw-patrol 关键帧里用 calc(var(--lw-range) * 1px) 读取
+        "--lw-range": range,
+        "--lw-pg-scale": PATROL_GUARD_SCALE,
+        animation: `lw-slide-${frames * fw} ${runDur}s steps(${frames}) infinite, lw-patrol ${patrolDur}s ease-in-out infinite`,
+        animationDelay: `0s, ${delay}s`,
+      }}
+    />
   );
 }
 
@@ -84,9 +165,12 @@ function LivingWorldBuildingItem({ def }: { def: BuildingDef }) {
         )}
       </button>
 
-      <div className="pointer-events-none absolute" style={{ left: -RIBBON_W / 2, top: 6 }}>
-        <BuildingNamePlate label={label} locked={locked} />
-      </div>
+      <BuildingNamePlate
+        label={label}
+        locked={locked}
+        top={-def.h + def.h * def.labelYFrac}
+        fontPx={def.labelFontPx}
+      />
     </div>
   );
 }
@@ -94,8 +178,14 @@ function LivingWorldBuildingItem({ def }: { def: BuildingDef }) {
 export function LivingWorldBuildings() {
   return (
     <>
+      <style>{PATROL_KEYFRAMES}</style>
       {BUILDINGS.map((def) => (
         <LivingWorldBuildingItem key={def.id} def={def} />
+      ))}
+      {/* 海盗湾城楼旁的守卫,坐标是场景绝对坐标,独立于建筑的相对定位容器渲染。 */}
+      <GuardSprite />
+      {PATROL_GUARDS.map((def, i) => (
+        <PatrolGuardSprite key={i} def={def} />
       ))}
     </>
   );
