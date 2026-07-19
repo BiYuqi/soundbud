@@ -224,7 +224,7 @@ export function ContinentMapPage() {
         <style>{ISLAND_KEYFRAMES}</style>
 
         {!isLoading && !error && hero && (
-          <div className="sticky top-3 z-50 flex w-full justify-end pr-3">
+          <div className="pointer-events-none sticky top-3 z-50 flex w-full justify-end pr-3">
             <Hud
               nickname={user?.nickname ?? null}
               soundBlocks={soundBlocks}
@@ -234,8 +234,8 @@ export function ContinentMapPage() {
           </div>
         )}
         {error && (
-          <div className="sticky top-3 z-50 flex w-full justify-center">
-            <div className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 shadow-sm">
+          <div className="pointer-events-none sticky top-3 z-50 flex w-full justify-center">
+            <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 shadow-sm">
               <span className="max-w-[220px] truncate text-xs text-red-600">{error}</span>
               <button type="button" onClick={reload} className="shrink-0 rounded-full bg-red-500 px-3 py-1 text-xs font-semibold text-white hover:bg-red-600">
                 {t("error.tryAgain")}

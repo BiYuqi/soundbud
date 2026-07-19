@@ -31,6 +31,12 @@
 //   (steps 动画)叠加一个左右平移+转向的 patrol 动画(transform,与 steps 动画分属不同 CSS
 //   属性,可以在同一元素上共存),两名守卫用 animationDelay 错开相位,不会同步走。
 // - home 放大幅度从 2 倍收回到 1.15 倍(128×192 → 147×221),x 回到贴近岛屿右侧的 440。
+// 2026-07-19 六度追加(用户反馈"海盗湾"门匾还是偏低,继续往上提):
+// - battle.labelYFrac 从 0.60 收到 0.52(约再上移 33px)。
+// - 塔基巡逻守卫先试过"JS 随机目标点 + CSS transition"的随机游走方案,被反馈"斜着走、
+//   看起来像一张纸在滑",而且用户原意只是"左右已经有了,再加一个上下",不是要随机化——
+//   改回纯 CSS keyframes:在原有 X 轴来回(含到头转身)基础上叠加一条独立周期的 Y 轴来回,
+//   两根轴分属两层元素的 transform,靠 CSS 复合,不会互相覆盖(见 PatrolGuardSprite)。
 import towerPurpleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Purple Buildings/Tower.png";
 import houseYellowUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Yellow Buildings/House1.png";
 import houseBlueUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/House2.png";
@@ -68,15 +74,15 @@ export interface BuildingDef {
 // - home 蓝房子门洞深色块起于 0.609(比其他几栋矮,窗台占比更大)→ labelYFrac 0.49
 export const BUILDINGS: readonly BuildingDef[] = [
   // 探险入口:蓝色城堡,原始贴图 320×256,放大 3 倍到 720×576。
-  { id: "forest", url: castleBlueUrl, w: 720, h: 576, x: 421, y: 649, route: "/learn", labelKey: "base.building.explore", labelYFrac: 0.64, labelFontPx: 36 },
+  { id: "forest", url: castleBlueUrl, w: 720, h: 576, x: 421, y: 649, route: "/learn", labelKey: "base.building.explore", labelYFrac: 0.58, labelFontPx: 46 },
   // 海盗湾:塔身贴图放大 60% 到 205×410;y 比原来下移 42px,补偿放大后贴图底部空白边距
   // 同比例放大导致的悬空感。
-  { id: "battle", url: towerPurpleUrl, w: 205, h: 410, x: 1032, y: 1535, route: "/battle", labelKey: "base.building.battle", labelYFrac: 0.60, labelFontPx: 24 },
+  { id: "battle", url: towerPurpleUrl, w: 205, h: 410, x: 1032, y: 1535, route: "/battle", labelKey: "base.building.battle", labelYFrac: 0.52, labelFontPx: 30 },
   // 图鉴入口:黄房子放大 2 倍到 256×384,推到密林预留区的东北角(scene 右边界 2304,留够贴图边距)。
-  { id: "library", url: houseYellowUrl, w: 256, h: 384, x: 2150, y: 420, route: "/collection", labelKey: "base.building.collection", labelYFrac: 0.66, labelFontPx: 26 },
+  { id: "library", url: houseYellowUrl, w: 256, h: 384, x: 2150, y: 420, route: "/collection", labelKey: "base.building.collection", labelYFrac: 0.50, labelFontPx: 30 },
   // 西南角碎岛(ARCHIPELAGO_MASK 第 25 行 col4-7,一座 4 格宽的独立小岛):放大幅度收回到 1.15
   // 倍(用户反馈翻倍太夸张),128×192 → 147×221,x=440 让房子贴岛屿右侧,岛左侧留给树。
-  { id: "home", url: houseBlueUrl, w: 147, h: 221, x: 440, y: 1684, route: "/profile", labelKey: "base.building.achievement", labelYFrac: 0.49, labelFontPx: 17 },
+  { id: "home", url: houseBlueUrl, w: 147, h: 221, x: 440, y: 1684, route: "/profile", labelKey: "base.building.achievement", labelYFrac: 0.39, labelFontPx: 30 },
 ];
 
 /** 塔顶雉堞环上那位守卫的缩放:用户反馈太小,在原 0.67 的基础上再乘 3。 */
@@ -109,25 +115,32 @@ export interface PatrolGuardDef {
   fh: number;
   /** 跑步循环帧动画时长(秒)。 */
   runDur: number;
-  /** 来回巡逻一整趟(左→右→左)的时长(秒)。 */
-  patrolDur: number;
-  /** 负值 animation-delay,用来错开两名守卫的相位,不会同步同向走。 */
-  delay: number;
+  /** 左右来回一整趟(左→右→左)的时长(秒)。 */
+  patrolXDur: number;
+  /** 上下来回一整趟(上→下→上)的时长(秒),故意跟 patrolXDur 不同周期,不然每一圈都沿同一条对角线走。 */
+  patrolYDur: number;
+  /** 负值 animation-delay,错开左右巡逻的起始相位。 */
+  delayX: number;
+  /** 负值 animation-delay,错开上下巡逻的起始相位。 */
+  delayY: number;
   /** 巡逻路径中点(地面锚点,门前的地面)。 */
   x: number;
   y: number;
-  /** 从中点往两侧各走多远(px)。 */
-  range: number;
+  /** 从中点往左右各走多远(px)。 */
+  rangeX: number;
+  /** 从中点往上下各走多远(px)。 */
+  rangeY: number;
 }
 
 /**
- * 海盗湾门前来回巡逻的守卫(用户要求"派几个海盗来回走路,巡视海盗湾")。
- * 路线:以塔的正门前地面为中点,沿海岸线方向(x 轴)来回走 range px,走到头转身
- * (用 scaleX(-1) 翻转朝向),同时播放跑步循环帧——两个动画分属不同 CSS 属性
- * (background-position 和 transform),可以在同一元素上同时跑,互不影响。
- * 两名守卫一个用长枪武将、一个用弓箭手贴图,巡逻半径也不同,看起来不是同一个人的克隆。
+ * 海盗湾门前巡逻的守卫(用户要求"派几个海盗来回走路";左右巡逻已有之后又追加"再加一个上下"——
+ * 是在原有左右巡逻基础上叠加一条独立的上下巡逻轴,不是换成随机游走,试过的随机目标点+transition
+ * 方案因为轨迹是斜线、缺少像素风格该有的"到头才转身"逻辑,被反馈"看起来像一张纸在滑",已废弃)。
+ * 两名守卫一个用长枪武将、一个用弓箭手贴图,巡逻半径和周期都不同,看起来不是同一个人的克隆。
+ * 2026-07-19 七度追加(用户反馈"走的太快、换方向太生硬"):patrolXDur/patrolYDur 整体拉长、
+ * runDur 同步放慢(具体的"边界停留+瞬时转身"逻辑在 LivingWorldBuildings.tsx 的 keyframes 里)。
  */
 export const PATROL_GUARDS: readonly PatrolGuardDef[] = [
-  { url: warriorPurpleRunUrl, frames: 6, fw: 192, fh: 192, runDur: 0.7, patrolDur: 7, delay: 0, x: 1052, y: 1560, range: 55 },
-  { url: archerPurpleRunUrl, frames: 4, fw: 192, fh: 192, runDur: 0.55, patrolDur: 6, delay: -3, x: 1052, y: 1600, range: 40 },
+  { url: warriorPurpleRunUrl, frames: 6, fw: 192, fh: 192, runDur: 1.0, patrolXDur: 12, patrolYDur: 9, delayX: 0, delayY: -2, x: 1052, y: 1560, rangeX: 55, rangeY: 30 },
+  { url: archerPurpleRunUrl, frames: 4, fw: 192, fh: 192, runDur: 0.85, patrolXDur: 10, patrolYDur: 7.5, delayX: -3, delayY: -1, x: 1052, y: 1600, rangeX: 40, rangeY: 22 },
 ];

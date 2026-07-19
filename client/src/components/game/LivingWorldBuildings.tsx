@@ -78,43 +78,68 @@ function GuardSprite() {
 }
 
 /**
- * 城楼门前来回巡逻的守卫。两个动画叠在同一个元素上,分属不同 CSS 属性,互不干扰:
- * - 跑步循环帧(background-position,steps 逐帧)
- * - 左右平移 + 到头转身(transform:translateX + scaleX,ease-in-out 来回)
- * 平移距离(range)通过 CSS 变量 --lw-range 传入 lw-patrol 关键帧,不用为每个守卫单独生成
- * 一份 keyframes。
+ * 城楼门前巡逻守卫的两根轴独立摆动,叠在两层元素上,分属不同 CSS 属性,互不干扰:
+ * - 跑步循环帧(background-position,steps 逐帧)—— 内层
+ * - 左右平移(transform:translateX,ease-in-out 来回,不翻转朝向,见下方八度追加)—— 内层
+ * - 上下平移(transform:translateY,ease-in-out 来回,独立周期)—— 外层包一层 wrapper
+ * 内外两层各自的 transform 会按 CSS 规则复合(父 translateY 之上叠加子的 translateX),
+ * X/Y 用不同的巡逻时长(patrolXDur ≠ patrolYDur)避免每一圈都沿同一条对角线来回,
+ * 但不是随机瞬移到某个点——用户要求"左右已有,再加一个上下",不是把已有的直线巡逻换成
+ * 随机游走(之前试过 JS 随机目标点 + transition,平移轨迹是斜线且没有独立转身逻辑,
+ * 视觉上像"一张纸在滑",被否决)。
+ * 2026-07-19 七度追加(用户反馈"走的太快、换方向时太生硬"):每条腿的边界前后各加一小段
+ * 停留(dwell),不再是一到边界立刻反向;patrolXDur/patrolYDur 整体拉长、runDur(跑步循环帧
+ * 时长)同步放慢,移动速度和腿部动画频率一起降下来。
+ * 2026-07-19 八度追加(用户反馈"人物为啥会旋转,旋转就会变成一张纸,不能只平移吗"):
+ * X 轴原来用 scaleX(-1) 让贴图在到头时翻面朝向反方向,用户体感上这就是"旋转",不管有没有
+ * 加 steps(1) 卡瞬时跳变,只要贴图会经历翻转就有"纸片感"。改成纯平移:去掉 scaleX,人物
+ * 始终保持同一朝向,只在 X/Y 两根轴上来回移动位置,不再有任何翻转/旋转类 transform。
  */
 const PATROL_KEYFRAMES = `
 @keyframes lw-slide-1152 { to { background-position: -1152px 0; } }
 @keyframes lw-slide-768 { to { background-position: -768px 0; } }
-@keyframes lw-patrol {
-  0%, 100% { transform: translateX(calc(var(--lw-range) * -1px)) scaleX(1) scale(var(--lw-pg-scale)); }
-  49% { transform: translateX(calc(var(--lw-range) * 1px)) scaleX(1) scale(var(--lw-pg-scale)); }
-  50% { transform: translateX(calc(var(--lw-range) * 1px)) scaleX(-1) scale(var(--lw-pg-scale)); }
-  99% { transform: translateX(calc(var(--lw-range) * -1px)) scaleX(-1) scale(var(--lw-pg-scale)); }
+@keyframes lw-patrol-x {
+  0%, 8% { transform: translateX(calc(var(--lw-rangex) * -1px)) scale(var(--lw-pg-scale)); }
+  42%, 58% { transform: translateX(calc(var(--lw-rangex) * 1px)) scale(var(--lw-pg-scale)); }
+  92%, 100% { transform: translateX(calc(var(--lw-rangex) * -1px)) scale(var(--lw-pg-scale)); }
+}
+@keyframes lw-patrol-y {
+  0%, 8% { transform: translateY(calc(var(--lw-rangey) * -1px)); }
+  42%, 58% { transform: translateY(calc(var(--lw-rangey) * 1px)); }
+  92%, 100% { transform: translateY(calc(var(--lw-rangey) * -1px)); }
 }
 `;
 
 function PatrolGuardSprite({ def }: { def: PatrolGuardDef }) {
-  const { url, fw, fh, frames, runDur, patrolDur, delay, x, y, range } = def;
+  const { url, fw, fh, frames, runDur, patrolXDur, patrolYDur, delayX, delayY, x, y, rangeX, rangeY } = def;
   return (
     <div
-      className="pixelated pointer-events-none absolute"
+      className="pointer-events-none absolute"
       style={{
         left: x - fw / 2,
         top: y - fh,
         width: fw,
         height: fh,
         zIndex: 1000 + Math.round(y),
-        backgroundImage: `url("${url}")`,
-        transformOrigin: "bottom center",
-        // @ts-expect-error CSS 自定义属性,lw-patrol 关键帧里用 calc(var(--lw-range) * 1px) 读取
-        "--lw-range": range,
-        "--lw-pg-scale": PATROL_GUARD_SCALE,
-        animation: `lw-slide-${frames * fw} ${runDur}s steps(${frames}) infinite, lw-patrol ${patrolDur}s ease-in-out infinite`,
-        animationDelay: `0s, ${delay}s`,
+        // @ts-expect-error CSS 自定义属性,lw-patrol-y 关键帧里用 calc(var(--lw-rangey) * 1px) 读取
+        "--lw-rangey": rangeY,
+        animation: `lw-patrol-y ${patrolYDur}s ease-in-out infinite`,
+        animationDelay: `${delayY}s`,
       }}
-    />
+    >
+      <div
+        className="pixelated pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: `url("${url}")`,
+          transformOrigin: "bottom center",
+          // @ts-expect-error CSS 自定义属性,lw-patrol-x 关键帧里用 calc(var(--lw-rangex) * 1px) 读取
+          "--lw-rangex": rangeX,
+          "--lw-pg-scale": PATROL_GUARD_SCALE,
+          animation: `lw-slide-${frames * fw} ${runDur}s steps(${frames}) infinite, lw-patrol-x ${patrolXDur}s ease-in-out infinite`,
+          animationDelay: `0s, ${delayX}s`,
+        }}
+      />
+    </div>
   );
 }
 
