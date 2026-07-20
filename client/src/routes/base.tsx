@@ -3,16 +3,19 @@
 // S19 19.1b 第一轮:群岛地形+树木复刻(docs/tasks/s19-living-world-shell.md),
 // 四建筑/导航外壳(19.1/19.2/19.3)待用户圈定位置后再接入。
 // S20 在此基础上接入「驯服一个音标→长出一个代表物」的世界成长。
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useT } from "../i18n/I18nContext";
 import { getBase } from "../api/base";
-import type { BaseResponse } from "../types/api";
+import { getForest } from "../api/forest";
+import type { BaseResponse, ForestResponse } from "../types/api";
 import { FitStage } from "../components/game/FitStage";
 import { LivingWorldArchipelago, LIVING_WORLD_KEYFRAMES } from "../components/game/LivingWorldScene";
 import { LivingWorldBuildings } from "../components/game/LivingWorldBuildings";
 import { SCENE_H, SCENE_W } from "../game/living-world-archipelago";
 import { FtueCelebration } from "../components/ftue/FtueCelebration";
+import { WorldGrowthCelebration } from "../components/game/WorldGrowthCelebration";
+import { useWorldCatalogUnlocks } from "../hooks/useWorldCatalogUnlocks";
 
 // 场景内海水本身是平涂纯色(参考图同款),页面留边取同一海色即视觉无缝。
 const SEA_COLOR = "#47aba9";
@@ -20,7 +23,7 @@ const SEA_COLOR = "#47aba9";
 type LoadState =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "success"; data: BaseResponse };
+  | { status: "success"; data: BaseResponse; forest: ForestResponse };
 
 export function BasePage() {
   const t = useT();
@@ -30,8 +33,8 @@ export function BasePage() {
   const fetchData = useCallback(async () => {
     setLoadState({ status: "loading" });
     try {
-      const data = await getBase();
-      setLoadState({ status: "success", data });
+      const [data, forest] = await Promise.all([getBase(), getForest()]);
+      setLoadState({ status: "success", data, forest });
     } catch (err) {
       const message = err instanceof Error ? err.message : t("error.loadFailed");
       setLoadState({ status: "error", message });
@@ -41,6 +44,26 @@ export function BasePage() {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  // S20 20.3:已驯服的音标 phonemeId → symbol。点击代表物大多读单词真人录音,但 48 个里有
+  // 16 个(方案二临时换的配图词,没有 Word 表录音)读不了单词,退回读音标本身发音,
+  // 所以 symbol 仍然需要保留传给 LivingWorldScene(见 NO_WORD_AUDIO_KEYS)。
+  // 只有 status === "success" 时才有真实数据,其余状态传 null 让解锁 hook 等数据到达再判定。
+  const unlockedPhonemes = useMemo(() => {
+    if (loadState.status !== "success") return null;
+    const map = new Map<number, string>();
+    for (const monster of loadState.forest.monsters) {
+      if (monster.tamed) map.set(monster.phonemeId, monster.symbol);
+    }
+    return map;
+  }, [loadState]);
+
+  const unlockedPhonemeIds = useMemo(
+    () => (unlockedPhonemes ? new Set(unlockedPhonemes.keys()) : null),
+    [unlockedPhonemes],
+  );
+
+  const { current: growingEntry, dismissCurrent } = useWorldCatalogUnlocks(unlockedPhonemeIds);
 
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: SEA_COLOR }}>
@@ -80,13 +103,14 @@ export function BasePage() {
           </button>
 
           <FitStage width={SCENE_W} height={SCENE_H} seaColor={SEA_COLOR}>
-            <LivingWorldArchipelago />
+            <LivingWorldArchipelago unlockedPhonemes={unlockedPhonemes ?? undefined} />
             <LivingWorldBuildings />
           </FitStage>
         </>
       )}
 
       <FtueCelebration />
+      <WorldGrowthCelebration entry={growingEntry} onDone={dismissCurrent} />
     </div>
   );
 }

@@ -320,6 +320,10 @@ const en: Translations = {
   "settings.privacy": "Privacy",
   "settings.comingSoon": "Coming Soon",
 
+  // World growth (S20 20.3: tame a phoneme -> a decoration grows on the island)
+  "base.worldGrewPrefix": "Your world grew ",
+  "base.worldGrewSuffix": "!",
+
   // FTUE onboarding (S6; S18 removed the middle forge step)
   "ftue.welcomeTitle": "Welcome to Sound Isles!",
   "ftue.welcomeBody": "Catch a sound monster, tame it, and watch your world grow!",

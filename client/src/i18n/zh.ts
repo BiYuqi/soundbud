@@ -320,6 +320,10 @@ const zh = {
   "settings.privacy": "隐私",
   "settings.comingSoon": "敬请期待",
 
+  // 世界成长(S20 20.3:驯服一个音标 -> 岛上长出一个代表物)
+  "base.worldGrewPrefix": "你的世界长出了",
+  "base.worldGrewSuffix": "！",
+
   // FTUE 新手引导 (S6;S18 删掉了中间的合成台步骤)
   "ftue.welcomeTitle": "欢迎来到声音群岛！",
   "ftue.welcomeBody": "去抓声音怪，驯服它，让世界跟着你一起成长吧！",

@@ -1,10 +1,13 @@
 // 2026-07-19 S20 开工前用户拍板的范围受限静态原型:东区(海盗湾右侧、图鉴入口下方)摆一个
-// 栅栏围起来的动物角。只做静态摆放,不接驯服数据/解锁逻辑/游戏功能,坐标全部手写核对。
+// 栅栏围起来的动物角,只做栅栏结构,坐标全部手写核对。
 //
-// 风格例外说明(读代码的人不要以为是失误):这个动物角的 7 只动物故意跨 4 个素材包混搭
-// (Tiny Swords 原生 + Animals + CuteFantasyFree + PixelFarmRPG),打破了项目"同类素材禁混搭"
-// 的铁律(见 CLAUDE.md/docs/tasks/s20-world-growth.md 20.0a)。这是用户在本次任务里明确点名
-// 要求的一次性例外,只在东区这个动物角生效,不代表全站规则改了,不要照抄这个混搭模式到别处。
+// 2026-07-19(20.3 落地后)补记:围栏内原先摆的 7 只跨包混搭测试动物(4 羊+3 鸡,当初是
+// 20.0a 素材目检阶段"故意跨包混搭"的一次性例外)已删除——世界成长(20.1/20.3)上线后,
+// `world-catalog.ts` 里由真实驯服数据驱动的 lamb/chick 等代表物已经落在这片区域,旧的
+// 静态测试动物留着会造成"同一片围栏里又是羊又是羊"的重复观感,故清掉,只留栅栏结构当
+// "动物角"主题背景。7 只测试动物用过的素材包(Animals/CuteFantasyFree/PixelFarmRPG/
+// SproutLandsSprites)本身仍在生产环境使用(catalog 里的真实代表物用的就是它们),
+// 删除的只是这批一次性摆放的静态测试帧。
 //
 // 围栏素材核对方式:用 PIL 逐像素读 CuteFantasyFree/Outdoordecoration/Fences.png(64×64)的
 // alpha 通道,发现里面其实是 3 类独立子图案(不是单一整图):
@@ -17,15 +20,7 @@
 // 具体核对脚本见任务记录,此处只保留核对后的最终裁切矩形常量。
 import fencesUrl from "../assets/pixel/CuteFantasyFree/Outdoordecoration/Fences.png";
 
-import sheepIdleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Resources/Meat/Sheep/Sheep_Idle.png";
-import sheep1Url from "../assets/pixel/Animals/Sheep/Sheep1.png";
-import sheepCffUrl from "../assets/pixel/CuteFantasyFree/Animals/Sheep/Sheep.png";
-import sheepPfrpgUrl from "../assets/pixel/PixelFarmRPG/Animals/Sheep.png";
-import chickenPfrpgUrl from "../assets/pixel/PixelFarmRPG/Animals/Chicken.png";
-import chickenCffUrl from "../assets/pixel/CuteFantasyFree/Animals/Chicken/Chicken.png";
-import chickenSproutUrl from "../assets/pixel/SproutLandsSprites/Characters/Free Chicken Sprites.png";
-
-import { TILE, type SheetDecoDef } from "./living-world-archipelago";
+import { TILE } from "./living-world-archipelago";
 
 /**
  * 精灵表裁一帧后当静态贴图用(围栏局部 / 动物图集里的一帧)。
@@ -131,47 +126,4 @@ export const EAST_PEN_FENCE: readonly CroppedDecoDef[] = [
   ...hRun(STEP1_X, STEP2_X, BOTTOM_MID),
   ...vRun(BOTTOM_MID, BOTTOM_EAST, STEP2_X, true),
   ...hRun(STEP2_X, EAST_PEN_RIGHT, BOTTOM_EAST),
-];
-
-// ════════════════════════════════════════════════════════════════
-// 围栏内 7 只动物(4 羊 + 3 鸡),故意跨包混搭(见文件顶部说明),手写坐标错落摆放,
-// 全部落在围栏内侧(留出柱宽/栏杆厚度的安全边距,不压栏杆)。
-// 羊 ×4:Tiny Swords 原生(Sheep_Idle,已有的 SheetSprite 动画路径,原生尺寸,不额外裁切)/
-//        Animals 包(Sheep1,单帧整图)/ CuteFantasyFree(2×2 姿势图集裁左上一帧)/
-//        PixelFarmRPG(5 帧行走图集裁第 1 帧)。
-// 鸡 ×3:PixelFarmRPG(5 帧图集裁第 1 帧)/ CuteFantasyFree(2×2 姿势图集裁左上一帧)/
-//        SproutLandsSprites(小鸡图集裁左上角一帧,注意这张图实际画的是雏鸡而非成年鸡,
-//        文件名"Free Chicken Sprites"名不副实,已用 PIL 核对网格,裁的是干净的单帧,不是硬塞整图)。
-// ════════════════════════════════════════════════════════════════
-
-/** Tiny Swords 原生羊(Sheep_Idle = 768×128,6 帧 128×128,复用项目里 Sheep_Grass 同款
- * SheetSprite 播放方式,原生分辨率显示——这个素材家族在本项目里一直是原生 1x 使用
- * (island-layouts.ts / map-sample.tsx 的 Sheep_Grass 同款,没有额外缩放),1x 本身就是
- * "整数倍"的特例,不重新发明缩放机制。 */
-export const EAST_PEN_SHEEP_IDLE: SheetDecoDef = {
-  url: sheepIdleUrl,
-  fw: 128,
-  fh: 128,
-  frames: 6,
-  x: 1420,
-  y: 1000,
-  dur: 1.5,
-};
-
-// 2026-07-19 围栏放大到 14×10 格(x1216-2112,y832-1472)后,7 只动物从原来挤在西北角一小块
-// 重新摊开摆满整个围栏内部(每只之间留够单体尺寸的间距,不再互相压住),边距离围栏四边至少
-// 留 80px 安全边距不贴栏杆。缩放倍数沿用上一轮 Playwright 实测核对过的值不变。
-export const EAST_PEN_ANIMALS: readonly CroppedDecoDef[] = [
-  // 羊:Animals 包(单帧整图 32×32,2x)
-  { url: sheep1Url, sheetW: 32, sheetH: 32, cropX: 0, cropY: 0, cropW: 32, cropH: 32, scale: 2, x: 1950, y: 950, anchor: "bottomCenter" },
-  // 羊:CuteFantasyFree(64×64,2×2 姿势图集,取左上角 32×32 站立帧,4x)
-  { url: sheepCffUrl, sheetW: 64, sheetH: 64, cropX: 0, cropY: 0, cropW: 32, cropH: 32, scale: 4, x: 1650, y: 1300, anchor: "bottomCenter" },
-  // 羊:PixelFarmRPG(240×48,5 帧 48×48 行走图集,取第 1 帧,2x)
-  { url: sheepPfrpgUrl, sheetW: 240, sheetH: 48, cropX: 0, cropY: 0, cropW: 48, cropH: 48, scale: 2, x: 1850, y: 1150, anchor: "bottomCenter" },
-  // 鸡:PixelFarmRPG(240×48,5 帧 48×48,取第 1 帧,2x)
-  { url: chickenPfrpgUrl, sheetW: 240, sheetH: 48, cropX: 0, cropY: 0, cropW: 48, cropH: 48, scale: 2, x: 1500, y: 1250, anchor: "bottomCenter" },
-  // 鸡:CuteFantasyFree(64×64,2×2 姿势图集,取左上角 32×32 帧,4x)
-  { url: chickenCffUrl, sheetW: 64, sheetH: 64, cropX: 0, cropY: 0, cropW: 32, cropH: 32, scale: 4, x: 1750, y: 1000, anchor: "bottomCenter" },
-  // 鸡(雏鸡):SproutLandsSprites(64×32,4 列×2 行网格,取左上角 16×16 静止帧,4x)
-  { url: chickenSproutUrl, sheetW: 64, sheetH: 32, cropX: 0, cropY: 0, cropW: 16, cropH: 16, scale: 4, x: 1950, y: 1350, anchor: "bottomCenter" },
 ];
