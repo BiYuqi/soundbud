@@ -303,22 +303,24 @@ const en: Translations = {
   // Base (S5 home island; forge table + guest orders retired in S18)
   "base.continueAdventure": "Continue Adventure",
   // S19 four-building navigation (the island itself is the nav, replacing the old sidebar)
+  // S22: the achievement cottage was removed from the map; achievements moved into Settings.
   "base.building.explore": "Explore",
   "base.building.battle": "Pirate Bay",
   "base.building.collection": "Field Guide",
-  "base.building.achievement": "Achievements",
   "base.backToIsland": "Back to Island",
   "base.settings": "Settings",
 
-  // Settings page (S19 19.3; language/sfx/logout migrated from the old Sidebar, plus new placeholder groups)
+  // Settings page (S19 19.3; language/sfx/logout migrated from the old Sidebar)
+  // S22: merged in the old /profile page (avatar/nickname/growth stats/achievement wall/clear data).
+  // S22 round 2: removed the Account/Data Management/About/Help/Privacy placeholder groups per user request —
+  // they were static "coming soon" stubs that never shipped.
   "settings.title": "Settings",
   "settings.general": "General",
-  "settings.account": "Account",
-  "settings.dataManagement": "Data Management",
-  "settings.about": "About",
-  "settings.help": "Help",
-  "settings.privacy": "Privacy",
-  "settings.comingSoon": "Coming Soon",
+  "settings.profileSection": "Profile",
+  "settings.growthSection": "Growth",
+  "settings.achievementsSection": "Achievements",
+  "settings.achievementHiddenName": "Mystery Achievement",
+  "settings.achievementHiddenCondition": "Unlocks on a hidden condition",
 
   // World growth (S20 20.3: tame a phoneme -> a decoration grows on the island)
   "base.worldGrewPrefix": "Your world grew ",

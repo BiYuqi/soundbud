@@ -37,16 +37,18 @@
 //   看起来像一张纸在滑",而且用户原意只是"左右已经有了,再加一个上下",不是要随机化——
 //   改回纯 CSS keyframes:在原有 X 轴来回(含到头转身)基础上叠加一条独立周期的 Y 轴来回,
 //   两根轴分属两层元素的 transform,靠 CSS 复合,不会互相覆盖(见 PatrolGuardSprite)。
+// 2026-07-20(S22 方向调整):id="home"(成就小屋)整个撤下地图,原因见
+// docs/tasks/s22-home-cottage.md——用户不要地图上单独一个"成就"入口,改并入右上角 Settings。
+// 西南角碎岛不再放建筑,houseBlueUrl 随之移除(BUILDINGS 数组里已无引用)。
 import towerPurpleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Purple Buildings/Tower.png";
 import houseYellowUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Yellow Buildings/House1.png";
-import houseBlueUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/House2.png";
 import castleBlueUrl from "../assets/pixel/Tiny Swords (Free Pack)/Buildings/Blue Buildings/Castle.png";
 import warriorPurpleIdleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Purple Units/Warrior/Warrior_Idle.png";
 import warriorPurpleRunUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Purple Units/Warrior/Warrior_Run.png";
 import archerPurpleRunUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Purple Units/Archer/Archer_Run.png";
 import type { SheetDecoDef } from "./living-world-archipelago";
 
-export type BuildingId = "forest" | "battle" | "library" | "home";
+export type BuildingId = "forest" | "battle" | "library";
 
 export interface BuildingDef {
   id: BuildingId;
@@ -71,7 +73,7 @@ export interface BuildingDef {
 // - forest 城堡门洞深蓝色块起于 0.762 → labelYFrac 0.64
 // - battle 塔身门洞深色块起于 0.715 → labelYFrac 0.60
 // - library 黄房子门洞深色块起于 0.781 → labelYFrac 0.66
-// - home 蓝房子门洞深色块起于 0.609(比其他几栋矮,窗台占比更大)→ labelYFrac 0.49
+// 2026-07-20:home(成就小屋)已撤下地图,西南角碎岛暂空(见上方 S22 方向调整记录)。
 export const BUILDINGS: readonly BuildingDef[] = [
   // 探险入口:蓝色城堡,原始贴图 320×256,放大 3 倍到 720×576。
   { id: "forest", url: castleBlueUrl, w: 720, h: 576, x: 421, y: 649, route: "/learn", labelKey: "base.building.explore", labelYFrac: 0.58, labelFontPx: 46 },
@@ -80,9 +82,6 @@ export const BUILDINGS: readonly BuildingDef[] = [
   { id: "battle", url: towerPurpleUrl, w: 205, h: 410, x: 1032, y: 1535, route: "/battle", labelKey: "base.building.battle", labelYFrac: 0.52, labelFontPx: 30 },
   // 图鉴入口:黄房子放大 2 倍到 256×384,推到密林预留区的东北角(scene 右边界 2304,留够贴图边距)。
   { id: "library", url: houseYellowUrl, w: 256, h: 384, x: 2150, y: 420, route: "/collection", labelKey: "base.building.collection", labelYFrac: 0.50, labelFontPx: 30 },
-  // 西南角碎岛(ARCHIPELAGO_MASK 第 25 行 col4-7,一座 4 格宽的独立小岛):放大幅度收回到 1.15
-  // 倍(用户反馈翻倍太夸张),128×192 → 147×221,x=440 让房子贴岛屿右侧,岛左侧留给树。
-  { id: "home", url: houseBlueUrl, w: 147, h: 221, x: 440, y: 1684, route: "/profile", labelKey: "base.building.achievement", labelYFrac: 0.39, labelFontPx: 30 },
 ];
 
 /** 塔顶雉堞环上那位守卫的缩放:用户反馈太小,在原 0.67 的基础上再乘 3。 */

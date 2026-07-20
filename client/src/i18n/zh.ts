@@ -302,23 +302,24 @@ const zh = {
   "base.continueAdventure": "继续冒险",
   // S19 四建筑导航(整岛即导航,取代旧侧栏)
   // 2026-07-18 改版:探险/图鉴互换位置(探险入口=城堡挪到西侧,图鉴入口=黄房子挪到东北),
-  // 小屋(个人页)搬到西南碎岛改名成就。2026-07-19 精简名字:探险入口→探险,图鉴入口→图鉴。
+  // 2026-07-19 精简名字:探险入口→探险,图鉴入口→图鉴。
+  // 2026-07-20(S22):成就小屋撤下地图,base.building.achievement 键随之删除,成就并入 Settings。
   "base.building.explore": "探险",
   "base.building.battle": "海盗湾",
   "base.building.collection": "图鉴",
-  "base.building.achievement": "成就",
   "base.backToIsland": "回岛",
   "base.settings": "设置",
 
-  // Settings 页(S19 19.3;从旧 Sidebar 迁移语言/音效/登出,新增占位分组)
+  // Settings 页(S19 19.3;从旧 Sidebar 迁移语言/音效/登出)
+  // S22:并入原 /profile 整页(头像/昵称/成长数据/成就墙/清除数据),profile 路由已删除。
+  // S22 二轮:账号/数据管理/关于/帮助/隐私几个从未实现的静态占位分组按用户要求整组删除。
   "settings.title": "设置",
   "settings.general": "通用",
-  "settings.account": "账号",
-  "settings.dataManagement": "数据管理",
-  "settings.about": "关于",
-  "settings.help": "帮助",
-  "settings.privacy": "隐私",
-  "settings.comingSoon": "敬请期待",
+  "settings.profileSection": "个人资料",
+  "settings.growthSection": "成长数据",
+  "settings.achievementsSection": "成就",
+  "settings.achievementHiddenName": "神秘成就",
+  "settings.achievementHiddenCondition": "达成隐藏条件即可解锁",
 
   // 世界成长(S20 20.3:驯服一个音标 -> 岛上长出一个代表物)
   "base.worldGrewPrefix": "你的世界长出了",

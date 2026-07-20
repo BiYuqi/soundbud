@@ -13,10 +13,9 @@ import { ALL_ISLANDS, type IslandDef } from "../game/island-layouts";
 import { useFtue } from "../context/FtueContext";
 import { useAuth } from "../context/AuthContext";
 import { getProfileSummary } from "../api/profile";
+import { GameHud } from "../components/game/GameHud";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
-import carvedUrl from "../assets/pixel/Tiny Swords/UI/Banners/Carved_3Slides.png";
-import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
 
 const TITLE_H = 68;
 const TITLE_GAP = 8;
@@ -58,38 +57,7 @@ function computeLayout(): { metas: IslandLayoutMeta[]; totalH: number } {
 // 海盗湾胜利也不发经验)，展示这个数字纯属误导，参见 profile 页 autoJump 需求讨论。
 // 星星能量（原 💎 那个数字）背后是 starEnergy 森林商店，但前端从未做过商店页面，
 // 全仓库找不到第二个消费点，是个孤儿数据，这次一并从 HUD 里去掉（后端逻辑不动）。
-interface HudProps {
-  nickname: string | null;
-  soundBlocks: number;
-  conqueredCount: number;
-  totalMonsters: number;
-}
-
-function Hud({ nickname, soundBlocks, conqueredCount, totalMonsters }: HudProps) {
-  const panelW = 180;
-  const panelH = 64;
-  return (
-    <div className="relative" style={{ width: panelW, height: panelH }}>
-      <img src={carvedUrl} alt="" width={panelW} height={panelH} className="pixelated absolute inset-0" />
-      <div className="absolute inset-0 flex flex-col justify-center gap-1 px-4">
-        {nickname && (
-          <span className="truncate text-xs font-bold" style={{ color: "#6f6046" }}>
-            {nickname}
-          </span>
-        )}
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1 text-xs font-bold" style={{ color: "#6f6046" }}>
-            <img src={coinUrl} alt="" width={14} height={14} className="pixelated" />
-            {soundBlocks}
-          </span>
-          <span className="text-xs font-bold" style={{ color: "#6f6046" }}>
-            🚩{conqueredCount}/{totalMonsters}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
+// 2026-07-20:组件本体抽到 components/game/GameHud.tsx,/base 页 S22 改版也要用同款木牌 HUD。
 
 function SeaPath({ metas }: { metas: IslandLayoutMeta[] }) {
   const segments: string[] = [];
@@ -225,11 +193,11 @@ export function ContinentMapPage() {
 
         {!isLoading && !error && hero && (
           <div className="pointer-events-none sticky top-3 z-50 flex w-full justify-end pr-3">
-            <Hud
+            <GameHud
               nickname={user?.nickname ?? null}
-              soundBlocks={soundBlocks}
-              conqueredCount={conqueredCount}
-              totalMonsters={totalMonsters}
+              coins={soundBlocks}
+              progressCurrent={conqueredCount}
+              progressTotal={totalMonsters}
             />
           </div>
         )}
