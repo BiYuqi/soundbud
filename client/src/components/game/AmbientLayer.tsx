@@ -1,10 +1,11 @@
-// S21 —— 氛围活层:日夜/下雨/彩虹(视口级,盖满整个页面含海水留边)+ 小船/小鸟/蝴蝶/夜间灯光
+// S21 —— 氛围活层:下雨/彩虹(视口级,盖满整个页面含海水留边)+ 小船/小鸟/夜间灯光
 // (场景像素坐标级,随 FitStage 一起缩放)。全部纯装饰:pointer-events:none,不挡建筑热区、
 // 不阻塞交互、不依赖服务端。`prefers-reduced-motion` 时全部动画静止(见 usePrefersReducedMotion)。
+// 原来还有一层全屏日夜色调蒙层,按用户反馈("整个 /base 页发灰")去掉了——用户截图实测
+// dusk 档的橙红蒙层叠在青绿色海水上会互相中和显得发闷,不要这层色调、只保留下雨+彩虹。
 import { useAmbientClock } from "../../hooks/useAmbientClock";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { usePirateDockState } from "../../hooks/usePirateDockState";
-import type { DayPhase } from "../../game/ambient-hash";
 import { BUILDINGS } from "../../game/living-world-buildings";
 import {
   BIRD_CELL,
@@ -19,13 +20,6 @@ import {
   BOAT_CELL,
   BOAT_SHEET_SIZE,
   BOAT_URL,
-  BUTTERFLY_CELL_H,
-  BUTTERFLY_CELL_W,
-  BUTTERFLY_FLAP_FRAMES,
-  BUTTERFLY_SCALE,
-  BUTTERFLY_SHEET_H,
-  BUTTERFLY_SHEET_W,
-  BUTTERFLY_URL,
   PIRATE_CELL,
   PIRATE_FRAMES,
   PIRATE_SCALE,
@@ -85,41 +79,11 @@ export const AMBIENT_KEYFRAMES = `
   87.5% { transform: translate(-70.7px, 20.5px); }
   100% { transform: translate(0px, 0px); }
 }
-@keyframes s21-butterfly-flap { to { background-position: -${BUTTERFLY_FLAP_FRAMES * BUTTERFLY_CELL_W * BUTTERFLY_SCALE}px 0px; } }
-@keyframes s21-butterfly-loop-1 {
-  0% { transform: translate(0px, 0px); }
-  12.5% { transform: translate(18.4px, 5px); }
-  25% { transform: translate(26px, 17px); }
-  37.5% { transform: translate(18.4px, 29px); }
-  50% { transform: translate(0px, 34px); }
-  62.5% { transform: translate(-18.4px, 29px); }
-  75% { transform: translate(-26px, 17px); }
-  87.5% { transform: translate(-18.4px, 5px); }
-  100% { transform: translate(0px, 0px); }
-}
-@keyframes s21-butterfly-loop-2 {
-  0% { transform: translate(0px, 0px); }
-  12.5% { transform: translate(26.9px, 7.6px); }
-  25% { transform: translate(38px, 26px); }
-  37.5% { transform: translate(26.9px, 44.4px); }
-  50% { transform: translate(0px, 52px); }
-  62.5% { transform: translate(-26.9px, 44.4px); }
-  75% { transform: translate(-38px, 26px); }
-  87.5% { transform: translate(-26.9px, 7.6px); }
-  100% { transform: translate(0px, 0px); }
-}
 @keyframes s21-glow-pulse {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
 `;
-
-const DAY_PHASE_TINT: Record<DayPhase, string> = {
-  dawn: "rgba(255,176,120,0.16)",
-  day: "rgba(0,0,0,0)",
-  dusk: "rgba(255,120,90,0.22)",
-  night: "rgba(15,25,75,0.45)",
-};
 
 const RAIN_DROPS = Array.from({ length: 36 }, (_, i) => ({
   left: (i * 37) % 100,
@@ -128,22 +92,16 @@ const RAIN_DROPS = Array.from({ length: 36 }, (_, i) => ({
 }));
 
 /**
- * 视口级氛围(日夜色调 + 下雨 + 彩虹),盖满整个页面(含 FitStage letterbox 海水留边),
+ * 视口级氛围(下雨 + 彩虹),盖满整个页面(含 FitStage letterbox 海水留边),
  * 挂在 base.tsx 顶层、FitStage 外面。z-index 压在 FtueCelebration/WorldGrowthCelebration(1200)
  * 之下、设置齿轮按钮(z-40)之上,但全程 pointer-events:none,不影响任何点击。
  */
 export function AmbientSky() {
-  const { phase, raining, rainbow } = useAmbientClock();
+  const { raining, rainbow } = useAmbientClock();
   const reducedMotion = usePrefersReducedMotion();
-  const tintTransition = reducedMotion ? "none" : "background-color 3s ease";
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[900] overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: DAY_PHASE_TINT[phase], transition: tintTransition }}
-      />
-
       {raining && !reducedMotion && (
         <div className="absolute inset-0">
           {RAIN_DROPS.map((d, i) => (
@@ -211,8 +169,6 @@ export function AmbientWildlife() {
   const boatBox = BOAT_CELL * BOAT_SCALE;
   const pirateBox = PIRATE_CELL * PIRATE_SCALE;
   const birdBox = BIRD_CELL * BIRD_SCALE;
-  const butterflyW = BUTTERFLY_CELL_W * BUTTERFLY_SCALE;
-  const butterflyH = BUTTERFLY_CELL_H * BUTTERFLY_SCALE;
 
   return (
     <>
@@ -278,11 +234,6 @@ export function AmbientWildlife() {
       <BirdSprite x={750} y={350} loop="s21-bird-loop-1" loopDur={22} flapDur={0.55} delay={0} birdBox={birdBox} motionStyle={motionStyle} />
       <BirdSprite x={1850} y={260} loop="s21-bird-loop-2" loopDur={26} flapDur={0.5} delay={-6} birdBox={birdBox} motionStyle={motionStyle} />
 
-      {/* 2026-07-20 用户反馈蝴蝶飘在空草地上没意思,挪到树丛里:一只贴探险城堡东侧的树簇,
-          一只贴东北角密植的"森林预留区"。 */}
-      <ButterflySprite x={800} y={650} loop="s21-butterfly-loop-1" loopDur={9} delay={0} w={butterflyW} h={butterflyH} motionStyle={motionStyle} />
-      <ButterflySprite x={1750} y={300} loop="s21-butterfly-loop-2" loopDur={7.5} delay={-3} w={butterflyW} h={butterflyH} motionStyle={motionStyle} />
-
       {phase === "night" &&
         BUILDINGS.filter((b) => b.url).map((b) => (
           <div
@@ -337,45 +288,6 @@ function BirdSprite({
         backgroundPosition: `0px -${BIRD_FLY_ROW * BIRD_CELL * BIRD_SCALE}px`,
         backgroundSize: `${BIRD_SHEET_W * BIRD_SCALE}px ${BIRD_SHEET_H * BIRD_SCALE}px`,
         animation: `${loop} ${loopDur}s ease-in-out infinite, s21-bird-flap ${flapDur}s steps(${BIRD_FLY_FRAMES}) infinite`,
-        animationDelay: `${delay}s, 0s`,
-        ...motionStyle,
-      }}
-    />
-  );
-}
-
-function ButterflySprite({
-  x,
-  y,
-  loop,
-  loopDur,
-  delay,
-  w,
-  h,
-  motionStyle,
-}: {
-  x: number;
-  y: number;
-  loop: string;
-  loopDur: number;
-  delay: number;
-  w: number;
-  h: number;
-  motionStyle: React.CSSProperties;
-}) {
-  return (
-    <div
-      className="pixelated pointer-events-none absolute"
-      style={{
-        left: x,
-        top: y,
-        width: w,
-        height: h,
-        zIndex: 5000,
-        backgroundImage: `url("${BUTTERFLY_URL}")`,
-        backgroundPosition: "0px 0px",
-        backgroundSize: `${BUTTERFLY_SHEET_W * BUTTERFLY_SCALE}px ${BUTTERFLY_SHEET_H * BUTTERFLY_SCALE}px`,
-        animation: `${loop} ${loopDur}s ease-in-out infinite, s21-butterfly-flap 0.42s steps(${BUTTERFLY_FLAP_FRAMES}) infinite`,
         animationDelay: `${delay}s, 0s`,
         ...motionStyle,
       }}
