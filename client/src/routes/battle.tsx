@@ -26,28 +26,28 @@ import { sfx } from "../audio/sfx";
 
 import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Water Background color.png";
 import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
-import lancerIdleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Red Units/Lancer/Lancer_Idle.png";
-import lancerAttackUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Red Units/Lancer/Lancer_Right_Attack.png";
+import warriorIdleUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Purple Units/Warrior/Warrior_Idle.png";
+import warriorAttackUrl from "../assets/pixel/Tiny Swords (Free Pack)/Units/Purple Units/Warrior/Warrior_Attack1.png";
 
 type BattleQuestion = ListenQuestion | MinimalQuestion;
 type BattlePhase = "playing" | "won" | "lost" | "roundsOver";
 
-const BOSS_FRAME = 320;
-const BOSS_IDLE_FRAMES = 12;
-const BOSS_ATTACK_FRAMES = 3;
-// S14fix R3:整帧(320×320)缩放导致人物只占一小块,四周全是透明留白——实测 Lancer_Idle 12 帧
-// 非透明像素包围盒并集是 x:[114,184] y:[48,198](70×150,人物明显偏右下,不在帧中心)。
-// 这里改成"裁剪窗口"手法:内层 div 尺寸直接设为裁剪窗口大小(而非整帧 320×320),
-// backgroundPosition 用 keyframes 的 from/to 同时编码"裁剪偏移"+"逐帧步进偏移"两部分位移
-// (见下方 BOSS_KEYFRAMES),不需要额外一层 overflow-hidden 做二次裁剪。
-// 裁剪窗口在 idle bbox 基础上四周各留 15px 余量:x:[99,199) y:[33,213),对应 100×180(≈70:150
-// 人物真实比例外扩少量边距),窄高型贴合人物形状,不强行套正方形。
-// Right_Attack 出枪会捅到 x=307(超出裁剪窗口右边界 199),裁剪窗口按 idle 定,不为迁就
-// attack 的枪尖把 idle 状态稀释变小——枪尖被裁掉一截是可接受的短暂(450ms)反击动作代价。
-const BOSS_CROP_X = 99;
+const BOSS_FRAME = 192;
+const BOSS_IDLE_FRAMES = 8;
+const BOSS_ATTACK_FRAMES = 4;
+// 用户反馈:/base 页守卫/巡逻兵/船员统一用紫色 Warrior 站姿代表"海盗"(素材包无专属海盗贴图,
+// 见 living-world-buildings.ts / ambient-assets.ts 的注释),这里的 Boss 之前用的是红色 Lancer,
+// 和 /base 的"海盗"形象对不上,换成同一套 Warrior_Idle/Warrior_Attack1 保持全局一致。
+// 裁剪窗口手法沿用 S14fix R3 的思路(见下方 BOSS_KEYFRAMES):内层 div 尺寸设为裁剪窗口大小,
+// backgroundPosition 的 keyframes from/to 同时编码"裁剪偏移"+"逐帧步进偏移"。
+// 实测 Warrior_Idle 8 帧非透明像素包围盒并集是 x:[59,143] y:[48,137](84×89),四周各留 15px
+// 余量得到裁剪窗口 x:[44,158) y:[33,152),对应 114×119。Warrior_Attack1 挥剑的刀光扫到
+// x≈163,超出裁剪窗口右边界会被裁掉一截——裁剪窗口按 idle 定,不为迁就攻击特效把 idle 站姿
+// 缩小,和 Lancer 那版的取舍一致。
+const BOSS_CROP_X = 44;
 const BOSS_CROP_Y = 33;
-const BOSS_CROP_W = 100;
-const BOSS_CROP_H = 180;
+const BOSS_CROP_W = 114;
+const BOSS_CROP_H = 119;
 // 展示高度分两档,按视口宽度切换(见下方 useIsCompactViewport,断点 768px 与 Layout.tsx 的
 // md: 断点一致):移动端窄屏(问题2 一屏预算紧张)用压缩过的 COMPACT 值;桌面端(≥768px)维持
 // 早前已验收通过的观感量级,不因为凑手机一屏预算而把桌面也顺带缩小(桌面纵向空间本就充裕,
@@ -159,7 +159,7 @@ interface BossSpriteProps {
   displayH: number;
 }
 
-/** Boss 精灵(Tiny Swords Red Lancer)—— 与 CandidateButton 同款
+/** Boss 精灵(Tiny Swords Purple Warrior,与 /base 的海盗守卫同款)—— 与 CandidateButton 同款
  * "帧尺寸容器 + scale + steps() 位移动画"裁帧手法,不用 <img> 缩放变形;区别在于内层容器
  * 尺寸不是整帧 320×320,而是 BOSS_CROP_W×H 的裁剪窗口(见上方常量注释)——CSS background
  * 只在元素自身盒子范围内绘制,窗口外的透明留白天然不进渲染,不需要额外一层裁剪容器。
@@ -184,7 +184,7 @@ function BossSprite({ attacking, hitToken, displayH }: BossSpriteProps) {
             style={{
               width: BOSS_CROP_W,
               height: BOSS_CROP_H,
-              backgroundImage: `url("${attacking ? lancerAttackUrl : lancerIdleUrl}")`,
+              backgroundImage: `url("${attacking ? warriorAttackUrl : warriorIdleUrl}")`,
               transform: `scale(${scale})`,
               transformOrigin: "top left",
               animation: attacking
