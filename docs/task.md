@@ -53,7 +53,7 @@
 | S19 | [s19-living-world-shell](./tasks/s19-living-world-shell.md) | Living World 外壳:删侧栏底栏,/base 唯一首页,全新铺满视口大岛场景 + 四建筑固定导航 + /settings 收纳杂项 | 前端 | ✅ | S18 建议先行 |
 | S18 | [s18-forge-sunset](./tasks/s18-forge-sunset.md) | 合成/订单玩法退役 + 连锁处置(军团改源驯服怪、FTUE、音块降级为积分、表停写保数据) | 前后端 | ✅ | — |
 | S20 | [s20-world-growth](./tasks/s20-world-growth.md) | 世界成长:驯服一个音标,岛上长出一个代表物(48 节点,聚落制,演化不堆积) | 前后端 | ✅ 已完成 | S18、S19、素材 |
-| S21 | [s21-ambient-life](./tasks/s21-ambient-life.md) | 氛围活层:日夜/云雨彩虹/海浪/小船/小鸟蝴蝶,纯前端零后端 | 前端 | ⬜ spec 已定 | S19、素材 |
+| S21 | [s21-ambient-life](./tasks/s21-ambient-life.md) | 氛围活层:日夜/云雨彩虹/海浪/小船/小鸟蝴蝶,纯前端零后端 | 前端 | 🟡 施工完成,待用户验收 | S19、素材 |
 | S22 | [s22-home-cottage](./tasks/s22-home-cottage.md) | 小屋页:成长/成就/每日任务一屏(吸收原 S16) | 前后端 | ⬜ spec 已定 | S19、S18 |
 
 ### 二期占位(趣味批次后再拆)

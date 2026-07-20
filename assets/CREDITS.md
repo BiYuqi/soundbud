@@ -40,4 +40,16 @@ Animals 包原本无 license 文件,2026-07-19 WebFetch 存证 https://stojkea.i
 Tiny Swords 原生素材同区复用(未额外记账):`Terrain/Resources/Meat/Sheep/Sheep_Idle.png`(羊,6 帧 128×128,原生分辨率显示,复用 `Sheep_Grass` 同款 SheetSprite 播放方式)。
 
 ---
+
+## S21 氛围活层(2026-07-16 起下载,2026-07-20 首次正式用进生产代码)
+
+用于 `/base` 场景氛围层(`client/src/game/ambient-assets.ts`)的小船/小鸟/蝴蝶,纯装饰、不可点击。
+
+| 素材包 | 用途 | 许可 | 本地路径 |
+|--------|------|------|----------|
+| [Pixel Boats](https://minzinn.itch.io/pixel-boats-top-down-game-assets-32x32-64x64-pixel-art-free) by MinZinn | 小船(`boat/boat0001-sheet.png`,7×7=49 格旋转网格,取 4 个航向帧) | 免费,声称 CC-BY 4.0(包内无 license 文件,用户转述来源) | `client/src/assets/pixel/TopDownBoat/` |
+| [Pixel Art Bird 16x16](https://ma9ici4n.itch.io/pixel-art-bird-16x16) by ma9ici4n | 小鸟(`BirdSprite.png`,飞行 8 帧循环) | 免费(包内无 license 文件) | `client/src/assets/pixel/PixelArtBird16x16/` |
+| [Butterfly](https://opengameart.org/content/butterfly) by Jordan Irwin (AntumDeluge) | 蝴蝶(`PNG/16x32/butterfly.png`,取 3 帧扇翅循环) | CC-BY 3.0+(OGA-BY),需署名 Jordan Irwin (AntumDeluge) | `client/src/assets/pixel/butterfly-1.0/` |
+
+---
 CC0 全文:http://creativecommons.org/publicdomain/zero/1.0/

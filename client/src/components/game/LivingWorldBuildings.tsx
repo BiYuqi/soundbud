@@ -4,6 +4,7 @@
 import { useNavigate } from "react-router-dom";
 import { useT } from "../../i18n/I18nContext";
 import { useFtue } from "../../context/FtueContext";
+import { usePirateDockState } from "../../hooks/usePirateDockState";
 import { sfx } from "../../audio/sfx";
 import {
   BUILDINGS,
@@ -201,6 +202,10 @@ function LivingWorldBuildingItem({ def }: { def: BuildingDef }) {
 }
 
 export function LivingWorldBuildings() {
+  // S21:氛围船靠岸/出海的±1 联动——船出海时其中一名巡逻守卫算"跟船去了",岸上少一个;
+  // 船靠岸时他下船归队,两个都在。见 usePirateDockState 顶部注释(时间轴要和
+  // AmbientLayer.tsx 的 s21-boat-patrol keyframes 手动保持同步)。
+  const docked = usePirateDockState();
   return (
     <>
       <style>{PATROL_KEYFRAMES}</style>
@@ -209,9 +214,10 @@ export function LivingWorldBuildings() {
       ))}
       {/* 海盗湾城楼旁的守卫,坐标是场景绝对坐标,独立于建筑的相对定位容器渲染。 */}
       <GuardSprite />
-      {PATROL_GUARDS.map((def, i) => (
-        <PatrolGuardSprite key={i} def={def} />
-      ))}
+      {PATROL_GUARDS.map((def, i) => {
+        if (i === 0 && !docked) return null;
+        return <PatrolGuardSprite key={i} def={def} />;
+      })}
     </>
   );
 }

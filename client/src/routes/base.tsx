@@ -12,6 +12,7 @@ import type { BaseResponse, ForestResponse } from "../types/api";
 import { FitStage } from "../components/game/FitStage";
 import { LivingWorldArchipelago, LIVING_WORLD_KEYFRAMES } from "../components/game/LivingWorldScene";
 import { LivingWorldBuildings } from "../components/game/LivingWorldBuildings";
+import { AmbientSky, AmbientWildlife, AMBIENT_KEYFRAMES } from "../components/game/AmbientLayer";
 import { SCENE_H, SCENE_W } from "../game/living-world-archipelago";
 import { FtueCelebration } from "../components/ftue/FtueCelebration";
 import { WorldGrowthCelebration } from "../components/game/WorldGrowthCelebration";
@@ -68,6 +69,8 @@ export function BasePage() {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: SEA_COLOR }}>
       <style>{LIVING_WORLD_KEYFRAMES}</style>
+      <style>{AMBIENT_KEYFRAMES}</style>
+      <AmbientSky />
 
       {loadState.status === "loading" && (
         <div className="flex h-full items-center justify-center">
@@ -105,6 +108,7 @@ export function BasePage() {
           <FitStage width={SCENE_W} height={SCENE_H} seaColor={SEA_COLOR}>
             <LivingWorldArchipelago unlockedPhonemes={unlockedPhonemes ?? undefined} />
             <LivingWorldBuildings />
+            <AmbientWildlife />
           </FitStage>
         </>
       )}
