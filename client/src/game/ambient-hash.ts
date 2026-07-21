@@ -1,4 +1,4 @@
-// S21 —— 确定性哈希工具。氛围效果(下雨/彩虹)的"随机性"一律由日期/小时派生,
+// S21 —— 确定性哈希工具。氛围效果(下雨)的"随机性"一律由日期/小时派生,
 // 禁止 Math.random(同一天同一小时,所有用户看到的雨窗完全一致,可复现)。
 function hashString(input: string): number {
   let h = 2166136261; // FNV-1a 32-bit offset basis
@@ -22,7 +22,6 @@ export function dayPhaseFor(date: Date): DayPhase {
 
 const RAIN_HIT_RATE = 0.2; // ~20% 命中率
 const RAIN_DURATION_SEC = 45;
-const RAINBOW_DURATION_SEC = 20;
 
 interface RainWindow {
   active: boolean;
@@ -46,14 +45,4 @@ export function isRainingAt(date: Date): boolean {
   const minuteOfHour = date.getMinutes() + date.getSeconds() / 60;
   const endMinute = window.startMinute + RAIN_DURATION_SEC / 60;
   return minuteOfHour >= window.startMinute && minuteOfHour < endMinute;
-}
-
-/** 雨停后是否仍在彩虹展示窗口内(雨窗结束后 20s)。 */
-export function isRainbowAt(date: Date): boolean {
-  const window = rainWindowFor(date);
-  if (!window.active) return false;
-  const minuteOfHour = date.getMinutes() + date.getSeconds() / 60;
-  const rainEndMinute = window.startMinute + RAIN_DURATION_SEC / 60;
-  const rainbowEndMinute = rainEndMinute + RAINBOW_DURATION_SEC / 60;
-  return minuteOfHour >= rainEndMinute && minuteOfHour < rainbowEndMinute;
 }

@@ -26,3 +26,5 @@ dist-ssr
 # Local SQLite dev database
 server/dev.db
 server/dev.db-journal
+server/prisma/dev.db
+server/prisma/dev.db-journal
