@@ -91,26 +91,14 @@ const zh = {
   // Taming ceremony (S4 驯服仪式)
   "tame.step1Title": "它的叫声",
   "tame.step2Title": "学它叫",
-  "tame.step3Title": "跟它叫",
   "tame.stepPrefix": "第 ",
   "tame.stepSuffix": " 步",
   "tame.next": "下一步",
-  "tame.countdownPrompt": "跟着它一起读！",
-  "tame.repeatDone": "跟读完成",
+  "tame.done": "完成",
   "tame.completeTitle": "驯服成功！",
   "tame.completeHint": "图鉴条目已点亮",
   "tame.loading": "正在唤醒它…",
   "tame.notTameable": "这只怪还没捕获，先去捕声吧！",
-  "tame.micDenied": "没有麦克风权限，没关系，我们换个方式练习！",
-  "tame.recording": "录音中…",
-  "tame.stopRecording": "停止录音",
-  "tame.yourRecording": "你的录音",
-  "tame.originalAudio": "原音",
-  "tame.vs": "VS",
-  "tame.retry": "再试一次",
-  "tame.skipRating": "就这样吧",
-  "tame.evaluating": "正在打分…",
-  "tame.finish": "完成",
 
   // Codex / 图鉴 (S4, S17 首页头部改版)
   "collection.title": "声音图鉴",
@@ -331,7 +319,7 @@ const zh = {
   "ftue.welcomeCta": "去探索吧！",
   "ftue.skip": "跳过引导",
   "ftue.tryHereHint": "去这里试试看！",
-  "ftue.tameBanner": "跟着做完这三步吧！",
+  "ftue.tameBanner": "跟着做完这两步吧！",
   "ftue.celebrationText": "太棒了！回家园岛看看吧，再去抓一只声音怪继续冒险！",
 
   // Error & Not Found

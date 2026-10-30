@@ -93,26 +93,14 @@ const en: Translations = {
   // Taming ceremony (S4)
   "tame.step1Title": "Its Call",
   "tame.step2Title": "Learn to Call",
-  "tame.step3Title": "Call It Back",
   "tame.stepPrefix": "Step ",
   "tame.stepSuffix": "",
   "tame.next": "Next",
-  "tame.countdownPrompt": "Repeat along with it!",
-  "tame.repeatDone": "Done Repeating",
+  "tame.done": "Done",
   "tame.completeTitle": "Tamed!",
   "tame.completeHint": "Codex entry unlocked",
   "tame.loading": "Waking it up…",
   "tame.notTameable": "This one hasn't been caught yet — go catch it first!",
-  "tame.micDenied": "No mic access — no worries, let's practice a different way!",
-  "tame.recording": "Recording…",
-  "tame.stopRecording": "Stop Recording",
-  "tame.yourRecording": "Your Recording",
-  "tame.originalAudio": "Original",
-  "tame.vs": "VS",
-  "tame.retry": "Try Again",
-  "tame.skipRating": "Good Enough",
-  "tame.evaluating": "Scoring…",
-  "tame.finish": "Done",
 
   // Codex (S4, S17 header revamp)
   "collection.title": "Sound Codex",
@@ -332,7 +320,7 @@ const en: Translations = {
   "ftue.welcomeCta": "Let's Explore!",
   "ftue.skip": "Skip Tutorial",
   "ftue.tryHereHint": "Try this one!",
-  "ftue.tameBanner": "Follow these three steps!",
+  "ftue.tameBanner": "Follow these two steps!",
   "ftue.celebrationText": "Awesome! Head home to see your island, then catch another sound monster!",
 
   // Error & Not Found

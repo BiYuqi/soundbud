@@ -1,14 +1,9 @@
 // S4 驯服仪式 —— 首捕后必走一次(之后可从图鉴自愿复看):
-// 1) 它的叫声(音频常速/慢速)→ 2) 学它叫(口型+要领)→ 3) 跟它叫(真录音+自动送评)。
+// 1) 它的叫声(音频常速/慢速)→ 2) 学它叫(口型+要领)。
 // 完成 → POST /api/catch/tame(+2 音块)→ 庆祝动效 → 跳图鉴详情。
-// S12:第 3 步从「假倒计时」改为真录音(MediaRecorder)→ 停止后自动送评 →
-// available:true 时逐颗弹星+评语,available:false 或无麦克风权限时降级为「录音自比」。
-// 评级只作当次反馈,不入库,不影响 submitTame 调用本身。
+// S24:原第 3 步「跟它叫」(真录音评测)已整体移除,驯服目的只是认识音标。
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Mic, Square, Star, Loader2, Play, Pause, Volume2 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { motion } from "framer-motion";
 import { useT } from "../i18n/I18nContext";
 import { getPhoneme, getPhonemes } from "../api/phonemes";
 import { submitTame } from "../api/catch";
@@ -18,7 +13,6 @@ import { AudioPlayer } from "../components/phoneme/AudioPlayer";
 import { MouthShapeViewer } from "../components/phoneme/MouthShapeViewer";
 import { PixelCard } from "../components/ui/PixelCard";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
-import { useSpeechRecording } from "../hooks/useSpeechRecording";
 import { useFloatingText, PopIn } from "../pixel/motion";
 import { useFtue } from "../context/FtueContext";
 import { sfx } from "../audio/sfx";
@@ -28,77 +22,7 @@ import waterUrl from "../assets/pixel/Tiny Swords (Free Pack)/Terrain/Tileset/Wa
 import ribbonBlueUrl from "../assets/pixel/Tiny Swords/UI/Ribbons/Ribbon_Blue_3Slides.png";
 import coinUrl from "../assets/pixel/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png";
 
-type Step = 1 | 2 | 3;
-const STAR_REVEAL_STAGGER_MS = 180;
-
-// S12 二稿:一排小“波形条”,仅在对应音轨播放时错峰做 scaleY 律动;暂停时收缩为静止细线。
-const WAVE_BAR_HEIGHTS = [10, 18, 24, 16, 12];
-
-function Waveform({ active }: { active: boolean }) {
-  return (
-    <div className="flex h-6 items-end gap-1" aria-hidden="true">
-      {WAVE_BAR_HEIGHTS.map((h, i) => (
-        <motion.span
-          key={i}
-          className="w-1 rounded-full bg-primary-400"
-          style={{ height: h }}
-          animate={
-            active ? { scaleY: [0.3, 1, 0.5, 0.9, 0.3] } : { scaleY: 0.3 }
-          }
-          transition={
-            active
-              ? {
-                  duration: 0.9,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: i * 0.1,
-                }
-              : { duration: 0.2 }
-          }
-        />
-      ))}
-    </div>
-  );
-}
-
-// 左右 VS 对比卡 —— 每张卡独立持有一个 useAudioPlayer(接受任意 URL,含 blob: URL),
-// 播放状态互不影响,波形条只在自己这张卡处于播放中时律动。
-function CompareCard({
-  audioUrl,
-  label,
-  icon: Icon,
-}: {
-  audioUrl: string | null;
-  label: string;
-  icon: LucideIcon;
-}) {
-  const player = useAudioPlayer(audioUrl);
-  return (
-    <div className="flex flex-1 flex-col items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 px-3 py-4">
-      <div className="flex items-center gap-1.5 text-xs font-semibold text-land-700">
-        <Icon className="h-3.5 w-3.5" />
-        <span>{label}</span>
-      </div>
-      <button
-        type="button"
-        onClick={player.isPlaying ? player.pause : player.play}
-        disabled={!player.hasAudio}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-500 text-white
-                   shadow-md transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
-        aria-label={label}
-      >
-        {player.isLoading ? (
-          <Loader2 className="h-6 w-6 animate-spin" />
-        ) : player.isPlaying ? (
-          <Pause className="h-6 w-6" fill="currentColor" />
-        ) : (
-          <Play className="ml-0.5 h-6 w-6" fill="currentColor" />
-        )}
-      </button>
-      <Waveform active={player.isPlaying} />
-    </div>
-  );
-}
+type Step = 1 | 2;
 
 export function TamePage() {
   const { phonemeId: idParam } = useParams();
@@ -115,7 +39,6 @@ export function TamePage() {
   const [step, setStep] = useState<Step>(1);
   const [completing, setCompleting] = useState(false);
   const [done, setDone] = useState(false);
-  const [starsShown, setStarsShown] = useState(0);
 
   useEffect(() => {
     if (Number.isNaN(id)) {
@@ -154,7 +77,6 @@ export function TamePage() {
   }, [detail]);
 
   const audio = useAudioPlayer(audioUrl);
-  const recording = useSpeechRecording(id);
 
   const accent = listItem ? regionTheme(listItem.region).accent : undefined;
 
@@ -163,43 +85,12 @@ export function TamePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, audio.hasAudio, audioUrl]);
 
-  // 第 3 步:播放一次原音作为示范。
-  useEffect(() => {
-    if (step !== 3) return;
-    if (audio.hasAudio) audio.play();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
-
-  // 评分到手(available:true)后,星星按间隔逐颗弹出,每颗一次 coin 音效。
-  useEffect(() => {
-    const total =
-      recording.phase === "result" ? (recording.result?.stars ?? 0) : 0;
-    if (total <= 0) {
-      setStarsShown(0);
-      return;
-    }
-    setStarsShown(0);
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    for (let i = 0; i < total; i++) {
-      timers.push(
-        setTimeout(
-          () => {
-            setStarsShown((s) => s + 1);
-            sfx.coin();
-          },
-          STAR_REVEAL_STAGGER_MS * (i + 1),
-        ),
-      );
-    }
-    return () => timers.forEach(clearTimeout);
-  }, [recording.phase, recording.result]);
-
   const handleNext = useCallback(() => {
     sfx.click();
-    setStep((s) => (s < 3 ? ((s + 1) as Step) : s));
+    setStep((s) => (s < 2 ? ((s + 1) as Step) : s));
   }, []);
 
-  const handleRepeatDone = useCallback(async () => {
+  const handleFinish = useCallback(async () => {
     if (completing || done) return;
     setCompleting(true);
     try {
@@ -254,16 +145,7 @@ export function TamePage() {
     );
   }
 
-  const stepTitleKey =
-    step === 1
-      ? "tame.step1Title"
-      : step === 2
-        ? "tame.step2Title"
-        : "tame.step3Title";
-
-  const stars = recording.result?.stars ?? 0;
-  const revealDone = recording.phase !== "result" || starsShown >= stars;
-  const hasPlayback = recording.recordedUrl !== null;
+  const stepTitleKey = step === 1 ? "tame.step1Title" : "tame.step2Title";
 
   return (
     <div
@@ -282,7 +164,7 @@ export function TamePage() {
           ← {t("encounter.back")}
         </button>
         <div className="flex items-center gap-1.5">
-          {[1, 2, 3].map((s) => (
+          {[1, 2].map((s) => (
             <span
               key={s}
               className={`h-2.5 w-2.5 rounded-full ${s <= step ? "bg-amber-400" : "bg-white/60"}`}
@@ -359,185 +241,24 @@ export function TamePage() {
                 )}
               </div>
             )}
-
-            {step === 3 && (
-              <div className="flex flex-col items-center gap-3">
-                {recording.phase === "mic-denied" && (
-                  <>
-                    <p className="text-center text-sm font-semibold text-land-700">
-                      {t("tame.micDenied")}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleRepeatDone}
-                      disabled={completing || done}
-                      className="w-full rounded-xl bg-primary-500 py-3 font-bold text-white transition-colors
-                               hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      {t("tame.repeatDone")}
-                    </button>
-                  </>
-                )}
-
-                {(recording.phase === "idle" ||
-                  recording.phase === "requesting") && (
-                  <>
-                    <p className="text-sm font-semibold text-land-700">
-                      {t("tame.countdownPrompt")}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={recording.start}
-                      disabled={recording.phase === "requesting"}
-                      className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-white
-                               shadow-md transition-transform hover:scale-105 disabled:opacity-60"
-                      aria-label={t("tame.recording")}
-                    >
-                      {recording.phase === "requesting" ? (
-                        <Loader2 className="h-7 w-7 animate-spin" />
-                      ) : (
-                        <Mic className="h-7 w-7" />
-                      )}
-                    </button>
-                  </>
-                )}
-
-                {recording.phase === "recording" && (
-                  <>
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
-                      <span className="text-sm font-semibold text-land-700">
-                        {t("tame.recording")}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={recording.stop}
-                      className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500 text-white
-                               shadow-md transition-transform hover:scale-105"
-                      aria-label={t("tame.stopRecording")}
-                    >
-                      <Square className="h-6 w-6" fill="currentColor" />
-                    </button>
-                  </>
-                )}
-
-                {(recording.phase === "evaluating" ||
-                  recording.phase === "result" ||
-                  recording.phase === "degraded") && (
-                  <>
-                    {hasPlayback && (
-                      <div className="flex w-full items-center justify-center gap-2">
-                        <CompareCard
-                          audioUrl={audioUrl}
-                          label={t("tame.originalAudio")}
-                          icon={Volume2}
-                        />
-                        <span className="rounded-full bg-land-700 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
-                          {t("tame.vs")}
-                        </span>
-                        <CompareCard
-                          audioUrl={recording.recordedUrl}
-                          label={t("tame.yourRecording")}
-                          icon={Mic}
-                        />
-                      </div>
-                    )}
-
-                    {recording.phase === "evaluating" && (
-                      <div className="flex items-center gap-2 text-sm font-semibold text-land-700">
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        {t("tame.evaluating")}
-                      </div>
-                    )}
-
-                    {recording.phase === "result" && (
-                      <>
-                        <div className="flex items-center gap-1">
-                          {[0, 1, 2].map((i) => (
-                            <span key={i}>
-                              {i < starsShown ? (
-                                <PopIn>
-                                  <Star
-                                    className="h-8 w-8 text-amber-400"
-                                    fill="currentColor"
-                                  />
-                                </PopIn>
-                              ) : (
-                                <Star className="h-8 w-8 text-gray-200" />
-                              )}
-                            </span>
-                          ))}
-                        </div>
-
-                        {revealDone && (
-                          <PopIn className="w-full">
-                            <div className="flex flex-col items-center gap-3">
-                              {recording.result?.comment && (
-                                <p className="rounded-2xl bg-amber-50 px-4 py-2 text-center text-sm font-semibold text-amber-700">
-                                  {recording.result.comment}
-                                </p>
-                              )}
-                              {stars <= 1 ? (
-                                <div className="flex w-full gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={recording.retry}
-                                    className="flex-1 rounded-xl bg-gray-100 py-3 font-bold text-land-700 transition-colors hover:bg-gray-200"
-                                  >
-                                    {t("tame.retry")}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={handleRepeatDone}
-                                    disabled={completing || done}
-                                    className="flex-1 rounded-xl bg-primary-500 py-3 font-bold text-white transition-colors
-                                             hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-40"
-                                  >
-                                    {t("tame.skipRating")}
-                                  </button>
-                                </div>
-                              ) : (
-                                <button
-                                  type="button"
-                                  onClick={handleRepeatDone}
-                                  disabled={completing || done}
-                                  className="w-full rounded-xl bg-primary-500 py-3 font-bold text-white transition-colors
-                                           hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-40"
-                                >
-                                  {t("tame.finish")}
-                                </button>
-                              )}
-                            </div>
-                          </PopIn>
-                        )}
-                      </>
-                    )}
-
-                    {recording.phase === "degraded" && (
-                      <button
-                        type="button"
-                        onClick={handleRepeatDone}
-                        disabled={completing || done}
-                        className="w-full rounded-xl bg-primary-500 py-3 font-bold text-white transition-colors
-                                 hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        {t("tame.repeatDone")}
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
           </PixelCard>
 
-          {step < 3 && (
+          {step < 2 ? (
             <button
               type="button"
               onClick={handleNext}
               className="rounded-full bg-primary-500 px-8 py-2.5 font-bold text-white shadow-md hover:bg-primary-600"
             >
               {t("tame.next")} →
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleFinish}
+              disabled={completing || done}
+              className="rounded-full bg-primary-500 px-8 py-2.5 font-bold text-white shadow-md hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {t("tame.done")}
             </button>
           )}
 

@@ -1,7 +1,6 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import staticFiles from "@fastify/static";
-import multipart from "@fastify/multipart";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "./config.js";
@@ -20,7 +19,6 @@ import achievementRoutes from "./routes/achievements.js";
 import storeRoutes from "./routes/store.js";
 import catchRoutes from "./routes/catch.js";
 import baseRoutes from "./routes/base.js";
-import speechRoutes from "./routes/speech.js";
 import battleRoutes from "./routes/battle.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -40,10 +38,6 @@ export async function createApp() {
   await app.register(staticFiles, {
     root: path.join(__dirname, "../../assets"),
     prefix: "/assets/",
-  });
-  // S12: 跟读录音上传（短音频，5MB 上限足够覆盖几秒钟的 webm/opus 片段）
-  await app.register(multipart, {
-    limits: { fileSize: 5 * 1024 * 1024 },
   });
 
   // Decorate request with userId (set by auth hook on protected routes)
@@ -73,7 +67,6 @@ export async function createApp() {
   await app.register(storeRoutes, { prefix: "/api/store" });
   await app.register(catchRoutes, { prefix: "/api/catch" });
   await app.register(baseRoutes, { prefix: "/api/base" });
-  await app.register(speechRoutes, { prefix: "/api/speech" });
   await app.register(battleRoutes, { prefix: "/api/battle" });
 
   return app;
