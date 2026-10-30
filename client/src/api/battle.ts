@@ -1,13 +1,14 @@
-import { api } from "./client";
+import { readSave, updateSave } from "../storage/save-store";
+import { getTodayBattle, settleBattleRound } from "../services/battle-service";
 import type { BattleTodayResponse, BattleSettleResponse } from "../types/api";
 
-export function getBattleToday(): Promise<BattleTodayResponse> {
-  return api.get("/battle/today");
+export async function getBattleToday(): Promise<BattleTodayResponse> {
+  return getTodayBattle(readSave());
 }
 
-export function settleBattle(payload: {
+export async function settleBattle(payload: {
   rounds: Array<{ phonemeId: number; correct: boolean }>;
   damageDealt: number;
 }): Promise<BattleSettleResponse> {
-  return api.post("/battle/settle", payload);
+  return updateSave((save) => settleBattleRound(save, payload.rounds, payload.damageDealt));
 }

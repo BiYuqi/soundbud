@@ -1,10 +1,11 @@
-import { api } from "./client";
+import { updateSave } from "../storage/save-store";
+import { settleCatch, settleTame } from "../services/catch-service";
 import type { CatchResultRequest, CatchResultResponse, CatchTameRequest, CatchTameResponse } from "../types/api";
 
-export function submitCatchResult(data: CatchResultRequest): Promise<CatchResultResponse> {
-  return api.post("/catch/result", data);
+export async function submitCatchResult(data: CatchResultRequest): Promise<CatchResultResponse> {
+  return updateSave((save) => settleCatch(save, data));
 }
 
-export function submitTame(data: CatchTameRequest): Promise<CatchTameResponse> {
-  return api.post("/catch/tame", data);
+export async function submitTame(data: CatchTameRequest): Promise<CatchTameResponse> {
+  return updateSave((save) => settleTame(save, data.phonemeId));
 }

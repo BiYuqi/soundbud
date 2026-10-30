@@ -1,11 +1,10 @@
-import { api } from "./client";
+import { getWords as listWords, getWordById } from "../services/word-service";
 import type { WordListItem, WordDetail } from "../types/api";
 
-export function getWords(phonemeId?: number): Promise<{ words: WordListItem[] }> {
-  const qs = phonemeId ? `?phonemeId=${phonemeId}` : "";
-  return api.get(`/words${qs}`);
+export async function getWords(phonemeId?: number): Promise<{ words: WordListItem[] }> {
+  return { words: listWords(phonemeId) };
 }
 
-export function getWord(id: number): Promise<{ word: WordDetail }> {
-  return api.get(`/words/${id}`);
+export async function getWord(id: number): Promise<{ word: WordDetail }> {
+  return { word: getWordById(id) };
 }

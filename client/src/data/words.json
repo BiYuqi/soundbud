@@ -1,0 +1,1050 @@
+[
+ {
+  "id": 1,
+  "word": "bee",
+  "meaning": "蜜蜂",
+  "image": "🐝",
+  "phonetic": "/biː/",
+  "audio": "/assets/audio/words/bee.aac"
+ },
+ {
+  "id": 2,
+  "word": "read",
+  "meaning": "阅读",
+  "image": "📖",
+  "phonetic": "/riːd/",
+  "audio": "/assets/audio/words/read.aac"
+ },
+ {
+  "id": 3,
+  "word": "we",
+  "meaning": "我们",
+  "image": "👥",
+  "phonetic": "/wiː/",
+  "audio": "/assets/audio/words/we.aac"
+ },
+ {
+  "id": 4,
+  "word": "fish",
+  "meaning": "鱼",
+  "image": "🐟",
+  "phonetic": "/fɪʃ/",
+  "audio": "/assets/audio/words/fish.aac"
+ },
+ {
+  "id": 5,
+  "word": "little",
+  "meaning": "小的",
+  "image": "🤏",
+  "phonetic": "/ˈlɪt.əl/",
+  "audio": "/assets/audio/words/little.aac"
+ },
+ {
+  "id": 6,
+  "word": "sit",
+  "meaning": "坐",
+  "image": "🪑",
+  "phonetic": "/sɪt/",
+  "audio": "/assets/audio/words/sit.aac"
+ },
+ {
+  "id": 7,
+  "word": "bed",
+  "meaning": "床",
+  "image": "🛏️",
+  "phonetic": "/bed/",
+  "audio": "/assets/audio/words/bed.aac"
+ },
+ {
+  "id": 8,
+  "word": "egg",
+  "meaning": "鸡蛋",
+  "image": "🥚",
+  "phonetic": "/eɡ/",
+  "audio": "/assets/audio/words/egg.aac"
+ },
+ {
+  "id": 9,
+  "word": "red",
+  "meaning": "红色",
+  "image": "🔴",
+  "phonetic": "/red/",
+  "audio": "/assets/audio/words/red.aac"
+ },
+ {
+  "id": 10,
+  "word": "ant",
+  "meaning": "蚂蚁",
+  "image": "🐜",
+  "phonetic": "/ænt/",
+  "audio": "/assets/audio/words/ant.aac"
+ },
+ {
+  "id": 11,
+  "word": "lamb",
+  "meaning": "羊羔",
+  "image": "🐑",
+  "phonetic": "/læm/",
+  "audio": "/assets/audio/words/lamb.aac"
+ },
+ {
+  "id": 12,
+  "word": "mass",
+  "meaning": "大量",
+  "image": "📦",
+  "phonetic": "/mæs/",
+  "audio": "/assets/audio/words/mass.aac"
+ },
+ {
+  "id": 13,
+  "word": "bus",
+  "meaning": "公交车",
+  "image": "🚌",
+  "phonetic": "/bʌs/",
+  "audio": "/assets/audio/words/bus.aac"
+ },
+ {
+  "id": 14,
+  "word": "cup",
+  "meaning": "杯子",
+  "image": "☕",
+  "phonetic": "/kʌp/",
+  "audio": "/assets/audio/words/cup.aac"
+ },
+ {
+  "id": 15,
+  "word": "sun",
+  "meaning": "太阳",
+  "image": "☀️",
+  "phonetic": "/sʌn/",
+  "audio": "/assets/audio/words/sun.aac"
+ },
+ {
+  "id": 16,
+  "word": "father",
+  "meaning": "爸爸",
+  "image": "👨",
+  "phonetic": "/ˈfɑː.ðər/",
+  "audio": "/assets/audio/words/father.aac"
+ },
+ {
+  "id": 17,
+  "word": "mark",
+  "meaning": "标记",
+  "image": "✏️",
+  "phonetic": "/mɑːk/",
+  "audio": "/assets/audio/words/mark.aac"
+ },
+ {
+  "id": 18,
+  "word": "shark",
+  "meaning": "鲨鱼",
+  "image": "🦈",
+  "phonetic": "/ʃɑːk/",
+  "audio": "/assets/audio/words/shark.aac"
+ },
+ {
+  "id": 19,
+  "word": "box",
+  "meaning": "盒子",
+  "image": "📦",
+  "phonetic": "/bɒks/",
+  "audio": "/assets/audio/words/box.aac"
+ },
+ {
+  "id": 20,
+  "word": "dog",
+  "meaning": "狗",
+  "image": "🐕",
+  "phonetic": "/dɒɡ/",
+  "audio": "/assets/audio/words/dog.aac"
+ },
+ {
+  "id": 21,
+  "word": "stop",
+  "meaning": "停止",
+  "image": "🛑",
+  "phonetic": "/stɒp/",
+  "audio": "/assets/audio/words/stop.aac"
+ },
+ {
+  "id": 22,
+  "word": "board",
+  "meaning": "板子",
+  "image": "🪧",
+  "phonetic": "/bɔːd/",
+  "audio": "/assets/audio/words/board.aac"
+ },
+ {
+  "id": 23,
+  "word": "caught",
+  "meaning": "抓住",
+  "image": "🤚",
+  "phonetic": "/kɔːt/",
+  "audio": "/assets/audio/words/caught.aac"
+ },
+ {
+  "id": 24,
+  "word": "walk",
+  "meaning": "走路",
+  "image": "🚶",
+  "phonetic": "/wɔːk/",
+  "audio": "/assets/audio/words/walk.aac"
+ },
+ {
+  "id": 25,
+  "word": "book",
+  "meaning": "书",
+  "image": "📖",
+  "phonetic": "/bʊk/",
+  "audio": "/assets/audio/words/book.aac"
+ },
+ {
+  "id": 26,
+  "word": "full",
+  "meaning": "满的",
+  "image": "🈵",
+  "phonetic": "/fʊl/",
+  "audio": "/assets/audio/words/full.aac"
+ },
+ {
+  "id": 27,
+  "word": "good",
+  "meaning": "好的",
+  "image": "👍",
+  "phonetic": "/ɡʊd/",
+  "audio": "/assets/audio/words/good.aac"
+ },
+ {
+  "id": 28,
+  "word": "cool",
+  "meaning": "酷",
+  "image": "😎",
+  "phonetic": "/kuːl/",
+  "audio": "/assets/audio/words/cool.aac"
+ },
+ {
+  "id": 29,
+  "word": "rude",
+  "meaning": "粗鲁",
+  "image": "😤",
+  "phonetic": "/ruːd/",
+  "audio": "/assets/audio/words/rude.aac"
+ },
+ {
+  "id": 30,
+  "word": "tooth",
+  "meaning": "牙齿",
+  "image": "🦷",
+  "phonetic": "/tuːθ/",
+  "audio": "/assets/audio/words/tooth.aac"
+ },
+ {
+  "id": 31,
+  "word": "bird",
+  "meaning": "鸟",
+  "image": "🐦",
+  "phonetic": "/bɜːd/",
+  "audio": "/assets/audio/words/bird.aac"
+ },
+ {
+  "id": 32,
+  "word": "word",
+  "meaning": "单词",
+  "image": "📝",
+  "phonetic": "/wɜːd/",
+  "audio": "/assets/audio/words/word.aac"
+ },
+ {
+  "id": 33,
+  "word": "work",
+  "meaning": "工作",
+  "image": "💼",
+  "phonetic": "/wɜːk/",
+  "audio": "/assets/audio/words/work.aac"
+ },
+ {
+  "id": 34,
+  "word": "actor",
+  "meaning": "演员",
+  "image": "🎭",
+  "phonetic": "/ˈæk.tər/",
+  "audio": "/assets/audio/words/actor.aac"
+ },
+ {
+  "id": 35,
+  "word": "center",
+  "meaning": "中心",
+  "image": "🎯",
+  "phonetic": "/ˈsen.tər/",
+  "audio": "/assets/audio/words/center.aac"
+ },
+ {
+  "id": 36,
+  "word": "panda",
+  "meaning": "熊猫",
+  "image": "🐼",
+  "phonetic": "/ˈpæn.də/",
+  "audio": "/assets/audio/words/panda.aac"
+ },
+ {
+  "id": 37,
+  "word": "hate",
+  "meaning": "讨厌",
+  "image": "😠",
+  "phonetic": "/heɪt/",
+  "audio": "/assets/audio/words/hate.aac"
+ },
+ {
+  "id": 38,
+  "word": "late",
+  "meaning": "迟到",
+  "image": "⏰",
+  "phonetic": "/leɪt/",
+  "audio": "/assets/audio/words/late.aac"
+ },
+ {
+  "id": 39,
+  "word": "wait",
+  "meaning": "等待",
+  "image": "⏳",
+  "phonetic": "/weɪt/",
+  "audio": "/assets/audio/words/wait.aac"
+ },
+ {
+  "id": 40,
+  "word": "my",
+  "meaning": "我的",
+  "image": "🙋",
+  "phonetic": "/maɪ/",
+  "audio": "/assets/audio/words/my.aac"
+ },
+ {
+  "id": 41,
+  "word": "why",
+  "meaning": "为什么",
+  "image": "❓",
+  "phonetic": "/waɪ/",
+  "audio": "/assets/audio/words/why.aac"
+ },
+ {
+  "id": 42,
+  "word": "write",
+  "meaning": "写",
+  "image": "✍️",
+  "phonetic": "/raɪt/",
+  "audio": "/assets/audio/words/write.aac"
+ },
+ {
+  "id": 43,
+  "word": "noise",
+  "meaning": "噪音",
+  "image": "📢",
+  "phonetic": "/nɔɪz/",
+  "audio": "/assets/audio/words/noise.aac"
+ },
+ {
+  "id": 44,
+  "word": "oil",
+  "meaning": "油",
+  "image": "🛢️",
+  "phonetic": "/ɔɪl/",
+  "audio": "/assets/audio/words/oil.aac"
+ },
+ {
+  "id": 45,
+  "word": "point",
+  "meaning": "点",
+  "image": "📍",
+  "phonetic": "/pɔɪnt/",
+  "audio": "/assets/audio/words/point.aac"
+ },
+ {
+  "id": 46,
+  "word": "know",
+  "meaning": "知道",
+  "image": "🧠",
+  "phonetic": "/nəʊ/",
+  "audio": "/assets/audio/words/know.aac"
+ },
+ {
+  "id": 47,
+  "word": "mode",
+  "meaning": "模式",
+  "image": "🔘",
+  "phonetic": "/məʊd/",
+  "audio": "/assets/audio/words/mode.aac"
+ },
+ {
+  "id": 48,
+  "word": "pose",
+  "meaning": "姿势",
+  "image": "🧘",
+  "phonetic": "/pəʊz/",
+  "audio": "/assets/audio/words/pose.aac"
+ },
+ {
+  "id": 49,
+  "word": "cloud",
+  "meaning": "云",
+  "image": "☁️",
+  "phonetic": "/klaʊd/",
+  "audio": "/assets/audio/words/cloud.aac"
+ },
+ {
+  "id": 50,
+  "word": "mouse",
+  "meaning": "老鼠",
+  "image": "🐭",
+  "phonetic": "/maʊs/",
+  "audio": "/assets/audio/words/mouse.aac"
+ },
+ {
+  "id": 51,
+  "word": "town",
+  "meaning": "城镇",
+  "image": "🏘️",
+  "phonetic": "/taʊn/",
+  "audio": "/assets/audio/words/town.aac"
+ },
+ {
+  "id": 52,
+  "word": "beer",
+  "meaning": "啤酒",
+  "image": "🍺",
+  "phonetic": "/bɪər/",
+  "audio": "/assets/audio/words/beer.aac"
+ },
+ {
+  "id": 53,
+  "word": "deer",
+  "meaning": "鹿",
+  "image": "🦌",
+  "phonetic": "/dɪər/",
+  "audio": "/assets/audio/words/deer.aac"
+ },
+ {
+  "id": 54,
+  "word": "mere",
+  "meaning": "仅仅",
+  "image": "🤏",
+  "phonetic": "/mɪər/",
+  "audio": "/assets/audio/words/mere.aac"
+ },
+ {
+  "id": 55,
+  "word": "bear",
+  "meaning": "熊",
+  "image": "🐻",
+  "phonetic": "/beər/",
+  "audio": "/assets/audio/words/bear.aac"
+ },
+ {
+  "id": 56,
+  "word": "fare",
+  "meaning": "车费",
+  "image": "💰",
+  "phonetic": "/feər/",
+  "audio": "/assets/audio/words/fare.aac"
+ },
+ {
+  "id": 57,
+  "word": "wear",
+  "meaning": "穿",
+  "image": "👗",
+  "phonetic": "/weər/",
+  "audio": "/assets/audio/words/wear.aac"
+ },
+ {
+  "id": 58,
+  "word": "poor",
+  "meaning": "贫穷",
+  "image": "🪙",
+  "phonetic": "/pʊər/",
+  "audio": "/assets/audio/words/poor.aac"
+ },
+ {
+  "id": 59,
+  "word": "pure",
+  "meaning": "纯净",
+  "image": "💧",
+  "phonetic": "/pjʊər/",
+  "audio": "/assets/audio/words/pure.aac"
+ },
+ {
+  "id": 60,
+  "word": "tour",
+  "meaning": "旅游",
+  "image": "🧳",
+  "phonetic": "/tʊər/",
+  "audio": "/assets/audio/words/tour.aac"
+ },
+ {
+  "id": 61,
+  "word": "put",
+  "meaning": "放",
+  "image": "👇",
+  "phonetic": "/pʊt/",
+  "audio": "/assets/audio/words/put.aac"
+ },
+ {
+  "id": 62,
+  "word": "sip",
+  "meaning": "小口喝",
+  "image": "🥤",
+  "phonetic": "/sɪp/",
+  "audio": "/assets/audio/words/sip.aac"
+ },
+ {
+  "id": 63,
+  "word": "bread",
+  "meaning": "面包",
+  "image": "🍞",
+  "phonetic": "/bred/",
+  "audio": "/assets/audio/words/bread.aac"
+ },
+ {
+  "id": 64,
+  "word": "club",
+  "meaning": "俱乐部",
+  "image": "🏛️",
+  "phonetic": "/klʌb/",
+  "audio": "/assets/audio/words/club.aac"
+ },
+ {
+  "id": 65,
+  "word": "lab",
+  "meaning": "实验室",
+  "image": "🧪",
+  "phonetic": "/læb/",
+  "audio": "/assets/audio/words/lab.aac"
+ },
+ {
+  "id": 66,
+  "word": "today",
+  "meaning": "今天",
+  "image": "📆",
+  "phonetic": "/təˈdeɪ/",
+  "audio": "/assets/audio/words/today.aac"
+ },
+ {
+  "id": 67,
+  "word": "tomorrow",
+  "meaning": "明天",
+  "image": "📅",
+  "phonetic": "/təˈmɒr.əʊ/",
+  "audio": "/assets/audio/words/tomorrow.aac"
+ },
+ {
+  "id": 68,
+  "word": "top",
+  "meaning": "顶部",
+  "image": "🔝",
+  "phonetic": "/tɒp/",
+  "audio": "/assets/audio/words/top.aac"
+ },
+ {
+  "id": 69,
+  "word": "card",
+  "meaning": "卡片",
+  "image": "🃏",
+  "phonetic": "/kɑːd/",
+  "audio": "/assets/audio/words/card.aac"
+ },
+ {
+  "id": 70,
+  "word": "cat",
+  "meaning": "猫",
+  "image": "🐱",
+  "phonetic": "/kæt/",
+  "audio": "/assets/audio/words/cat.aac"
+ },
+ {
+  "id": 71,
+  "word": "dig",
+  "meaning": "挖",
+  "image": "⛏️",
+  "phonetic": "/dɪɡ/",
+  "audio": "/assets/audio/words/dig.aac"
+ },
+ {
+  "id": 72,
+  "word": "gate",
+  "meaning": "大门",
+  "image": "🚪",
+  "phonetic": "/ɡeɪt/",
+  "audio": "/assets/audio/words/gate.aac"
+ },
+ {
+  "id": 73,
+  "word": "floor",
+  "meaning": "地板",
+  "image": "🪵",
+  "phonetic": "/flɔːr/",
+  "audio": "/assets/audio/words/floor.aac"
+ },
+ {
+  "id": 74,
+  "word": "free",
+  "meaning": "自由",
+  "image": "🕊️",
+  "phonetic": "/friː/",
+  "audio": "/assets/audio/words/free.aac"
+ },
+ {
+  "id": 75,
+  "word": "dove",
+  "meaning": "鸽子",
+  "image": "🕊️",
+  "phonetic": "/dʌv/",
+  "audio": "/assets/audio/words/dove.aac"
+ },
+ {
+  "id": 76,
+  "word": "ever",
+  "meaning": "曾经",
+  "image": "⏮️",
+  "phonetic": "/ˈev.ər/",
+  "audio": "/assets/audio/words/ever.aac"
+ },
+ {
+  "id": 77,
+  "word": "very",
+  "meaning": "非常",
+  "image": "💯",
+  "phonetic": "/ˈver.i/",
+  "audio": "/assets/audio/words/very.aac"
+ },
+ {
+  "id": 78,
+  "word": "math",
+  "meaning": "数学",
+  "image": "🧮",
+  "phonetic": "/mæθ/",
+  "audio": "/assets/audio/words/math.aac"
+ },
+ {
+  "id": 79,
+  "word": "path",
+  "meaning": "小路",
+  "image": "🛤️",
+  "phonetic": "/pɑːθ/",
+  "audio": "/assets/audio/words/path.aac"
+ },
+ {
+  "id": 80,
+  "word": "think",
+  "meaning": "思考",
+  "image": "🤔",
+  "phonetic": "/θɪŋk/",
+  "audio": "/assets/audio/words/think.aac"
+ },
+ {
+  "id": 81,
+  "word": "other",
+  "meaning": "其他",
+  "image": "🔀",
+  "phonetic": "/ˈʌð.ər/",
+  "audio": "/assets/audio/words/other.aac"
+ },
+ {
+  "id": 82,
+  "word": "they",
+  "meaning": "他们",
+  "image": "👫",
+  "phonetic": "/ðeɪ/",
+  "audio": "/assets/audio/words/they.aac"
+ },
+ {
+  "id": 83,
+  "word": "those",
+  "meaning": "那些",
+  "image": "👉",
+  "phonetic": "/ðəʊz/",
+  "audio": "/assets/audio/words/those.aac"
+ },
+ {
+  "id": 84,
+  "word": "nice",
+  "meaning": "好的",
+  "image": "👍",
+  "phonetic": "/naɪs/",
+  "audio": "/assets/audio/words/nice.aac"
+ },
+ {
+  "id": 85,
+  "word": "seize",
+  "meaning": "抓住",
+  "image": "✊",
+  "phonetic": "/siːz/",
+  "audio": "/assets/audio/words/seize.aac"
+ },
+ {
+  "id": 86,
+  "word": "size",
+  "meaning": "尺寸",
+  "image": "📏",
+  "phonetic": "/saɪz/",
+  "audio": "/assets/audio/words/size.aac"
+ },
+ {
+  "id": 87,
+  "word": "zero",
+  "meaning": "零",
+  "image": "0️⃣",
+  "phonetic": "/ˈzɪə.rəʊ/",
+  "audio": "/assets/audio/words/zero.aac"
+ },
+ {
+  "id": 88,
+  "word": "ship",
+  "meaning": "船",
+  "image": "🚢",
+  "phonetic": "/ʃɪp/",
+  "audio": "/assets/audio/words/ship.aac"
+ },
+ {
+  "id": 89,
+  "word": "shirt",
+  "meaning": "衬衫",
+  "image": "👕",
+  "phonetic": "/ʃɜːt/",
+  "audio": "/assets/audio/words/shirt.aac"
+ },
+ {
+  "id": 90,
+  "word": "decision",
+  "meaning": "决定",
+  "image": "🤔",
+  "phonetic": "/dɪˈsɪʒ.ən/",
+  "audio": "/assets/audio/words/decision.aac"
+ },
+ {
+  "id": 91,
+  "word": "leisure",
+  "meaning": "休闲",
+  "image": "🏖️",
+  "phonetic": "/ˈleʒ.ər/",
+  "audio": "/assets/audio/words/leisure.aac"
+ },
+ {
+  "id": 92,
+  "word": "television",
+  "meaning": "电视",
+  "image": "📺",
+  "phonetic": "/ˈtel.ɪ.vɪʒ.ən/",
+  "audio": "/assets/audio/words/television.aac"
+ },
+ {
+  "id": 93,
+  "word": "hello",
+  "meaning": "你好",
+  "image": "👋",
+  "phonetic": "/həˈləʊ/",
+  "audio": "/assets/audio/words/hello.aac"
+ },
+ {
+  "id": 94,
+  "word": "home",
+  "meaning": "家",
+  "image": "🏠",
+  "phonetic": "/həʊm/",
+  "audio": "/assets/audio/words/home.aac"
+ },
+ {
+  "id": 95,
+  "word": "hut",
+  "meaning": "小屋",
+  "image": "🛖",
+  "phonetic": "/hʌt/",
+  "audio": "/assets/audio/words/hut.aac"
+ },
+ {
+  "id": 96,
+  "word": "chick",
+  "meaning": "小鸡",
+  "image": "🐤",
+  "phonetic": "/tʃɪk/",
+  "audio": "/assets/audio/words/chick.aac"
+ },
+ {
+  "id": 97,
+  "word": "coach",
+  "meaning": "教练",
+  "image": "👨‍🏫",
+  "phonetic": "/kəʊtʃ/",
+  "audio": "/assets/audio/words/coach.aac"
+ },
+ {
+  "id": 98,
+  "word": "rich",
+  "meaning": "富有",
+  "image": "💎",
+  "phonetic": "/rɪtʃ/",
+  "audio": "/assets/audio/words/rich.aac"
+ },
+ {
+  "id": 99,
+  "word": "July",
+  "meaning": "七月",
+  "image": "📅",
+  "phonetic": "/dʒʊˈlaɪ/",
+  "audio": "/assets/audio/words/July.aac"
+ },
+ {
+  "id": 100,
+  "word": "bridge",
+  "meaning": "桥",
+  "image": "🌉",
+  "phonetic": "/brɪdʒ/",
+  "audio": "/assets/audio/words/bridge.aac"
+ },
+ {
+  "id": 101,
+  "word": "jam",
+  "meaning": "果酱",
+  "image": "🍯",
+  "phonetic": "/dʒæm/",
+  "audio": "/assets/audio/words/jam.aac"
+ },
+ {
+  "id": 102,
+  "word": "move",
+  "meaning": "移动",
+  "image": "🚚",
+  "phonetic": "/muːv/",
+  "audio": "/assets/audio/words/move.aac"
+ },
+ {
+  "id": 103,
+  "word": "mud",
+  "meaning": "泥巴",
+  "image": "🟤",
+  "phonetic": "/mʌd/",
+  "audio": "/assets/audio/words/mud.aac"
+ },
+ {
+  "id": 104,
+  "word": "smart",
+  "meaning": "聪明",
+  "image": "🧠",
+  "phonetic": "/smɑːt/",
+  "audio": "/assets/audio/words/smart.aac"
+ },
+ {
+  "id": 105,
+  "word": "find",
+  "meaning": "找到",
+  "image": "🔍",
+  "phonetic": "/faɪnd/",
+  "audio": "/assets/audio/words/find.aac"
+ },
+ {
+  "id": 106,
+  "word": "hunt",
+  "meaning": "打猎",
+  "image": "🏹",
+  "phonetic": "/hʌnt/",
+  "audio": "/assets/audio/words/hunt.aac"
+ },
+ {
+  "id": 107,
+  "word": "no",
+  "meaning": "不",
+  "image": "🚫",
+  "phonetic": "/nəʊ/",
+  "audio": "/assets/audio/words/no.aac"
+ },
+ {
+  "id": 108,
+  "word": "ink",
+  "meaning": "墨水",
+  "image": "🖋️",
+  "phonetic": "/ɪŋk/",
+  "audio": "/assets/audio/words/ink.aac"
+ },
+ {
+  "id": 109,
+  "word": "sing",
+  "meaning": "唱歌",
+  "image": "🎤",
+  "phonetic": "/sɪŋ/",
+  "audio": "/assets/audio/words/sing.aac"
+ },
+ {
+  "id": 110,
+  "word": "spring",
+  "meaning": "春天",
+  "image": "🌸",
+  "phonetic": "/sprɪŋ/",
+  "audio": "/assets/audio/words/spring.aac"
+ },
+ {
+  "id": 111,
+  "word": "alive",
+  "meaning": "活着",
+  "image": "💚",
+  "phonetic": "/əˈlaɪv/",
+  "audio": "/assets/audio/words/alive.aac"
+ },
+ {
+  "id": 112,
+  "word": "line",
+  "meaning": "线",
+  "image": "📏",
+  "phonetic": "/laɪn/",
+  "audio": "/assets/audio/words/line.aac"
+ },
+ {
+  "id": 113,
+  "word": "pool",
+  "meaning": "泳池",
+  "image": "🏊",
+  "phonetic": "/puːl/",
+  "audio": "/assets/audio/words/pool.aac"
+ },
+ {
+  "id": 114,
+  "word": "grass",
+  "meaning": "草地",
+  "image": "🌿",
+  "phonetic": "/ɡrɑːs/",
+  "audio": "/assets/audio/words/grass.aac"
+ },
+ {
+  "id": 115,
+  "word": "yak",
+  "meaning": "牦牛",
+  "image": "🐃",
+  "phonetic": "/jæk/",
+  "audio": "/assets/audio/words/yak.aac"
+ },
+ {
+  "id": 116,
+  "word": "yell",
+  "meaning": "喊叫",
+  "image": "📣",
+  "phonetic": "/jel/",
+  "audio": "/assets/audio/words/yell.aac"
+ },
+ {
+  "id": 117,
+  "word": "youth",
+  "meaning": "青年",
+  "image": "🧑",
+  "phonetic": "/juːθ/",
+  "audio": "/assets/audio/words/youth.aac"
+ },
+ {
+  "id": 118,
+  "word": "what",
+  "meaning": "什么",
+  "image": "❓",
+  "phonetic": "/wɒt/",
+  "audio": "/assets/audio/words/what.aac"
+ },
+ {
+  "id": 119,
+  "word": "wood",
+  "meaning": "木头",
+  "image": "🪵",
+  "phonetic": "/wʊd/",
+  "audio": "/assets/audio/words/wood.aac"
+ },
+ {
+  "id": 120,
+  "word": "dream",
+  "meaning": "梦",
+  "image": "💭",
+  "phonetic": "/driːm/",
+  "audio": "/assets/audio/words/dream.aac"
+ },
+ {
+  "id": 121,
+  "word": "dress",
+  "meaning": "裙子",
+  "image": "👗",
+  "phonetic": "/dres/",
+  "audio": "/assets/audio/words/dress.aac"
+ },
+ {
+  "id": 122,
+  "word": "drink",
+  "meaning": "喝",
+  "image": "🥤",
+  "phonetic": "/drɪŋk/",
+  "audio": "/assets/audio/words/drink.aac"
+ },
+ {
+  "id": 123,
+  "word": "track",
+  "meaning": "轨道",
+  "image": "🛤️",
+  "phonetic": "/træk/",
+  "audio": "/assets/audio/words/track.aac"
+ },
+ {
+  "id": 124,
+  "word": "tree",
+  "meaning": "树",
+  "image": "🌳",
+  "phonetic": "/triː/",
+  "audio": "/assets/audio/words/tree.aac"
+ },
+ {
+  "id": 125,
+  "word": "trill",
+  "meaning": "颤音",
+  "image": "🎵",
+  "phonetic": "/trɪl/",
+  "audio": "/assets/audio/words/trill.aac"
+ },
+ {
+  "id": 126,
+  "word": "cats",
+  "meaning": "猫群",
+  "image": "🐱",
+  "phonetic": "/kæts/",
+  "audio": "/assets/audio/words/cats.aac"
+ },
+ {
+  "id": 127,
+  "word": "eats",
+  "meaning": "吃",
+  "image": "🍽️",
+  "phonetic": "/iːts/",
+  "audio": "/assets/audio/words/eats.aac"
+ },
+ {
+  "id": 128,
+  "word": "gifts",
+  "meaning": "礼物",
+  "image": "🎁",
+  "phonetic": "/ɡɪfts/",
+  "audio": "/assets/audio/words/gifts.aac"
+ },
+ {
+  "id": 129,
+  "word": "adds",
+  "meaning": "增加",
+  "image": "➕",
+  "phonetic": "/ædz/",
+  "audio": "/assets/audio/words/adds.aac"
+ },
+ {
+  "id": 130,
+  "word": "beds",
+  "meaning": "床铺",
+  "image": "🛏️",
+  "phonetic": "/bedz/",
+  "audio": "/assets/audio/words/beds.aac"
+ },
+ {
+  "id": 131,
+  "word": "friends",
+  "meaning": "朋友",
+  "image": "👫",
+  "phonetic": "/frendz/",
+  "audio": "/assets/audio/words/friends.aac"
+ }
+]

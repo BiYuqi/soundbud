@@ -1,0 +1,338 @@
+[
+ {
+  "id": 1,
+  "phonemeId": 1,
+  "imageUrl": "/assets/video/mouth/iː.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 2,
+  "phonemeId": 2,
+  "imageUrl": "/assets/video/mouth/ɪ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 3,
+  "phonemeId": 3,
+  "imageUrl": "/assets/video/mouth/e.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 4,
+  "phonemeId": 4,
+  "imageUrl": "/assets/video/mouth/æ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 5,
+  "phonemeId": 5,
+  "imageUrl": "/assets/video/mouth/ʌ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 6,
+  "phonemeId": 6,
+  "imageUrl": "/assets/video/mouth/ɑː.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 7,
+  "phonemeId": 7,
+  "imageUrl": "/assets/video/mouth/ɒ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 8,
+  "phonemeId": 8,
+  "imageUrl": "/assets/video/mouth/ɔː.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 9,
+  "phonemeId": 9,
+  "imageUrl": "/assets/video/mouth/ʊ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 10,
+  "phonemeId": 10,
+  "imageUrl": "/assets/video/mouth/uː.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 11,
+  "phonemeId": 11,
+  "imageUrl": "/assets/video/mouth/ɜː.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 12,
+  "phonemeId": 12,
+  "imageUrl": "/assets/video/mouth/ə.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 13,
+  "phonemeId": 13,
+  "imageUrl": "/assets/video/mouth/eɪ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 14,
+  "phonemeId": 14,
+  "imageUrl": "/assets/video/mouth/aɪ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 15,
+  "phonemeId": 15,
+  "imageUrl": "/assets/video/mouth/ɔɪ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 16,
+  "phonemeId": 16,
+  "imageUrl": "/assets/video/mouth/əʊ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 17,
+  "phonemeId": 17,
+  "imageUrl": "/assets/video/mouth/aʊ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 18,
+  "phonemeId": 18,
+  "imageUrl": "/assets/video/mouth/ɪə.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 19,
+  "phonemeId": 19,
+  "imageUrl": "/assets/video/mouth/eə.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 20,
+  "phonemeId": 20,
+  "imageUrl": "/assets/video/mouth/ʊə.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 21,
+  "phonemeId": 21,
+  "imageUrl": "/assets/video/mouth/p.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 22,
+  "phonemeId": 22,
+  "imageUrl": "/assets/video/mouth/b.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 23,
+  "phonemeId": 23,
+  "imageUrl": "/assets/video/mouth/t.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 24,
+  "phonemeId": 24,
+  "imageUrl": "/assets/video/mouth/d.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 25,
+  "phonemeId": 25,
+  "imageUrl": "/assets/video/mouth/k.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 26,
+  "phonemeId": 26,
+  "imageUrl": "/assets/video/mouth/g.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 27,
+  "phonemeId": 27,
+  "imageUrl": "/assets/video/mouth/f.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 28,
+  "phonemeId": 28,
+  "imageUrl": "/assets/video/mouth/v.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 29,
+  "phonemeId": 29,
+  "imageUrl": "/assets/video/mouth/θ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 30,
+  "phonemeId": 30,
+  "imageUrl": "/assets/video/mouth/ð.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 31,
+  "phonemeId": 31,
+  "imageUrl": "/assets/video/mouth/s.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 32,
+  "phonemeId": 32,
+  "imageUrl": "/assets/video/mouth/z.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 33,
+  "phonemeId": 33,
+  "imageUrl": "/assets/video/mouth/ʃ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 34,
+  "phonemeId": 34,
+  "imageUrl": "/assets/video/mouth/ʒ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 35,
+  "phonemeId": 35,
+  "imageUrl": "/assets/video/mouth/h.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 36,
+  "phonemeId": 36,
+  "imageUrl": "/assets/video/mouth/tʃ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 37,
+  "phonemeId": 37,
+  "imageUrl": "/assets/video/mouth/dʒ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 38,
+  "phonemeId": 38,
+  "imageUrl": "/assets/video/mouth/m.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 39,
+  "phonemeId": 39,
+  "imageUrl": "/assets/video/mouth/n.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 40,
+  "phonemeId": 40,
+  "imageUrl": "/assets/video/mouth/ŋ.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 41,
+  "phonemeId": 41,
+  "imageUrl": "/assets/video/mouth/l.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 42,
+  "phonemeId": 42,
+  "imageUrl": "/assets/video/mouth/r.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 43,
+  "phonemeId": 43,
+  "imageUrl": "/assets/video/mouth/j.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 44,
+  "phonemeId": 44,
+  "imageUrl": "/assets/video/mouth/w.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 45,
+  "phonemeId": 45,
+  "imageUrl": "/assets/video/mouth/dr.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 46,
+  "phonemeId": 46,
+  "imageUrl": "/assets/video/mouth/tr.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 47,
+  "phonemeId": 47,
+  "imageUrl": "/assets/video/mouth/ts.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ },
+ {
+  "id": 48,
+  "phonemeId": 48,
+  "imageUrl": "/assets/video/mouth/dz.mp4",
+  "view": "front",
+  "description": "正面口型示范"
+ }
+]

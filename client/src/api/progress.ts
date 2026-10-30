@@ -1,14 +1,20 @@
-import { api } from "./client";
+import { readSave, updateSave } from "../storage/save-store";
+import { getAllProgress, getPhonemeProgress as computeProgress } from "../services/progress-service";
+import { updateProgressEnhanced } from "../services/progress-update-service";
+import { apiError } from "../services/api-error";
 import type { ProgressResponse, ProgressItem } from "../types/api";
 
-export function getProgress(): Promise<ProgressResponse> {
-  return api.get("/progress");
+export async function getProgress(): Promise<ProgressResponse> {
+  return getAllProgress(readSave());
 }
 
-export function getPhonemeProgress(phonemeId: number): Promise<{ progress: ProgressItem }> {
-  return api.get(`/progress/${phonemeId}`);
+export async function getPhonemeProgress(phonemeId: number): Promise<{ progress: ProgressItem }> {
+  if (Number.isNaN(phonemeId)) throw apiError("VALIDATION_ERROR", "Invalid phoneme id");
+  const progress = computeProgress(readSave(), phonemeId);
+  if (!progress) throw apiError("NOT_FOUND", "Progress not found for this phoneme");
+  return { progress };
 }
 
-export function updateProgress(phonemeId: number, data: { status?: string; mastery?: number }): Promise<ProgressItem> {
-  return api.put(`/progress/${phonemeId}`, data);
+export async function updateProgress(phonemeId: number, data: { status?: string; mastery?: number }): Promise<ProgressItem> {
+  return updateSave((save) => updateProgressEnhanced(save, phonemeId, data));
 }

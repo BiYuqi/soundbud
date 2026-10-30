@@ -1,0 +1,290 @@
+[
+ {
+  "id": 1,
+  "phonemeId": 1,
+  "audioUrl": "/assets/audio/iː.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 2,
+  "phonemeId": 2,
+  "audioUrl": "/assets/audio/ɪ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 3,
+  "phonemeId": 3,
+  "audioUrl": "/assets/audio/e.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 4,
+  "phonemeId": 4,
+  "audioUrl": "/assets/audio/æ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 5,
+  "phonemeId": 5,
+  "audioUrl": "/assets/audio/ʌ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 6,
+  "phonemeId": 6,
+  "audioUrl": "/assets/audio/ɑː.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 7,
+  "phonemeId": 7,
+  "audioUrl": "/assets/audio/ɒ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 8,
+  "phonemeId": 8,
+  "audioUrl": "/assets/audio/ɔː.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 9,
+  "phonemeId": 9,
+  "audioUrl": "/assets/audio/ʊ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 10,
+  "phonemeId": 10,
+  "audioUrl": "/assets/audio/uː.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 11,
+  "phonemeId": 11,
+  "audioUrl": "/assets/audio/ɜː.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 12,
+  "phonemeId": 12,
+  "audioUrl": "/assets/audio/ə.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 13,
+  "phonemeId": 13,
+  "audioUrl": "/assets/audio/eɪ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 14,
+  "phonemeId": 14,
+  "audioUrl": "/assets/audio/aɪ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 15,
+  "phonemeId": 15,
+  "audioUrl": "/assets/audio/ɔɪ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 16,
+  "phonemeId": 16,
+  "audioUrl": "/assets/audio/əʊ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 17,
+  "phonemeId": 17,
+  "audioUrl": "/assets/audio/aʊ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 18,
+  "phonemeId": 18,
+  "audioUrl": "/assets/audio/ɪə.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 19,
+  "phonemeId": 19,
+  "audioUrl": "/assets/audio/eə.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 20,
+  "phonemeId": 20,
+  "audioUrl": "/assets/audio/ʊə.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 21,
+  "phonemeId": 21,
+  "audioUrl": "/assets/audio/p.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 22,
+  "phonemeId": 22,
+  "audioUrl": "/assets/audio/b.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 23,
+  "phonemeId": 23,
+  "audioUrl": "/assets/audio/t.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 24,
+  "phonemeId": 24,
+  "audioUrl": "/assets/audio/d.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 25,
+  "phonemeId": 25,
+  "audioUrl": "/assets/audio/k.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 26,
+  "phonemeId": 26,
+  "audioUrl": "/assets/audio/g.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 27,
+  "phonemeId": 27,
+  "audioUrl": "/assets/audio/f.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 28,
+  "phonemeId": 28,
+  "audioUrl": "/assets/audio/v.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 29,
+  "phonemeId": 29,
+  "audioUrl": "/assets/audio/θ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 30,
+  "phonemeId": 30,
+  "audioUrl": "/assets/audio/ð.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 31,
+  "phonemeId": 31,
+  "audioUrl": "/assets/audio/s.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 32,
+  "phonemeId": 32,
+  "audioUrl": "/assets/audio/z.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 33,
+  "phonemeId": 33,
+  "audioUrl": "/assets/audio/ʃ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 34,
+  "phonemeId": 34,
+  "audioUrl": "/assets/audio/ʒ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 35,
+  "phonemeId": 35,
+  "audioUrl": "/assets/audio/h.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 36,
+  "phonemeId": 36,
+  "audioUrl": "/assets/audio/tʃ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 37,
+  "phonemeId": 37,
+  "audioUrl": "/assets/audio/dʒ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 38,
+  "phonemeId": 38,
+  "audioUrl": "/assets/audio/m.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 39,
+  "phonemeId": 39,
+  "audioUrl": "/assets/audio/n.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 40,
+  "phonemeId": 40,
+  "audioUrl": "/assets/audio/ŋ.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 41,
+  "phonemeId": 41,
+  "audioUrl": "/assets/audio/l.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 42,
+  "phonemeId": 42,
+  "audioUrl": "/assets/audio/r.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 43,
+  "phonemeId": 43,
+  "audioUrl": "/assets/audio/j.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 44,
+  "phonemeId": 44,
+  "audioUrl": "/assets/audio/w.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 45,
+  "phonemeId": 45,
+  "audioUrl": "/assets/audio/dr.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 46,
+  "phonemeId": 46,
+  "audioUrl": "/assets/audio/tr.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 47,
+  "phonemeId": 47,
+  "audioUrl": "/assets/audio/ts.mp3",
+  "speed": "normal"
+ },
+ {
+  "id": 48,
+  "phonemeId": 48,
+  "audioUrl": "/assets/audio/dz.mp3",
+  "speed": "normal"
+ }
+]

@@ -12,7 +12,6 @@
 // 「成就太大」根因:右栏 flex-1 撑满整列高度,但成就格子只有 2 行,底下留一大块空白卡片——
 // 改成 items-start 让左右两栏各自按内容高度收缩,不再互相拉伸。
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
 import { useT, useLang } from "../i18n/I18nContext";
 import { useAuth } from "../context/AuthContext";
 import { useSfxMuted } from "../hooks/useSfxMuted";
@@ -122,11 +121,9 @@ function AchievementBadge({ item }: { item: AchievementItem }) {
 export function SettingsPage() {
   const t = useT();
   const { lang, setLang } = useLang();
-  const { user, setUser, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user, setUser } = useAuth();
   const [sfxMuted, setSfxMuted] = useSfxMuted();
   const [countdownSpeed, setCountdownSpeed] = useCountdownSpeed();
-  const [showLogout, setShowLogout] = useState(false);
   const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
 
   // Avatar / nickname edit state (merged from old /profile page)
@@ -393,19 +390,6 @@ export function SettingsPage() {
                     </button>
                   }
                 />
-                <SettingRow
-                  icon="🚪"
-                  label={t("nav.logout")}
-                  control={
-                    <button
-                      type="button"
-                      onClick={() => setShowLogout(true)}
-                      className="rounded-lg bg-red-50 px-2 py-1 text-xs font-bold text-red-500 hover:bg-red-100 cursor-pointer"
-                    >
-                      {t("nav.logout")}
-                    </button>
-                  }
-                />
               </GlassCard>
             </div>
           </div>
@@ -493,36 +477,6 @@ export function SettingsPage() {
                 className="flex-1 rounded-lg bg-red-500 py-2.5 font-semibold text-white hover:bg-red-600 disabled:opacity-50 cursor-pointer"
               >
                 {clearing ? "…" : t("logout.confirm")}
-              </button>
-            </div>
-          </GlassCard>
-        </div>
-      )}
-
-      {showLogout && (
-        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/20">
-          <GlassCard className="mx-4 w-full max-w-xs text-center">
-            <span className="mb-3 block text-4xl">👋</span>
-            <h3 className="text-lg font-bold text-slate-700">{t("logout.title")}</h3>
-            <p className="mt-1 mb-5 text-sm text-slate-500">{t("logout.message")}</p>
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => setShowLogout(false)}
-                className="flex-1 rounded-lg bg-white/70 py-2.5 font-semibold text-slate-500 hover:bg-white cursor-pointer"
-              >
-                {t("logout.cancel")}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowLogout(false);
-                  logout();
-                  navigate("/login");
-                }}
-                className="flex-1 rounded-lg bg-red-500 py-2.5 font-semibold text-white hover:bg-red-600 cursor-pointer"
-              >
-                {t("logout.confirm")}
               </button>
             </div>
           </GlassCard>

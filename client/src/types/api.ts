@@ -452,18 +452,6 @@ export interface BaseResponse {
 }
 
 // =====================
-// Speech — POST /api/speech/evaluate (S12)
-// =====================
-export interface SpeechEvaluateResponse {
-  available: boolean;
-  overall?: number;
-  phonemeScore?: number;
-  stars?: 0 | 1 | 2 | 3;
-  comment?: string;
-  word?: string;
-}
-
-// =====================
 // Battle — GET /api/battle/today · POST /api/battle/settle (S14)
 // =====================
 export interface BattleTodayResponse {

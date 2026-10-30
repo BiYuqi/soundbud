@@ -1,4 +1,5 @@
-import { api } from "./client";
+import { readSave } from "../storage/save-store";
+import { getAllPhonemes, getPhonemeById } from "../services/phoneme-service";
 import type { PhonemeListItem, PhonemeDetail } from "../types/api";
 
 export interface PhonemeFilters {
@@ -6,14 +7,10 @@ export interface PhonemeFilters {
   subtype?: string;
 }
 
-export function getPhonemes(filters?: PhonemeFilters): Promise<{ phonemes: PhonemeListItem[] }> {
-  const params = new URLSearchParams();
-  if (filters?.type) params.set("type", filters.type);
-  if (filters?.subtype) params.set("subtype", filters.subtype);
-  const qs = params.toString();
-  return api.get(`/phonemes${qs ? `?${qs}` : ""}`);
+export async function getPhonemes(filters?: PhonemeFilters): Promise<{ phonemes: PhonemeListItem[] }> {
+  return { phonemes: getAllPhonemes(readSave(), filters) };
 }
 
-export function getPhoneme(id: number): Promise<{ phoneme: PhonemeDetail }> {
-  return api.get(`/phonemes/${id}`);
+export async function getPhoneme(id: number): Promise<{ phoneme: PhonemeDetail }> {
+  return { phoneme: getPhonemeById(readSave(), id) };
 }

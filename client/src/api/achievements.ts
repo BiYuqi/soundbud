@@ -1,6 +1,7 @@
-import { api } from "./client";
+import { readSave } from "../storage/save-store";
+import { getAchievements as computeAchievements } from "../services/achievement-service";
 import type { AchievementsResponse } from "../types/api";
 
-export function getAchievements(): Promise<AchievementsResponse> {
-  return api.get("/achievements");
+export async function getAchievements(): Promise<AchievementsResponse> {
+  return computeAchievements(readSave());
 }

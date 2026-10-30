@@ -1,4 +1,5 @@
-import { api } from "./client";
+import { updateSave } from "../storage/save-store";
+import { generateQuestions as generate, submitAnswers as submit } from "../services/practice-service";
 import type { PracticeQuestion, PracticeSubmitResult, PracticeType } from "../types/api";
 
 export interface GenerateParams {
@@ -18,10 +19,10 @@ export interface SubmitParams {
   }>;
 }
 
-export function generateQuestions(params: GenerateParams): Promise<{ questions: PracticeQuestion[] }> {
-  return api.post("/practice/generate", params);
+export async function generateQuestions(params: GenerateParams): Promise<{ questions: PracticeQuestion[] }> {
+  return { questions: generate(params) };
 }
 
-export function submitAnswers(data: SubmitParams): Promise<PracticeSubmitResult> {
-  return api.post("/practice/submit", data);
+export async function submitAnswers(data: SubmitParams): Promise<PracticeSubmitResult> {
+  return updateSave((save) => submit(save, data));
 }

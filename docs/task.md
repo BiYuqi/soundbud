@@ -30,7 +30,7 @@
 |---|------|--------|------|------|------|
 | S10 | [s10-sfx](./tasks/s10-sfx.md) | 全站芯片音效系统(WebAudio 合成,零素材)+ 静音开关 + 现有页面接线 | 前端 | ✅ | — |
 | S11 | [s11-encounter-countdown](./tasks/s11-encounter-countdown.md) | 遭遇倒计时(3/5/8s 可配,双胞胎+2s):超时=怪逃走,快答音块+1;捎带「再遇」等文案儿童化 | 前端+后端小改 | ✅ | S10 |
-| S12 | [s12-tame-speech](./tasks/s12-tame-speech.md) | 驯服页布局重做 + 真录音跟读评测(腾讯SOE/讯飞双 adapter 填 key 即用,DeepSeek 评语,无 key 降级) | 前后端 | ✅ | S10;key 用户注册 |
+| S12 | [s12-tame-speech](./tasks/s12-tame-speech.md) | 驯服页布局重做 + 真录音跟读评测(腾讯SOE/讯飞双 adapter 填 key 即用,DeepSeek 评语,无 key 降级) | 前后端 | ✅(跟读部分已被 S24 移除) | S10;key 用户注册 |
 | S13 | [s13-island-alive](./tasks/s13-island-alive.md) | 我的岛活化:繁荣度视觉成长 + 实体游走互动 + 每日小客人订单 | 前后端 | ✅ | S10 |
 | S14 | [s14-pirate-bay](./tasks/s14-pirate-bay.md) | 训练场改造成「海盗湾」听辨 Boss 战(健身环模式)+ 单词军团助阵 | 前后端 | ✅ | S10、S11 |
 | S15 | [s15-recipe-expansion](./tasks/s15-recipe-expansion.md) | 合成配方扩容:8 词太少且可无限重复建造,家园岛体验单薄,扩充可合成词库(+/或限制重复) | 前后端 | ❌ 作废(2026-07-16 合成玩法整体退役,见 S18) | S5、S13 |
@@ -55,10 +55,13 @@
 | S20 | [s20-world-growth](./tasks/s20-world-growth.md) | 世界成长:驯服一个音标,岛上长出一个代表物(48 节点,聚落制,演化不堆积) | 前后端 | ✅ 已完成 | S18、S19、素材 |
 | S21 | [s21-ambient-life](./tasks/s21-ambient-life.md) | 氛围活层:日夜/云雨彩虹/海浪/小船/小鸟蝴蝶,纯前端零后端 | 前端 | 🟡 施工完成,待用户验收 | S19、素材 |
 | S22 | [s22-home-cottage](./tasks/s22-home-cottage.md) | 地图成就建筑撤下,成长/成就/profile 整页并入 Settings,右上角新增金币+进度 HUD(方向已改,原「小屋页」构图作废) | 前后端 | 🟡 施工中 | S19、S18 |
+| S24 | [s24-remove-speech](./tasks/s24-remove-speech.md) | 移除跟读评测(无实际功能):驯服页 3 步改 2 步,删评测后端/ffmpeg/第三方 key 依赖;S23 前置 | 前后端 | ✅ | 无 |
+| S23 | [s23-vercel-deploy](./tasks/s23-vercel-deploy.md) | Vercel 免费部署:client 静态 + Fastify 改 serverless + Turso 免费库 + 资源迁 public(零付费零服务器) | 前后端+部署 | ❌ 作废(2026-10-30 改走 S25 纯前端) | S24、S22 收尾后 |
+| S25 | [s25-frontend-only](./tasks/s25-frontend-only.md) | 纯前端化(单用户无登录 + localStorage):api 层换本地实现、业务逻辑移植、资源迁 public,server/ 保留不动,部署 Vercel | 前端+部署 | ⬜ spec 已定,待施工 | S24、S22 收尾;取代 S23 |
 
 ### 二期占位(趣味批次后再拆)
 
-- BGM 背景音乐 / Boss 花样(技能/多 Boss)/ 跟读最高星入库 / 贝壳装饰商店 / 成就每日 / 2-7 号岛怪物美术铺量 / getProgress·getStats 旧 API 去留(S16 施工后这批会变孤儿代码,去留仍待用户裁决)
+- BGM 背景音乐 / Boss 花样(技能/多 Boss)/ ~~跟读最高星入库~~(S24 作废)/ 贝壳装饰商店 / 成就每日 / 2-7 号岛怪物美术铺量 / getProgress·getStats 旧 API 去留(S16 施工后这批会变孤儿代码,去留仍待用户裁决)
 
 ## 已作废
 

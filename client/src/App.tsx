@@ -1,14 +1,10 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { I18nProvider } from "./i18n/I18nContext";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import { Layout } from "./components/layout/Layout";
 
-// Auth pages — eager (entry points)
-import { LoginPage } from "./routes/login";
-import { RegisterPage } from "./routes/register";
-
-// Protected pages — lazy loaded
+// Pages — lazy loaded
 const BasePage = lazy(() => import("./routes/base").then((m) => ({ default: m.BasePage })));
 const ContinentMapPage = lazy(() => import("./routes/continent-map").then((m) => ({ default: m.ContinentMapPage })));
 const EncounterPage = lazy(() => import("./routes/encounter").then((m) => ({ default: m.EncounterPage })));
@@ -54,36 +50,22 @@ function WordDetailRedirect() {
   return <Navigate to={`/collection/word/${id}`} replace />;
 }
 
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated } = useAuth();
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-  return <>{children}</>;
-}
-
 function AppRoutes() {
   return (
     <Routes>
-      {/* Auth pages — full screen, no Layout */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-
-      {/* 地图视觉样张(dev,无需登录) */}
+      {/* 地图视觉样张(dev) */}
       <Route path="/map-sample" element={<Suspense fallback={<PageLoader />}><MapSamplePage /></Suspense>} />
       <Route
         path="/living-world-preview"
         element={<Suspense fallback={<PageLoader />}><LivingWorldPreviewPage /></Suspense>}
       />
 
-      {/* Protected pages — wrapped in Layout + Suspense */}
+      {/* Pages — wrapped in Layout + Suspense */}
       <Route
         element={
-          <ProtectedRoute>
-            <Suspense fallback={<PageLoader />}>
-              <Layout />
-            </Suspense>
-          </ProtectedRoute>
+          <Suspense fallback={<PageLoader />}>
+            <Layout />
+          </Suspense>
         }
       >
         {/* 内容页套 PageContainer(居中列)。G3 起的游戏页(大陆地图/战斗/据点)

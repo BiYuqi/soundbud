@@ -1,18 +1,24 @@
-import { api } from "./client";
+import { readSave, updateSave } from "../storage/save-store";
+import {
+  clearLearningData as clearData,
+  getProfileSummary as computeSummary,
+  updateProfile as applyProfile,
+} from "../services/profile-service";
 import type { ProfileSummaryResponse, UserResponse } from "../types/api";
 
-export function updateProfile(data: {
+export async function updateProfile(data: {
   nickname?: string;
   avatar?: string;
   autoJumpToNext?: boolean;
 }): Promise<{ user: UserResponse }> {
-  return api.put("/profile", data);
+  return { user: updateSave((save) => applyProfile(save, data)) };
 }
 
-export function getProfileSummary(): Promise<ProfileSummaryResponse> {
-  return api.get("/profile/summary");
+export async function getProfileSummary(): Promise<ProfileSummaryResponse> {
+  return computeSummary(readSave());
 }
 
-export function clearLearningData(): Promise<{ ok: boolean }> {
-  return api.delete("/profile/data");
+export async function clearLearningData(): Promise<{ ok: boolean }> {
+  updateSave((save) => clearData(save));
+  return { ok: true };
 }

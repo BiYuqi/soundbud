@@ -1,98 +1,27 @@
+// S25:无登录、单用户。这里只剩「当前档案」Context —— 首次打开时自动建默认档案(写入 localStorage),
+// 昵称/头像/自动跳转由 Settings 通过 api/profile 修改后调用 setUser 同步到内存。
+// (文件名/hook 名 useAuth 沿用,避免改动 4 个页面的 import。)
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
-import { login as apiLogin, register as apiRegister } from "../api/auth";
-import type { AuthParams } from "../api/auth";
+import { updateSave } from "../storage/save-store";
+import { toUserResponse } from "../services/profile-service";
 import type { UserResponse } from "../types/api";
 
-interface AuthState {
-  user: UserResponse | null;
-  token: string | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-}
-
-interface AuthContextValue extends AuthState {
-  login: (params: AuthParams) => Promise<void>;
-  register: (params: AuthParams) => Promise<void>;
-  logout: () => void;
+interface AuthContextValue {
+  user: UserResponse;
   setUser: (user: UserResponse) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function readStoredAuth(): { token: string | null; user: UserResponse | null } {
-  try {
-    const token = localStorage.getItem("token");
-    const userJson = localStorage.getItem("user");
-    const user = userJson ? (JSON.parse(userJson) as UserResponse) : null;
-    return { token, user };
-  } catch {
-    return { token: null, user: null };
-  }
-}
-
-function writeStoredAuth(token: string, user: UserResponse) {
-  localStorage.setItem("token", token);
-  localStorage.setItem("user", JSON.stringify(user));
-}
-
-function clearStoredAuth() {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AuthState>(() => {
-    const stored = readStoredAuth();
-    return {
-      user: stored.user,
-      token: stored.token,
-      isAuthenticated: !!(stored.token && stored.user),
-      isLoading: false,
-    };
-  });
+  // updateSave 会把默认档案落盘(存档不存在时即「首次进入自动建档」)。
+  const [user, setUserState] = useState<UserResponse>(() => updateSave((save) => toUserResponse(save)));
 
-  const login = useCallback(async (params: AuthParams) => {
-    const res = await apiLogin(params);
-    writeStoredAuth(res.token, res.user);
-    setState({
-      user: res.user,
-      token: res.token,
-      isAuthenticated: true,
-      isLoading: false,
-    });
+  const setUser = useCallback((next: UserResponse) => {
+    setUserState(next);
   }, []);
 
-  const register = useCallback(async (params: AuthParams) => {
-    const res = await apiRegister(params);
-    writeStoredAuth(res.token, res.user);
-    setState({
-      user: res.user,
-      token: res.token,
-      isAuthenticated: true,
-      isLoading: false,
-    });
-  }, []);
-
-  const logout = useCallback(() => {
-    clearStoredAuth();
-    setState({
-      user: null,
-      token: null,
-      isAuthenticated: false,
-      isLoading: false,
-    });
-  }, []);
-
-  const setUser = useCallback((user: UserResponse) => {
-    localStorage.setItem("user", JSON.stringify(user));
-    setState((prev) => ({ ...prev, user }));
-  }, []);
-
-  return (
-    <AuthContext.Provider value={{ ...state, login, register, logout, setUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, setUser }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthContextValue {

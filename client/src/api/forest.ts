@@ -1,6 +1,7 @@
-import { api } from "./client";
+import { readSave } from "../storage/save-store";
+import { getForest as computeForest } from "../services/forest-service";
 import type { ForestResponse } from "../types/api";
 
-export function getForest(): Promise<ForestResponse> {
-  return api.get("/forest");
+export async function getForest(): Promise<ForestResponse> {
+  return computeForest(readSave());
 }
